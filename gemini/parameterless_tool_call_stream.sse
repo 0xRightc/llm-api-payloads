@@ -1,0 +1,27 @@
+event: interaction.created
+data: {"interaction":{"id":"v1_ChdZRVVGYS1QTkdMeTR2cjBQei1ya2tBdxIXWUVVRmEtUE5HTHk0dnIwUHotcmtrQXc","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.created"}
+
+event: interaction.status_update
+data: {"interaction_id":"v1_ChdZRVVGYS1QTkdMeTR2cjBQei1ya2tBdxIXWUVVRmEtUE5HTHk0dnIwUHotcmtrQXc","status":"in_progress","event_type":"interaction.status_update"}
+
+event: step.start
+data: {"index":0,"step":{"type":"thought"},"event_type":"step.start"}
+
+event: step.delta
+data: {"index":0,"delta":{"signature":"EocDCoQDAWkUfRPmv3qknJyivQkiuVw5XHoOG1KVA1e40LJEfPuZAycjCGsvxRnoZ07HCCAdhdeK+GvoPpFYqaxWQAeMLMzB3AF7pfwTwoN82+hHjv9nn7AOEciTMwwdFAPdewbHeMNuNgf8MFaObU3i4ono3gr9vXx1IQjMgOKJcGdgwNO7gnPiOGUuVrcWPhJUTW6EJTDVkOkUgKvquHF8CWBt2OumlOycP65xJgELgmpWONXjdh661xkV+Pk8JSvhU6ESgSSosd28ZdjN/wmpGzhViaFNCb3onNwmd9jTOY1tAwRyPKs6P1Ap/bUx1dRKCKnFGOLEVM3/m3OP8D7NJTAdVXwE7FQtBUhEMfYLJEfraP7ax2aVlaWevP/lKAOZkT49ITGFcQYOUyN1bDiGgctg5xzHf1v7rAqIr0cd4TWUQSf1g92TBbeG8yNFY26JWdfO25aFELRrvHA0dGa3zd3dkSPI1+goyLwOyEpXUNsHGenvcmcnYhM9ooA3aEo7sSBWpCf06Q==","type":"thought_signature"},"event_type":"step.delta"}
+
+event: step.stop
+data: {"index":0,"event_type":"step.stop"}
+
+event: step.start
+data: {"index":1,"step":{"id":"call_684159485073045257","type":"function_call","name":"GetTime","arguments":{}},"event_type":"step.start"}
+
+event: step.stop
+data: {"index":1,"event_type":"step.stop"}
+
+event: interaction.completed
+data: {"interaction":{"id":"v1_ChdZRVVGYS1QTkdMeTR2cjBQei1ya2tBdxIXWUVVRmEtUE5HTHk0dnIwUHotcmtrQXc","status":"requires_action","usage":{"total_tokens":665,"total_input_tokens":604,"input_tokens_by_modality":[{"modality":"text","tokens":604}],"total_cached_tokens":0,"total_output_tokens":15,"output_tokens_by_modality":[{"modality":"text","tokens":15}],"total_tool_use_tokens":0,"total_thought_tokens":46,"initial_input_tokens":604},"created":"2026-11-24T08:05:56Z","updated":"2026-11-24T08:05:56Z","service_tier":"standard","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.completed"}
+
+event: done
+data: [DONE]
+

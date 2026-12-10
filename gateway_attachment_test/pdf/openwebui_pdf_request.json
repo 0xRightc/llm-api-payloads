@@ -1,0 +1,105 @@
+{
+    "stream": false,
+    "model": "gpt-5.6-luna",
+    "tools": [
+        {
+            "type": "function",
+            "name": "get_tokens",
+            "description": "用于查询数据库中存储的tokens消耗记录，如有需求可以调用",
+            "parameters": {
+                "additionalProperties": false,
+                "properties": {
+                    "start_time": {
+                        "description": "查询token消耗的 起始时间，请结合问题进行分析, 格式严格限制于：%Y-%m-%d %H:%M:%S",
+                        "title": "Start Time",
+                        "type": "string"
+                    },
+                    "end_time": {
+                        "description": "查询token消耗的 截止时间，请结合问题进行分析, 格式严格限制于：%Y-%m-%d %H:%M:%S",
+                        "title": "End Time",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "start_time",
+                    "end_time"
+                ],
+                "title": "UsageCheck",
+                "type": "object"
+            },
+            "strict": true
+        }
+    ],
+    "input": [
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "<attached_files>\n<file type=\"file\" id=\"8102ce15-bb3c-4414-8234-017279ec31a4\" url=\"8102ce15-bb3c-4414-8234-017279ec31a4\" content_type=\"text/plain\" name=\"README.txt\"/>\n</attached_files>\n\n读取该text文件并输出结果"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "文件内容如下：\n\n```text\nGateway attachment wire-shape test set\nFiles: test.png, test.pdf, test.txt, test.docx, test.xlsx, test.csv, test.json, test.py\nCommon probe fields:\nFILE_TEST_ID = 9527\nPROJECT = AI-Gateway\nPROVIDER = Gemini\nSECRET_VALUE = 8848\nMAGIC_NUMBER = 114514\n\nTest prompt 1: Read the attachment. What are FILE_TEST_ID and SECRET_VALUE?\nTest prompt 2 (same chat): What is PROVIDER and MAGIC_NUMBER in the previous attachment?\nCapture: (1) raw OpenWebUI -> Gateway input; (2) Gateway -> provider payload; (3) provider response; (4) next-turn raw input.\nAll data is synthetic. Do not use real credentials or sensitive files.\n```\n\n其中：\n\n- `FILE_TEST_ID = 9527`\n- `PROJECT = AI-Gateway`\n- `PROVIDER = Gemini`\n- `SECRET_VALUE = 8848`\n- `MAGIC_NUMBER = 114514` [1]"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "<attached_files>\n<file type=\"file\" id=\"0563668a-6cf0-42ce-8a96-572ef9f04f3e\" url=\"0563668a-6cf0-42ce-8a96-572ef9f04f3e\" content_type=\"text/csv\" name=\"test.csv\"/>\n</attached_files>\n\n读取该csv文件并输出结果"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "CSV 文件内容如下：\n\n```csv\nname,score,provider\nFILE_TEST_ID,9527,None\nMAGIC_NUMBER,114514,None\nSECRET_VALUE,8848,None\n```\n\n数据共 3 条：[2]"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "<attached_files>\n<file type=\"file\" id=\"dd1a7a46-c108-4e66-a315-361c9bfd7d56\" url=\"dd1a7a46-c108-4e66-a315-361c9bfd7d56\" content_type=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document\" name=\"test.docx\"/>\n</attached_files>\n\n读取该docx，并输出结果"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "DOCX 文件内容如下：\n\n```text\nGateway Attachment Test\n\nFILE_TEST_ID = 9527\nPROJECT = AI-Gateway\nPROVIDER = Gemini\nSECRET_VALUE = 8848\nMAGIC_NUMBER = 114514\n\nSample table\n\n| name  | score | provider |\n|-------|------:|----------|\n| Rightc | 95 | Gemini |\n| Alice  | 88 | OpenAI |\n| Bob    | 76 | Claude |\n```\n\n以上为该 DOCX 文件中的文本和表格内容。[3]"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "### Task:\nRespond to the user query using the provided context, incorporating inline citations in the format [id] **only when the <source> tag includes an explicit id attribute** (e.g., <source id=\"1\">).\n\n### Guidelines:\n- If you don't know the answer, clearly state that.\n- If uncertain, ask the user for clarification.\n- Respond in the same language as the user's query.\n- If the context is unreadable or of poor quality, inform the user and provide the best possible answer.\n- If the answer isn't present in the context but you possess the knowledge, explain this to the user and provide the answer using your own understanding.\n- **Only include inline citations using [id] (e.g., [1], [2]) when the <source> tag includes an id attribute.**\n- Do not cite if the <source> tag does not contain an id attribute.\n- Do not use XML tags in your response.\n- Ensure citations are concise and directly related to the information provided.\n\n### Example of Citation:\nIf the user asks about a specific topic and the information is found in a source with a provided id attribute, the response should include the citation like in the following example:\n* \"According to the study, the proposed method increases efficiency by 20% [1].\"\n\n### Output:\nProvide a clear and direct response to the user's query, including inline citations in the format [id] only when the <source> tag with id attribute is present in the context.\n\n<context>\n<source id=\"1\" name=\"README.txt\" resource-type=\"file\" resource-id=\"8102ce15-bb3c-4414-8234-017279ec31a4\">Gateway attachment wire-shape test set  \nFiles: test.png, test.pdf, test.txt, test.docx, test.xlsx, test.csv, test.json, test.py  \nCommon probe fields:\nFILE_TEST_ID = 9527\nPROJECT = AI-Gateway\nPROVIDER = Gemini\nSECRET_VALUE = 8848\nMAGIC_NUMBER = 114514  \nTest prompt 1: Read the attachment. What are FILE_TEST_ID and SECRET_VALUE?\nTest prompt 2 (same chat): What is PROVIDER and MAGIC_NUMBER in the previous attachment?  \nCapture: (1) raw OpenWebUI -> Gateway input; (2) Gateway -> provider payload; (3) provider response; (4) next-turn raw input.  \nAll data is synthetic. Do not use real credentials or sensitive files.</source>\n<source id=\"2\" name=\"test.csv\" resource-type=\"file\" resource-id=\"0563668a-6cf0-42ce-8a96-572ef9f04f3e\">name: FILE_TEST_ID\nscore: 9527\nprovider: None</source>\n<source id=\"2\" name=\"test.csv\" resource-type=\"file\" resource-id=\"0563668a-6cf0-42ce-8a96-572ef9f04f3e\">name: MAGIC_NUMBER\nscore: 114514\nprovider: None</source>\n<source id=\"2\" name=\"test.csv\" resource-type=\"file\" resource-id=\"0563668a-6cf0-42ce-8a96-572ef9f04f3e\">name: SECRET_VALUE\nscore: 8848\nprovider: None</source>\n<source id=\"3\" name=\"test.docx\" resource-type=\"file\" resource-id=\"dd1a7a46-c108-4e66-a315-361c9bfd7d56\">Gateway Attachment Test  \nFILE_TEST_ID = 9527  \nPROJECT = AI-Gateway  \nPROVIDER = Gemini  \nSECRET_VALUE = 8848  \nMAGIC_NUMBER = 114514  \nSample table  \nname  \nscore  \nprovider  \nRightc  \n95  \nGemini  \nAlice  \n88  \nOpenAI  \nBob  \n76  \nClaude</source>\n<source id=\"4\" name=\"test.pdf\" resource-type=\"file\" resource-id=\"c2b06b7b-726d-43af-abba-80dc6e21dbf8\">Gateway Attachment Test\nFILE_TEST_ID = 9527\nPROJECT = AI-Gateway\nPROVIDER = Gemini\nSECRET_VALUE = 8848\nMAGIC_NUMBER = 114514\nSample table\nname\nscore\nprovider\nRightc\n95\nGemini\nAlice\n88\nOpenAI\nBob\n76\nClaude</source>\n</context>\n\n<attached_files>\n<file type=\"file\" id=\"c2b06b7b-726d-43af-abba-80dc6e21dbf8\" url=\"c2b06b7b-726d-43af-abba-80dc6e21dbf8\" content_type=\"application/pdf\" name=\"test.pdf\"/>\n</attached_files>\n\n读取该pdf，并输出结果"
+                }
+            ]
+        }
+    ]
+}

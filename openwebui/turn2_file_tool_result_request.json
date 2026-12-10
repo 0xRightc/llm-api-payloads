@@ -1,0 +1,326 @@
+{
+    "stream": true,
+    "model": "gpt-6-luna",
+    "tools": [
+        {
+            "type": "function",
+            "name": "ask_user",
+            "description": "Ask the user clarifying questions before continuing.\nUse this when the next step depends on user intent, preference, or a tradeoff that cannot be inferred safely.",
+            "parameters": {
+                "properties": {
+                    "questions": {
+                        "description": "1-3 question objects, each with id, header, question, and 2-3 options. Each option needs label and description.\nList the option you recommend first; the UI labels the first option Recommended.",
+                        "items": {
+                            "additionalProperties": true,
+                            "type": "object"
+                        },
+                        "type": "array"
+                    },
+                    "allow_other": {
+                        "default": true,
+                        "description": "Whether users may enter a free-form answer instead of choosing one of the options",
+                        "type": "boolean"
+                    },
+                    "timeout_ms": {
+                        "default": 120000,
+                        "description": "How long the browser should keep the prompt open before cancelling it",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "questions"
+                ],
+                "type": "object"
+            },
+            "strict": false
+        },
+        {
+            "type": "function",
+            "name": "list_chat_files",
+            "description": "List files attached to the current chat.",
+            "parameters": {
+                "properties": {},
+                "type": "object"
+            },
+            "strict": false
+        },
+        {
+            "type": "function",
+            "name": "query_chat_files",
+            "description": "Search files attached to the current chat using semantic/vector search.\nPass file_id from the attached_files block to search one file, or omit it to search all attached chat files.",
+            "parameters": {
+                "properties": {
+                    "query": {
+                        "description": "The search query to find semantically relevant content",
+                        "type": "string"
+                    },
+                    "file_id": {
+                        "description": "Optional attached file ID to search within a single file",
+                        "type": "string"
+                    },
+                    "count": {
+                        "description": "Maximum number of results to return, capped by the server RAG top k",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "query"
+                ],
+                "type": "object"
+            },
+            "strict": false
+        },
+        {
+            "type": "function",
+            "name": "grep_chat_files",
+            "description": "Search exact text across files attached to the current chat.\nPass file_id from the attached_files block to search one file.\nAuto-detected regex uses RE2 syntax; no lookarounds/backreferences, and shorthand classes are ASCII-only.",
+            "parameters": {
+                "properties": {
+                    "pattern": {
+                        "description": "The text pattern to search for",
+                        "type": "string"
+                    },
+                    "file_id": {
+                        "description": "Optional attached file ID to search within a single file",
+                        "type": "string"
+                    },
+                    "case_insensitive": {
+                        "default": false,
+                        "description": "If true, ignore case when matching",
+                        "type": "boolean"
+                    },
+                    "count_only": {
+                        "default": false,
+                        "description": "If true, return only match counts per file",
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "pattern"
+                ],
+                "type": "object"
+            },
+            "strict": false
+        },
+        {
+            "type": "function",
+            "name": "view_file",
+            "description": "Get the content of a file by its ID. Supports pagination for large files.",
+            "parameters": {
+                "properties": {
+                    "file_id": {
+                        "description": "The ID of the file to retrieve",
+                        "type": "string"
+                    },
+                    "offset": {
+                        "default": 0,
+                        "description": "Character offset to start reading from (default: 0)",
+                        "type": "integer"
+                    },
+                    "max_chars": {
+                        "default": 10000,
+                        "description": "Maximum characters to return (a server-side hard cap applies)",
+                        "type": "integer"
+                    },
+                    "line_numbers": {
+                        "default": false,
+                        "description": "If true, prefix each line with its 1-indexed line number",
+                        "type": "boolean"
+                    },
+                    "start_line": {
+                        "description": "Optional 1-indexed start line (overrides offset/max_chars when set)",
+                        "type": "integer"
+                    },
+                    "end_line": {
+                        "description": "Optional 1-indexed end line (inclusive)",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "file_id"
+                ],
+                "type": "object"
+            },
+            "strict": false
+        },
+        {
+            "type": "function",
+            "name": "search_chats",
+            "description": "Search the user's previous chat conversations by title and message content,\nexcluding the current chat. Helpful for finding details from earlier\nconversations when they are not already visible in the current context.\nExact phrase matches are preferred, and descriptive keyword queries are\nsupported.",
+            "parameters": {
+                "properties": {
+                    "query": {
+                        "description": "Exact phrase or descriptive keyword query to find matching previous chats",
+                        "type": "string"
+                    },
+                    "count": {
+                        "default": 5,
+                        "description": "Maximum number of results to return (default: 5)",
+                        "type": "integer"
+                    },
+                    "start_timestamp": {
+                        "description": "Only include chats updated after this Unix timestamp (seconds)",
+                        "type": "integer"
+                    },
+                    "end_timestamp": {
+                        "description": "Only include chats updated before this Unix timestamp (seconds)",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "query"
+                ],
+                "type": "object"
+            },
+            "strict": false
+        },
+        {
+            "type": "function",
+            "name": "view_chat",
+            "description": "Get the full conversation history of a chat by its ID after a relevant\nprevious chat has been identified.",
+            "parameters": {
+                "properties": {
+                    "chat_id": {
+                        "description": "The ID of the chat to retrieve",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "chat_id"
+                ],
+                "type": "object"
+            },
+            "strict": false
+        },
+        {
+            "type": "function",
+            "name": "get_tokens",
+            "description": "用于查询数据库中存储的tokens消耗记录，如有需求可以调用",
+            "parameters": {
+                "additionalProperties": false,
+                "properties": {
+                    "start_time": {
+                        "description": "查询token消耗的 起始时间，请结合问题进行分析, 格式严格限制于：%Y-%m-%d %H:%M:%S",
+                        "title": "Start Time",
+                        "type": "string"
+                    },
+                    "end_time": {
+                        "description": "查询token消耗的 截止时间，请结合问题进行分析, 格式严格限制于：%Y-%m-%d %H:%M:%S",
+                        "title": "End Time",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "start_time",
+                    "end_time"
+                ],
+                "title": "UsageCheck",
+                "type": "object"
+            },
+            "strict": true
+        }
+    ],
+    "input": [
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "测试api连通性"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "API 连通性测试成功！系统当前运行正常，可以正常为您处理请求。请问有什么我可以帮您的吗？"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "输出一段李白的古诗"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "《将进酒》（节选）\n\n君不见，黄河之水天上来，奔流到海不复回。\n君不见，高堂明镜悲白发，朝如青丝暮成雪。\n人生得意须尽欢，莫使金樽空对月。\n天生我材必有用，千金散尽还复来。"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "输出一段李白的古诗"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "《望庐山瀑布》\n\n日照香炉生紫烟，遥看瀑布挂前川。\n飞流直下三千尺，疑是银河落九天。"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "输出一段李白的古诗"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "《静夜思》\n\n床前明月光，疑是地上霜。\n举头望明月，低头思故乡。"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "### Task:\nRespond to the user query using the provided context, incorporating inline citations in the format [id] **only when the <source> tag includes an explicit id attribute** (e.g., <source id=\"1\">).\n\n### Guidelines:\n- If you don't know the answer, clearly state that.\n- If uncertain, ask the user for clarification.\n- Respond in the same language as the user's query.\n- If the context is unreadable or of poor quality, inform the user and provide the best possible answer.\n- If the answer isn't present in the context but you possess the knowledge, explain this to the user and provide the answer using your own understanding.\n- **Only include inline citations using [id] (e.g., [1], [2]) when the <source> tag includes an id attribute.**\n- Do not cite if the <source> tag does not contain an id attribute.\n- Do not use XML tags in your response.\n- Ensure citations are concise and directly related to the information provided.\n\n### Example of Citation:\nIf the user asks about a specific topic and the information is found in a source with a provided id attribute, the response should include the citation like in the following example:\n* \"According to the study, the proposed method increases efficiency by 20% [1].\"\n\n### Output:\nProvide a clear and direct response to the user's query, including inline citations in the format [id] only when the <source> tag with id attribute is present in the context.\n\n<context>\n<source id=\"1\" name=\"README.txt\" resource-type=\"file\" resource-id=\"560faa54-8bde-4d7e-9e51-48335619ff25\"></source>\n</context>\n\n<attached_files>\n<file type=\"file\" id=\"560faa54-8bde-4d7e-9e51-48335619ff25\" url=\"560faa54-8bde-4d7e-9e51-48335619ff25\" content_type=\"text/plain\" name=\"README.txt\"/>\n</attached_files>\n\n读取这份文件"
+                }
+            ]
+        },
+        {
+            "type": "function_call",
+            "call_id": "call_Fl2vsFxI6FzYHaaxKV66D9VZ",
+            "name": "view_file",
+            "arguments": "{\"file_id\": \"560faa54-8bde-4d7e-9e51-48335619ff25\"}"
+        },
+        {
+            "type": "function_call_output",
+            "call_id": "call_Fl2vsFxI6FzYHaaxKV66D9VZ",
+            "output": "{\"id\": \"560faa54-8bde-4d7e-9e51-48335619ff25\", \"filename\": \"README.txt\", \"content\": \"Gateway attachment wire-shape test set\\n\\nFiles: test.png, test.pdf, test.txt, test.docx, test.xlsx, test.csv, test.json, test.py\\n\\nCommon probe fields:\\nFILE_TEST_ID = 9527\\nPROJECT = AI-Gateway\\nPROVIDER = Gemini\\nSECRET_VALUE = 8848\\nMAGIC_NUMBER = 114514\\n\\nTest prompt 1: Read the attachment. What are FILE_TEST_ID and SECRET_VALUE?\\nTest prompt 2 (same chat): What is PROVIDER and MAGIC_NUMBER in the previous attachment?\\n\\nCapture: (1) raw OpenWebUI -> Gateway input; (2) Gateway -> provider payload; (3) provider response; (4) next-turn raw input.\\n\\nAll data is synthetic. Do not use real credentials or sensitive files.\\n\", \"updated_at\": 1790713051, \"created_at\": 1790713051}"
+        }
+    ]
+}

@@ -1,0 +1,204 @@
+{
+    "model": "gpt-6-luna",
+    "stream": true,
+    "tools": [
+        {
+            "type": "function",
+            "name": "GetTime_mcp_gaig-mcp",
+            "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+            },
+            "description": "查询当前时间,若有需求可以调用",
+            "strict": null
+        },
+        {
+            "type": "function",
+            "name": "GetUsage_mcp_gaig-mcp",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "start_time": {
+                        "type": "string",
+                        "description": "查询token消耗的起始时间，请结合问题进行分析，格式严格限制于：RFC3339"
+                    },
+                    "end_time": {
+                        "type": "string",
+                        "description": "查询token消耗的结束时间，请结合问题进行分析，格式严格限制于：RFC3339"
+                    }
+                },
+                "required": [
+                    "start_time",
+                    "end_time"
+                ],
+                "additionalProperties": false
+            },
+            "description": "用于查询数据库中存储的tokens消耗记录，如有需求可以调用",
+            "strict": null
+        },
+        {
+            "type": "function",
+            "name": "WebSearch_mcp_gaig-mcp",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "search_queries": {
+                        "type": "array",
+                        "description": "根据检索目标构造简洁、明确且相互补充的英文关键词查询语句，每条查询建议包含3至6个单词，至少提供1条，推荐提供2至3条，以覆盖不同检索方向，避免重复或仅对同一查询进行措辞变换",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "objective": {
+                        "type": "string",
+                        "description": "使用英文自然语言描述完整的检索目标，明确需要获取的信息、相关背景、关键限定条件及来源或时效要求，确保检索目标具有独立且完整的语义，使搜索服务无需依赖当前对话上下文即可理解检索意图"
+                    },
+                    "after_date": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "限制搜索结果的内容发布时间，仅检索指定日期当天及之后发布的内容，使用 YYYY-MM-DD 格式。对于近期新闻、市场动态、政策变化、软件版本等具有明确时效性要求的查询，应根据当前日期及用户需求合理设置；无需限制发布时间时传入 null"
+                    },
+                    "mode": {
+                        "type": "string",
+                        "description": "检索模式，可选 fast 或 advanced。fast 侧重低延迟检索，兼顾检索速度与结果质量；advanced 侧重更深入的多跳检索、复杂信息关联及相关证据提取，具有更高的检索延迟",
+                        "enum": [
+                            "fast",
+                            "advanced"
+                        ]
+                    }
+                },
+                "required": [
+                    "search_queries",
+                    "objective",
+                    "after_date",
+                    "mode"
+                ],
+                "additionalProperties": false
+            },
+            "description": "根据用户需求及当前任务进行互联网信息检索。若当前模型已提供可用的原生联网搜索工具，应优先使用原生搜索能力；当原生搜索不可用或无法满足当前检索需求时，可调用本工具作为补充。",
+            "strict": null
+        }
+    ],
+    "text": {},
+    "promptPrefix": "",
+    "input": [
+        {
+            "type": "message",
+            "role": "user",
+            "content": "查询昨天消耗了多少tokens"
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": ""
+        },
+        {
+            "type": "function_call",
+            "name": "GetTime_mcp_gaig-mcp",
+            "arguments": "{}",
+            "call_id": "call_c7a98d252a564cd19ff750856ed92226"
+        },
+        {
+            "type": "function_call",
+            "name": "GetUsage_mcp_gaig-mcp",
+            "arguments": "{\"start_time\":\"2026-12-05T00:00:00+08:00\",\"end_time\":\"2026-12-06T00:00:00+08:00\"}",
+            "call_id": "call_a24542eb63154b6ea2e63ddd913847fd"
+        },
+        {
+            "type": "function_call_output",
+            "call_id": "call_c7a98d252a564cd19ff750856ed92226",
+            "output": "2026-12-06T23:22:00+08:00"
+        },
+        {
+            "type": "function_call_output",
+            "call_id": "call_a24542eb63154b6ea2e63ddd913847fd",
+            "output": "[{\"model\":\"gemini-4-hydrogen\",\"total_input\":22950,\"total_output\":1413,\"total_tokens\":26934,\"cached_tokens\":2283},{\"model\":\"gpt-6-luna\",\"total_input\":104292,\"total_output\":4943,\"total_tokens\":109235,\"cached_tokens\":69550}]"
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": "昨天（2026年12月5日，按北京时间）共消耗 **136,169 tokens**。\n\n- gemini-4-hydrogen：26,934 tokens\n- gpt-6-luna：109,235 tokens"
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": "再次查询，不是你查的有问题，而是在开发测试"
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": ""
+        },
+        {
+            "type": "function_call",
+            "name": "GetUsage_mcp_gaig-mcp",
+            "arguments": "{\"start_time\":\"2026-12-05T00:00:00+08:00\",\"end_time\":\"2026-12-06T00:00:00+08:00\"}",
+            "call_id": "call_f8ca0c0d7950491fa648b3c33e1f251e"
+        },
+        {
+            "type": "function_call_output",
+            "call_id": "call_f8ca0c0d7950491fa648b3c33e1f251e",
+            "output": "[{\"model\":\"gemini-4-hydrogen\",\"total_input\":22950,\"total_output\":1413,\"total_tokens\":26934,\"cached_tokens\":2283},{\"model\":\"gpt-6-luna\",\"total_input\":104292,\"total_output\":4943,\"total_tokens\":109235,\"cached_tokens\":69550}]"
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": "重新查询了昨天（2026年12月5日，北京时间）的记录，合计 **136,169 tokens**：\n\n- gemini-4-hydrogen：26,934 tokens\n- gpt-6-luna：109,235 tokens"
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": "再次查询"
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": ""
+        },
+        {
+            "type": "function_call",
+            "name": "GetUsage_mcp_gaig-mcp",
+            "arguments": "{\"start_time\":\"2026-12-05T00:00:00+08:00\",\"end_time\":\"2026-12-06T00:00:00+08:00\"}",
+            "call_id": "call_362de2cb9a4446c2bf105de01d0a79ae"
+        },
+        {
+            "type": "function_call_output",
+            "call_id": "call_362de2cb9a4446c2bf105de01d0a79ae",
+            "output": "[{\"model\":\"gemini-4-hydrogen\",\"total_input\":22950,\"total_output\":1413,\"total_tokens\":26934,\"cached_tokens\":2283},{\"model\":\"gpt-6-luna\",\"total_input\":104292,\"total_output\":4943,\"total_tokens\":109235,\"cached_tokens\":69550}]"
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": "再次查询了昨天（2026年12月5日，北京时间）的记录：**共消耗 136,169 tokens**。\n\n- gemini-4-hydrogen：26,934\n- gpt-6-luna：109,235"
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": "再执行一次，随便换个时间"
+        },
+        {
+            "type": "reasoning",
+            "id": "rs_02bb5053eacd38f9006b157e7aab7c87d0b7da020915d2f413",
+            "summary": [],
+            "content": [],
+            "encrypted_content": "gAAAAABrFX56laF6R_MdPGLGznR7K8VyPVNOCcrCJm0wqGmzcgAj4LhqUF0wzQmucNJvjGxze3pPk-SLviLuALu_mzA--oxg2JnSYe1oMxnrLJjepg44-kUXffMUPPi6W3IRImAmG660aCkGUqprCBX1o4TDrFokS2sa19OGqtoa_aZ2ztOgAqRHM5HmwdD3ErOYBjPyWX2prQq1HMw-P11Obinc65fSnHTf-n9dfhhTZNGEP50eQDIxXyaGIi1fuvgOTct2KplyqMqzF_-feZKZAIUAHHZASuQIEO0oXdsdgtENh52qISoi4xPl0HU_f20pff1oMoPEalEoZaDqo8lP-C4hy_cHhjnCRhJwPu5ruJgQwXX-PnBVVX8jm7tOjSANVqTF_b63tdVKkUZHVZ1OPd9QCmGA-I-7dCgvNEm8uYCZUVcE7Iui5D6s58TnkAfMheChtR_PWFcLzwch8K7gCgReIDjMrMEw3IDHcwW0Okx6z0JDEgOxrAYEPUHfU_hjGgrTKVj8LWiTCOOuRl01KcdTbli65Dz9O65X7niLFia8C0rVrJlor8lzT1kiTNrzBvqzF0CUMXVP6_e8tYnwDs1yTf-Ede3ZXZKcygtuS4O5Nlp0dTDhuDvqR-mwCk8t_ITdu4gzD60etXiesmxA2DidQvWRUEjeQ60WZ4B7KcWz0Bj7Ea9PdjStV6kgCO4uAfAxqWtpd3300MXPH7WCfZeewEbDZY2HfQDBpLY7VKL9629qikz1JyQ8QhBxZQMw2lMuQARuhapfp6bOZCb0Ow4DiEaFxwPobvxcSzBQYuT-FDGzjQI52FkmAvIQTMor0s2tOD2fJcYEud66ZdnLbFhg1s11oR6oXanJKmQ8zXlu9FJGXyesn03GrTtj9wHnW0Sw-CLYtvsA5ywlD0Ghbs-5aIWHhAT7f1iuJ11ZIVcwRJCqe39L_xLzOW3bMZ81casCi_xjGl1l6F9muaDWTzsWV5wbW5YP55xQkzVHwAKPT0J1nPGU6JPIw22BqY7Lwgj4Pn8aompEM3DALUxoy7Kev1cFdbN4rsXhXt7Rp-tCqO4IyOtt1fzoDaCpdmhQ-9nh7hyWce1EAynv_wWwNUe8Mcnjphi4md6nv_pQMb248chYjegQEXxqJHqRDM2aasA-8Iwdo6vvlAFWT9CuPffPKdyIeeFM8pcvBPv1AamurjdOARNHXjKe_biL2NBbbaBuc2r2lmcDoqzp6AjhsN6IXYHX42mVX9BD8z2MXfCXvVD1eIewNjZ98P13f1mc0MbpOSIEQiu870SCFLlL1Kgok-ur8TOP9EFbZRh3YQ4EJZrGfMOaboipDdS9CklBYuofaUKLGdOShjfnl4iSWFkI9YXClzck4B0_TSAs7OxL6-1spWU9LgNu9jLQz95_diLzF73H9QXboSvGw2VL3Bv1TFDfZzKmWwuHavp7ZzGAAAZvJhs68gBljujugQ61CzFRamAIozwEQ950XFaXjo9bYohiT9ueMk3kPPLc7pVDGztDFGp78UGwFJrStDI5o0Eo6_T8jXyfq1Eou1qyQTs17DI0fPe6No_yi12UdY_6YAlTGYLEowQ4_J9K1la7sbkRAp9_tPZXaRAxmedjnp8IbC--2SdGlMaen_MxB2v9CO5Hq-5LHfu8OYDBYfRT9lj6MFiHXeVqiGsn9cPKgfVt-jxoM-H58EvLRYWbzVMTM_fLuBQ2ul1nwAXlkOamzdA9iJ330ypmNl-8eb-O-I221nIJmntZ5bsVDGHlXza7e0Ml5ivSzO0zm9TfHoacqKIKkVvSXfEeZ0jQB4-fPt9pz_v2sm9diMeG8AfuhnpuEMTqFAOl388GXymnDUYBTYmsDr0TVVEeQ42j6PIt9lMPCHq2o6QVZb6NtMf71KFmDX7Ah0SD-6DCF6wyuz_32LTeqz5lIBSJuvfzWeLrct7Bm3i8uN9Q3vNjthcnZIwbrpoag17w-1OY7Elch9qdcA23xPhU_IOlcub5oSwy7veXfcaAAMeOP3D8Kbp6V42bh-qBylnVGRSgjwPBgVGiVnC_GvdCVH3Q3x77d4MGxB6WaD2w7inywjjZT8DiTC5I5fTB5_zray1aFDj75g2bvkOGM1uGk5H70QGG1qYL4B3UY9RettsRWJZNfjhF5TFXKqPLvN2rk7tEH2yzARTvgw2RubRdl2MmPpuB2Km6rEG2okFfK1B9sq3VL4y1JsbatI4iKv3v02FEvLCY5QZpDnPppIYt9nmVZ76A5uP9C2BQISvY5mrFN2f2UyXASJesAz6jTLb70Y7HRgQNI3aPmpgmkZNmDkLtjy5Cyg5tWmllQlkiwSdAwAwliM3CInBpiRkSKBus3ysyLOaCVbnUuXQ-8yw6vZ_wCzSeRwlHYyvG2wMFU4sUIRX-tFTnOSypMMtphobWgXq9Xydwew68XeOQfF0aFYfD_faoEWKOi5QpywRB-REbdmqh-g0TYc-qwdAZcXJGzASPLvWx3E-84CJqxMOcVzXrDV7E7flmqPohOPk4BLS8g4PVxeyaho6fdBaZ4mbIqcFDAgU3SWVFKKTYZSXYoSuNXAZwVFDiFRYbiii65KvwlwLNG5MW_XPIpfE4RIkevA9HEV3rmBOIpW_fTcdUTrLOFPR6Blvn5jYK5azXFwWHZ-qwBBO9BAaO0MMRwEQyLM42H_0Rf2dPOtWkJMoqAQ0OjKL9z7qj9lY7kXNMWfj-DK2f1EOJSzyvxA06UdDF4W7yMQ8__hAi0RWClSLv6Is7L90gZ_heyx_ZKpCaTWA5DBBPtGAOhTVRTGkUDio4G9ci0AL_Lipk2j2QEK2n39PNJXm9ctXM3iseGkH7OlyQewCkcjel3Ca9SFze_UH4_ldpjwBXp6UcJ32zi_0pqyUhtOdlghd1qf-lIQFGwsST9GtYpr45n_x7bcPs8bXLjTBTUppi-3zczbNcEjykQpjuIBkTfoPcqXRmAQS9hQXUSXUhkZ21VC4WwbpapwyqMbUag85wEZKUSRKHei5yMidShCoTQPk2OBZL_04u36rII_cL3Zd65MFClfkBC22JTyoKA80UoFq5kFzTVR0kJtPhiRx5xNR32aeU5kTlaAqQ1Y-NG6wuGZ6kDSYxPUFlJdZuZe1_RYLRcbNdasozMkr8jZKN9tVoxvERny7wZYLRjEdK2Dv6dtXOht_K4AqPxxNtX_cglaTsrRvwx9GwapLM-ATmRD34T6JfIBs8Bcz-vRqF0KLFJW9cv27Uchr6oo9nBYePE7r4-vz-gEj909MzaRG3ePtrUfDNlVhi_C_G_6gQgchrQ0HxgRP1Mf3NzomfQQBs8repmQydO_QF7UQsJu10PiEfjnnMYLXnTZAi9voFYBT7nxDDJnPbfXaDTn-LSzNn8NKG9AJr0vHcfA4NSC-zAbm48EHN1ebM03w9kZ0LOIMhBd_AZD2UlpMEhzgQPBURFX8CJcMsofiosW0_xjOZzplSeKTrpe-INJ_z7oguyhQLwqMG7dkxlma0-T6TsJ6-xq0zU4I8VCZBPhgL-nuKpnL-2srOZrLDnP0n0_82yymsbx5ibSCSqlfl6Ms5u1UYjW22vhN-J_eBJ95D7Ox9lqmVg99ZqjuSL1gMKfp1UiJmzabuplw4RRHVe7fizujoZLjJ9O4LkM6bZd0DV0V4ZnnCE-6e784yAx-kAqxoVeX97q17TDBOWfkA_nw-X-4iJjbVuinfIbI8EGf5NI9Silp4HTLonzsybt371JE7hHt3GZox-8_4yYH19pgSctFDudVLEy_1kWZw9CiLeaQk4ILLXpLKMxKTzo8Bualfj67mUa5UtXQAIU0jiM8JfkzetLHkPjEWZix0bS2X7MxyqAO8lGXr51T78_nPoDODqKpA9lgi0uoyHOF4K3wFifYY3ZS6chzOsrkI9pUd7FPMXivobZbv8PWC2R5SpCx5WkndctvvW3teEO47I1Kd9p34DAS3SURwTYmM0thJVMi3NaJeww9MzjVjO5eM_zLiy5ERZvyC1hFTLH0iztnWVEK3-u2vp_0Mk6pu1thSC8wNTfFer4UG1wJYP_zNyIQ6aCeDN_zKPSDv2RflKbh74uYvGwB4IgLUU0k2sa1ikDlr7f2HGowplskKH7nq9FY_mHe9DXh1ejXmHazzvadhOOJ1yZ26tBP46JSk_i6GJ57Tt3iDPwM811KE-w-VZaR0sHE4k6Y1dYLJsFMfS7SrWN5MGX-YzX1-sc_s4DcHidQ4Z0u1NzG1P-EQZlSUdDVbNQPZr8LXIwMIH1fcgsd8LAHTLKAqq0P7k4p4XAG2jy5OqVn5N71glOF2eqWiGZYxlsFBG_Btb3t49gV9TB-rkkPYIp__duaKdhOne2C-aLVnSsw7nBxQY348y0S-PyestiEwDKhbmxGRACTj4nGCM2fPu2BWJNlVObpKEKD54yFDQlptARhidalPVr8TkbHr0cO2yb7xYvLLQ_oT9QayikTLlT5_pl7xN4i4qVETdJpI3w3BNZv3aU7MkYvgqK_P5nyjFf5SW7_XNKnGKMexnZwB_UDU1jPzZdwJVhC7Qm8nFX1ZfLXb55l9nwJDMeA8PtroQlfV7JRGRjqpsLtSu57x2cS6pjRXT5D2HPnFFCu657bC50PUw11Y-eCzHfKROuBFb0NLbV4bTdIA_ACuv0OQinBUB2s2aN-sTn1-Ru9oSsmIyBNmnm1T-MOXyuU5X9ZmuAOd-4hJ54EfxCvpLRUOCOvQsdlN92Xm-YnfpnmVwPemnk8QV6YbC2UuT87p7W-x0n3TPFh6sxpGB3F93eYH0hcAr6uOxlaB"
+        },
+        {
+            "type": "function_call",
+            "id": "fc_02bb5053eacd38f9006b157e7ac4b887d0b0b0884937c31781",
+            "call_id": "call_13155df24bcc4fac86c6f48cd02ed6d5",
+            "name": "GetUsage_mcp_gaig-mcp",
+            "arguments": "{\"start_time\":\"2026-12-05T12:00:00+08:00\",\"end_time\":\"2026-12-05T13:00:00+08:00\"}",
+            "status": "completed"
+        },
+        {
+            "type": "function_call_output",
+            "call_id": "call_13155df24bcc4fac86c6f48cd02ed6d5",
+            "output": "指定时间范围内没有 Token 使用记录"
+        }
+    ]
+}

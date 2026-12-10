@@ -1,0 +1,34 @@
+"input": [
+  // 1. 最初的用户提问
+  {
+    "type": "user_input",
+    "content": "帮我看看现在天气"
+  },
+  
+  // 2. 🚨【核心！】把存下来的签名塞回 thought 里！
+  {
+    "type": "thought",
+    "signature": "EmAKXgFpFH0TzgFi6DYoE5Aj..." // 就是你存的 saved_signature
+  },
+  
+  // 3. 把上一轮要求调用的那个函数名和参数复述一遍
+  {
+    "type": "function_call",
+    "id": "call_abc123",              // saved_fc_id
+    "name": "get_weather",
+    "arguments": {"location": "Suzhou"} 
+  },
+  
+  // 4. 这次你带回去的真实结果
+  {
+    "type": "function_result",
+    "call_id": "call_abc123",         // 必须和上面一致
+    "name": "get_weather",
+    "result": [
+      {
+        "type": "text", 
+        "text": "{\"temp\": 25, \"desc\": \"Sunny\"}"
+      }
+    ]
+  }
+]

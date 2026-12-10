@@ -1,0 +1,102 @@
+event: message_start
+data: {"type":"message_start","message":{"model":"claude-sonnet-5-5","id":"msg_011CfhH79ZFU3vrjMs8QiZE4","type":"message","role":"assistant","content":[],"container":null,"stop_reason":null,"stop_sequence":null,"stop_details":null,"usage":{"input_tokens":4,"cache_creation_input_tokens":1752,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":1752,"ephemeral_1h_input_tokens":0},"output_tokens":8,"service_tier":"standard","inference_geo":"global"},"diagnostics":null}             }
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}       }
+
+event: ping
+data: {"type": "ping"}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":""}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"CAQSrgkKEAgSGAI4AUIIdGhpbmtpbmcSDBhq8Pit//7sCTQgPhoM8Lkwob4MNdJQQy+XIjAkkilSIEWOCXmV1ASr7h79Qj1gKE2ZTvhaKgDLSC5jiURQth+P8BDBDuBj2KUJMpQqywgrY90RVutIUDfPm09e53fPloIkpp3zRQDk61gHPvgcL10x5hdXkpsf18LsefmU1RnSyhakJ1HQMt+joMHAFNk81pR0ktG710nF9cSGaNwQBHJyczXUWfH67MARcTQ97m9y1Boah5vl6s8beZRPCcUvWFj5d0I62KGUKvWbcaS5SdgLchOAC6kN+7y+e/QRlMqSqm3zaUkiUWkD/lWX3ZGXVgwWvkymRJZHrpbsaMGjOvcEO9BUm0fkzSjgq9+Tihr9SM/DRi5Nu0JG+kB1s//4oqpGYAisrR0KFvFTe64843YpuptOnvfRAZ3qMoXn8wNa7vN1JUw8PXVz342+TYk+T3UrcsEeWKQAVkfNX5KM+F7x2csCfX+5lASBxL/OH2mPBOBSohTQuWltHww9DroKNsHcVUL/k1zpu96JiKs6NeQt25H4BdOj46iUkyYeiXTQovxfgjHGy55LLNQG0Jm6eH8XA57T/7UMhd7CZi8JfNq717J0zvHY4VIcee6JpICxMH3pPfWMB0yjb7wbd0mb6Hnd0K2wmJjBVjVBYNPqH0gtKkunqlIHfdGDesnxPXqG0nLpPEO4DXSWg4c9lMN6rkoldafTB4Tl9hreUUIeHW6x1hJdwIFsHTWx8B+7OSONHgpLOO7GVOUiDCummU/ax8bwBkdVu9t2NZQEnZxY6yvNPNYg6SC/ELi4BxlPBGpFiUtpt8Xr91e1xQiYZ42da3qHBXnK0G34E8RWZCgeaye18h04s0Y/bWnsUB0pJTe7Whefr9oStgEcX2QTE+KtSTTIGEvS1TvNk+NqLPLu3DJAa0fFWj6Sm2Q89B4ozg5Iow5Fl1UeEa08T8z8woGIMdQaThkPL0Q8WTRVZkj5EYJU8QLln3M6I7OiUOuE0hdci6QlY68xHRER8xb37bRE9nYCZ5ih/qYClIzElkQzx3FdldTPZgUlFDNJ1K9Vb1TRuuiGesiHJmFKpZNNpY8llel/O0kSMTRjO9r4dwM5Ms/9CwuCcEaCOqUBITDzyYPHz4bCFbrbOUpC7WePOb1zD7KYpc3l49nUsPdYvi52j1WAkfa+vjLaUG4/qg2saHOjhjBeT7uYZ/o9jl4WdlOplgPTAWBfTGOTjiH2WA7PNUMLucHez7bWF81dlDu6lohTxnG3KeW7gtLlR4bP5EduIebgFAdEAyDG75KrsYipUh4pIj1XOnntWkW9pkagsiXgQ0uc055zJbxivJKLbI2UcfNj5koIfAtjXcf8bzyBXhmpQNxNQfeyj4NEzVhYQ9/6cUJGmJBAgjBnxT30hxqyCFXLIgW+f+BXoxw1WrzQlHEoQKmD9DLPiP2kXeul9rjp2d6M75JBJeBfyU0Fa9YOq808PWYAd8xmClOdUyMvUpLnVaiXFm+87nuaf0YCy7KsBRH18kTzhvINFM8iCz+IBpLBkhykc61rjQwFWiOXAq8NjcSxJN+xAawSGAE="}  }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0             }
+
+event: content_block_start
+data: {"type":"content_block_start","index":1,"content_block":{"type":"text","text":""}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"收"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"到，"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"rightc。我来"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"调用工具测"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"试连"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"通性。上"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"一"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"轮我没有调"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"用工"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"具就给出了"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"日"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"期和 token 数据，"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"这"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"些数据没"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"有依"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"据。"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"我"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"先"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"获"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"取当前时间，再重"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"新查询。"}           }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":1}
+
+event: content_block_start
+data: {"type":"content_block_start","index":2,"content_block":{"type":"tool_use","id":"toolu_01YFMnk4phDeGRKjSPUUYwWD","name":"get_current_time","input":{},"caller":{"type":"direct"}}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":""}              }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":2  }
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"container":null},"usage":{"input_tokens":4,"cache_creation_input_tokens":1752,"cache_read_input_tokens":0,"output_tokens":283,"output_tokens_details":{"thinking_tokens":189}}              }
+
+event: message_stop
+data: {"type":"message_stop" }
+

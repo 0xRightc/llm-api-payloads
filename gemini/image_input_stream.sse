@@ -1,0 +1,39 @@
+event: interaction.created
+data: {"interaction":{"id":"v1_ChdTajYxYXJXeU10aXgwLWtQbWFMUzBRRRIXU2o2MWFyV3lNdGl4MC1rUG1hTFMwUUU","status":"in_progress","object":"interaction","model":"gemini-3.5-flash-lite"},"event_type":"interaction.created"}
+
+event: interaction.status_update
+data: {"interaction_id":"v1_ChdTajYxYXJXeU10aXgwLWtQbWFMUzBRRRIXU2o2MWFyV3lNdGl4MC1rUG1hTFMwUUU","status":"in_progress","event_type":"interaction.status_update"}
+
+event: step.start
+data: {"index":0,"step":{"type":"thought"},"event_type":"step.start"}
+
+event: step.delta
+data: {"index":0,"delta":{"signature":"El4KXAFpFH0TlvP/Cn14zsI5iNmXEQSr7TPSL8Ir012Al00Y/iSecireStYcLsVbaE9sapf6saBsx9NkvTgb3X6hZ5agYnbjIlC7TUcQswLg9VrnkDaygilrW7HW0ArJ","type":"thought_signature"},"event_type":"step.delta"}
+
+event: step.stop
+data: {"index":0,"event_type":"step.stop"}
+
+event: step.start
+data: {"index":1,"step":{"type":"model_output"},"event_type":"step.start"}
+
+event: step.delta
+data: {"index":1,"delta":{"text":"图片中的英文翻译如下：\n\n* **Returns input token counts of the request","type":"text"},"event_type":"step.delta"}
+
+event: step.delta
+data: {"index":1,"delta":{"text":".**\n  返回请求的输入 token 数量。\n\n* **Returns an object with `object` set to ","type":"text"},"event_type":"step.delta"}
+
+event: step.delta
+data: {"index":1,"delta":{"text":"`response.input_tokens` and an `input_tokens` count.**\n  返回一个对象，其中 `object","type":"text"},"event_type":"step.delta"}
+
+event: step.delta
+data: {"index":1,"delta":{"text":"` 设置为 `response.input_tokens`，并包含一个 `input_tokens` 计数。","type":"text"},"event_type":"step.delta"}
+
+event: step.stop
+data: {"index":1,"event_type":"step.stop"}
+
+event: interaction.completed
+data: {"interaction":{"id":"v1_ChdTajYxYXJXeU10aXgwLWtQbWFMUzBRRRIXU2o2MWFyV3lNdGl4MC1rUG1hTFMwUUU","status":"completed","usage":{"total_tokens":1256,"total_input_tokens":1170,"input_tokens_by_modality":[{"modality":"text","tokens":105},{"modality":"image","tokens":1065}],"total_cached_tokens":0,"total_output_tokens":86,"total_tool_use_tokens":0,"total_thought_tokens":0,"raw_prompt_token":1203,"model_invocation_token_counts":[{"prompt_tokens_details":[{"modality":"text","tokens":138},{"modality":"image","tokens":1065}],"candidates_tokens_details":[{"modality":"text","tokens":90}]}],"non_grounding_model_invocation_token_counts":[{"prompt_tokens_details":[{"modality":"text","tokens":138},{"modality":"image","tokens":1065}],"candidates_tokens_details":[{"modality":"text","tokens":90}]}]},"created":"2026-09-24T15:14:20Z","updated":"2026-09-24T15:14:20Z","service_tier":"standard","object":"interaction","model":"gemini-3.5-flash-lite"},"event_type":"interaction.completed"}
+
+event: done
+data: [DONE]
+

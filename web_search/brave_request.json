@@ -1,0 +1,21 @@
+{
+    "q": "查询关键词最多包含600个字母和75个单词",
+    "country" : "US",
+    "search_lang" : "en",
+    "count": "搜索数量,default 20 max50， min 1",
+    "safesearch": "成人内容过滤 enum(off,moderate,strict)",
+    "spellcheck": "拼写检查，这个似乎要开启另一个paid plan的api付费层",
+    "operators" : "是否启用搜索运算符",
+    "operators_fallback": "搜索运算符失败后，是否回退到正文搜索",
+    "maximum_number_of_urls": "llm context上下文中包含的url数量",
+    "maximum_number_of_tokens": "LLM上下文回复最大的token限制,min 1024，max 32768，default 8192",
+    
+    "context_threshold_mode": "搜索质量与信息噪声控制的核心参数之一 options(disabled,strict,strict,balanced)",
+    
+   "maximum_number_of_tokens_per_url": "单条查询url最大token，min 512，max 8192",
+    "goggles": "string| []string |nullable",
+    "freshness": "搜索时效限制 (pd,pw,pm,py, YYYY-MM-DDtoYYYY-MM-DD)",
+    "enable_local": "基于地理位置的本地搜索召回",
+    
+    "enable_source_metadata":"Brave 在响应的 sources 字段中提供更多关于来源的信息"
+}

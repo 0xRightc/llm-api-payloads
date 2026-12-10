@@ -1,0 +1,1101 @@
+event: message_start
+data: {"type":"message_start","message":{"model":"claude-haiku-5-5","id":"msg_011Cht9Pdj9n4pmnAqhpYkAc","type":"message","role":"assistant","content":[],"container":null,"stop_reason":null,"stop_sequence":null,"stop_details":null,"usage":{"input_tokens":2878,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":4,"service_tier":"standard","inference_geo":"global","speed":"standard"},"diagnostics":null}   }
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}
+
+event: ping
+data: {"type": "ping"}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":""}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"CAQSuQcKEAgUGAI4AUIIdGhpbmtpbmcSDNRxd3Mjl1PmzUS/cxoM7mc7VuJCMA0ttr8MIjAf4QP55nQ046wVSuMjqnBevpKL90763/px/gw7Q9P14Xt9ieTDtNEwgOpfJfb0SjIq1gaC8Uw+pwao1davWEbnhfHbiPZ894xwQ76Vvu4w420E/fCKOAUtW9tRAeV1tRZd0qqa6lTWNKKBl9Dd3JlOz8TZN3TEPtqnRvj4JoKkXomxY3GNdw9OLb9e81CwinY25jYsdMyvZ7IG7cw2AC/dQ4JeH6p0o1QneZ0DEU2A1Mz8AodJeWnhp1nF95T8DY9WJeDoCLawktdWysQA4vbk7icfoqr/gIFv3zFSHg6Z/tRhb0yc1SR6RUQH7yIIVs1l7cIa6Xab3OGz1RmP8bZdOX7s4qucwlRQtpamn3Dh7KB31VdtSyDdYb5j6bhd+8T+nRoRbTqnh0yeN4/An162Wwuqz9p27CR9PwCtfbiUEZvLwdfHkwABbBWn44etlcwBqmOuggiwGUfL7DheKWewoUysD3RHhjnjj0mDSRKO8AtsPLL/ZYisjOHwNfEUAX9w+sB2XRknwOfQeg+1DzHVA6437jdqTf7kciMCKrpyOgptn8hVc15Ybux6Yi4go8dBNtFTPiku5HAkhItpA4M6BVWg05K3mzmwU98AJu4mZ5n0Efe0DB1r9fskXS88G9382SM2SqycG0BSqgE15ENf/ffVaYsvfH2LMSDmQ2yciyAMEpoaMPj5bw1a1Zf7PJVCxyvyYdSeWemqf2OAqgRM6fVOu586WJPZHEJC8n58cT8lvWnbuTmuyYQ1BD83EN/Yz05DrNV9OpYw2FCn0+asxEA56YE2QF4rDgS/Do/BAw4Txjw/JVaSn6/m6K4cyh0DZxp9q+SDjqPmyxLxTU2bfk4SNHbxPvd6557UTu+uGzkFnWtSbqAsfK7SwW9JStQVz1fa4YE9dGRfhK068qlZDsgllei99ItrraI+TJJuz+Ju5miEL/P5xNA0xCeOnz3TKB2NKZTw4bP7Mn2il5+ePIebZxchkHfVcZzBI31vZ4F2Oo10uoD3FmYlsZDuRkCybV7UmsdNH44pY8N5MLM1Qskh1PgKfxfRvrZ4h4JmoFMdpZsw7EGUT/v7eUA/YV8KE9NHGhZmitexk7JDlnbYcOJyBsVH3VAOpDH1oDzAncRqtmj0WGgG7D8MODoBu6Y6VZ7X2jdtJ7bDcYwRbMivpLo1yk+rvoFud2US3rGVoHTvJoK9P9tq1RgB"}  }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0         }
+
+event: content_block_start
+data: {"type":"content_block_start","index":1,"content_block":{"type":"server_tool_use","id":"srvtoolu_015yuH343YUJwKuyHG4cHvNj","name":"web_search","input":{},"caller":{"type":"direct"}}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":""}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"{\"query"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"\": \"Go "}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"1.27 re"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"lease n"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"otes\"}"}            }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":1               }
+
+event: content_block_start
+data: {"type":"content_block_start","index":2,"content_block":{"type":"web_search_tool_result","tool_use_id":"srvtoolu_015yuH343YUJwKuyHG4cHvNj","content":[{"type":"web_search_result","title":"Go 1.27 Release Notes - The Go Programming Language","url":"https://go.dev/doc/go1.27","encrypted_content":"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","page_age":"50 days ago"},{"type":"web_search_result","title":"Go 1.27 is released - The Go Programming Language","url":"https://go.dev/blog/go1.27","encrypted_content":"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","page_age":"113 days ago"},{"type":"web_search_result","title":"Go 1.27 Release Notes","url":"https://daily.dev/posts/nmfkkkeoa","encrypted_content":"Et8JCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDDsKNF6KyCd5MK3O5hoMqbm9rAAMaAOYa1VfIjCqT7uPr1j0qGXkWWiwkwSXWF8VNFB/DxgT2Ey3tQYF5kyvJJq6GUgHB0wCSmCSZUkq4ggC5ppOHvl6TqdNfJogkwouxpPYwptn/l/Od7KNNwi/H5jr3GjuzGavpULir9RaEQwvtBoLmiezhI4Ry/XyupqPX3QMY1P2hC18LBoQ+lLw7UQn+SbN9s8crszBJ8cTDYY7Dv3dtbCYcAKM/wDS+RmSff6Ap7m97ixzxxMF1aBYbjGEDy49oB0CdTdDofo8zOue98o+pIzUYlf/pge42Y9D0tNnH6A7XAzwA6qOmBRFCCgpO6IvBwHeGjB9SAfp7Pd96Mrn9/2y7q9pENtn/AVgzdMJHvbN1Uc+6DPHFoyZE1hMQqPT0l2r78x+AlZ4vJGonzo5UqPXBqJzo3/7HRdPwe9ebGiCqbrifawdELMe/lbAbuPDdT8b5jrAQH9wlXldoBX9/b/z8kyNWBWWy9qgHdCes2WaXplX8zGJKzWbLgqDMpl0q1zFKeBibCFu6oHgSUoOgfeze0KlAaoijLp8BmR1gkqFT1stR4fiGJUHHy9gMv2CNmw0vDTXFF48+sLYvtmAKdvvOjRSxE84NsbQjvq/D8BexCFGVkokQhDS9nuCUq5u8JxV2vq644d4/X1A59F8DhGj+mXYF1+H4CrYP35WqasGew7Ff+pcpqKlNMC1HATqL3OgSDrU4V2OmoTEJzYEcSQ66pOwfZL+qG5nncSDISwSGytQJb1wsfo8HM9wzxTV9oCC2eqhR5VEVoTHZ2/uSVA/AIyIdQQ8jKTU62TGhrdsUDh6VRnnxsOd3tE0yqTzRrGv9lCCBrgQHuv3dYrGt4HAGhhBAaAuvzixoGTTZwcGxcjmtdVtg1nS/4gAOpLYxWXtFmwTCwvd7YRCSV4KE0hxOdt8mjZ8ygF0gZUzbYQt+GGOENNfIAzBDad62qxz9h2Qm6qJaezEPVTIx2zJLCEx8777yM+w0Dqic3dY/UHSkw/GzzZpNKF2wKf/mFyH+Y73rqvQEKru22lOLZoviPGO1ZWejME44ZtU0r5YIXVHN+i1IfMMPvQbKLx+QmMkWdZbnb9ZtTGKdfPjjPNObD8qgq1L1AwFW1msCUhlTUNV++LbZIYIyL0/b7imEQMEtHOosLs05VHQVKjfvv8vmMaj32gfqqcUbyNpUKHJzlHkmhQeyBFSSruRev2ofHMX7AoGvlmtC/Ge+4A7q4eBB+6xPpIW3+/DMAjvB4dYXmKBQE4KmZ3P2drnNBVuebe0ROiaPBu+lwWxd1H0tihRftL1UEfc8dSmLaJqGNeb52nBKqruhakYbdekmpiG0ESUUNbrJlwLNoi1ceFzVvH6vLL/oIqT5njL5znVVwFQLQl+0x8pwlCp6nJcwEJ5y+i9NWf1jb33SBu6XC/RbZVZLOxRdEXBstFeD/Itlxv8zGRuIzXmiwOoYI7tSvw0XY9JLQkDrRD5MiD/VGFb7zKYpY2AJP5nCxGR7onkLSO15GUnFSI+/vEyYfnJFDzBEM7UI5QJ+ANnITjiXLNIEdhzdf6tMRoE6s160nCkTTYYAw==","page_age":"112 days ago"},{"type":"web_search_result","title":"Go 1.27.0-1 Microsoft build now available","url":"https://devblogs.microsoft.com/go/go-1-27-0-1-microsoft-build-now-available/","encrypted_content":"EpwMCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDP75MhRaKILb+W9H2hoMqbVGvJrpKDsvZzTnIjBDK+Z4TTtBxUgMwkDl2nvRzo0X5Ewjbf+MHDP6m6T6zWiZrHh/nrPMnDI2QCfJPWAqnwsFSYVLqoq4/xObM9rPLZE08TVDaALL9e2JjJNjnZQafMSTdt9gQ4Vs3sQth/RgYh+bjFrmHeKMGBxsKZBlAHEaWk7hfUft88D7s9+Za8IGYz6OFgO+wv89qeUB2zYM0lmledaGl6cYGNzb/dfq05C8vep9sU497uVjC29bsCw2AgvwOKKSvxdQbhok900dlzKCjsqlZ8t6UopRFWfBU5pDuYFICnk7xSO9aT4AleY8id21tmReQmcWt2T/K63mYVdSK/4ggIBp4rcYP2B4R8O3sE1omJIw6hDaqpMwKA8WnUPUDwt1CfUys4sgOxzVDesS2U/iwliiJJvAc5gpxPAL5gzn/9h5bhyaukZWgDvOjC8iS6VyHFtyrqJyk2EpAb7dU0YQNhS4cbY3f6Nee8EwRu+rCrI1rrileqcvDD/7xNKe2LaxuRORUbobxOXc+N609IK13/e1/6b/4+0EwW8UIX4kZ5GssKVwK7l9qjMJFDCUV+ppBZAVj5thqbdRvWetEmrQttd5sFhxDwpbC2wNt5hRi7pirusbMZNTg8SawfkvX8kLOoiTywopQhHKLn9ZRPfmRKCBlGHASmoCxxHF0cRoUjnfXWQEsBJetntIMWjBDvt2y2nCQGHCOU2HaGQbPbkCfwm9Z7aM6RtayPmN8Q6hRqCgbTIxAU+bcofVMs+bPoHZLK/40zCN0dQOAYyq+rdz2t2lsY74rakMFmCMOyaa6Gw+1KmYBdNOlgV88FQK1qdSgU97BGABZYUl4iaSSi0nZWFaNHT3sHWYfvkxFWMjoT8058F8fSPNpQm6Zt5faDTphXnEP7oQ7ox+Fm1h8WtRH9Vyb8uO5wDV01+BtQ3mWFrSmubW7gRVktdeYRkU1XRQw5S8MQ50rY2RLckiekSLat7HkSNjai9hxJ3YxyVKFb0ajYsepeAqTdh++5nCc7v5RfpPlc5yiTOft3wBxHWMpVA0ZIFY4Y4ovTE/TBszC/SHeziBFfxtEQzVLZQx14GBcIApC1CENCNkkk++b8Givp3v6lAqwaMWFlqVOr9u9QN6Qqak6OLg1FMiA9xt9WNnPAtlx/1M2ctnMEaVIvExgsZi/xc4GipR0JRIU+qfarYb7+ElAb6fzGiDc3BGh2R2TQCmPkkZnWOguT2S+DO1jHvyDmoai2R2dHWobrTx1pp54/ukr6zB5Yycz+/L7M8Mkxb9fUBzLG0szSbUJgUU2PG+ZJGJBd9AuS/f7DJHZLkKSdCBrZsSM9DzppHt/ldOQ6IWTBAtuBAe7wRs71rC931CS2loBlaBh3oQRHyGR/o3o8bJQyrT0pEmeHZlfvY81M4IyVEstWM4LwoieD6qkn2SsgGZ4ck0x7u0oBzkIH6QkMgzjZczAdb9K9jJTglYI+ywS7yUGjQzVJLfS39qW03HI4KWGmHKF9C9ngcQgmyKhCK9cNFRTCmmmXx66aV1rkmr/S7l3WbleNdALUfaLNhsKqyhp+mQrsmqK91e8y2aDNhAOM/B80jpzLfUEH2qo9oF/Dr3GCWPlqppgPc6ddnQ9P2NP0/5fsHdnmDZojnLAI8OuP6aCehFxyB+vXANPA8BBw947INZE/YskFss2RpkqFZPPOZSz41J9+1pp9CuNj2AooBd5J19NBJOUvujvTZmpZzfabLBd4PIIoEcR+W3RFUsGd2r5vWqvHpij/QduExvoRd9BOStP+M296/T1IpPKVqf/hvKEQEninLH45DFD2ne4J4epwcaQjnT3H6dr+OE7euTmHFkZrDgLL42cOUKtPcZ1xyof/ZB95HgdlDCt6+0ThVKB2/dh3/hTdmXgPHKHlrNU/GvKKI77ErxdTsBw511ml7+YkFUcVbL3SqGcWXPq/sHOjdBJchs9+dABB4E6srxUg8faBiofO5L84gYvAqKsYzhzRgD","page_age":"112 days ago"},{"type":"web_search_result","title":"Go (programming language)","url":"https://en.wikipedia.org/wiki/Go_(programming_language)","encrypted_content":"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","page_age":null},{"type":"web_search_result","title":"Go 1.27 (2026-08-19)","url":"https://goframe.org/en/release/golang/go1.27","encrypted_content":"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","page_age":"20 days ago"},{"type":"web_search_result","title":"Go 1.27 Release Notes: Breaking Changes and What's New","url":"https://levelupgo.dev/blog/whats-new-in-go-1-27","encrypted_content":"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","page_age":"108 days ago"},{"type":"web_search_result","title":"Go 1.27 interactive tour","url":"https://victoriametrics.com/blog/go-1-27/","encrypted_content":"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","page_age":"132 days ago"},{"type":"web_search_result","title":"Go 1.27 Release Notes: Generic Methods, UUIDs, and Better Diagnostics","url":"https://www.bbarroso.page/blog/go/1-27-release/","encrypted_content":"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","page_age":"124 days ago"}],"caller":{"type":"direct"}}         }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":2   }
+
+event: content_block_start
+data: {"type":"content_block_start","index":3,"content_block":{"type":"thinking","thinking":"","signature":""}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"thinking_delta","thinking":""}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"signature_delta","signature":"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"}              }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":3               }
+
+event: content_block_start
+data: {"type":"content_block_start","index":4,"content_block":{"type":"text","text":""}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"Go 1.27 于"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" 2026 "}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"年 8 月发"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"布。"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"下"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"面按"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"类"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"别整理主"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"要变"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"化，官方来源见"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"最"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"后。\n\n**官方来源"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"**\n-"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" Go 1.27 发布"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"说明：https"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"://go.dev/doc"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"/go1.27\n-"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" Go 1.27 官方"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"博客文章：https://go"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":".dev/blog/go"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"1.27\n\n**语"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"言变化**\n- **"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"泛型方法**："}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"方"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"法声明现"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"在可以带"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"自"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"己的类型参数，"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"这让"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"泛型函数可以放"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"在某"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"个类型的命名空间"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"下"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"，而不必"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"都"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"定"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"义在包"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"级"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"别。"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"接"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"口方法不"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"能声明类型参数，"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"也不能由"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"泛型方法实现。"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"（"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"发"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"布说明、[go.d"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"ev/doc/go1."}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"27](https://go.dev"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"/doc/go1.27"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":")）\n- **函数类"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"型推断"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"扩展**："}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"泛型函数现"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"在可以在复合字"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"面量、类型转换和"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"通道发送等"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"赋值上"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"下"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"文中省"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"略"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"显"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"式类"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"型实"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"参。（["}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"官方博客](https://go"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":".dev/blog/go"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"1.27)"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"）\n- **结构体字"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"面量的"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"键**：可"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"以使"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"用结"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"构体类型上"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"任意合"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"法的字"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"段选择器，而不再"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"局"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"限于顶层字段名"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"。（[发"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"布说明](https://go."}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"dev/doc/go1"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":".27)）\n\n**标准"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"库**\n- **u"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"uid 包"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"**：新"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"增对"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" UUID 生"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"成与"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"解析的原生支持。"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"（[官方博客](https"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"://go.dev/blog"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"/go1.27)）"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"\n- **encoding/json/"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"v2**：不再需"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"要 `"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"GOEXPERIM"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"ENT=jsonv2"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"` 构建标"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"志即"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"可使用，"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"并且 encoding/json"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"/"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"j"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"sontext 也"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"随"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"之可"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"用。（[Victori"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"aMetrics 教"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"程](https://victoriamet"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"rics.com/blog/"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"go-1-27/)，"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"第"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"三方）"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"此"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"外，经"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"典"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" encoding/json（"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"v1）现"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"在底"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"层由"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" v2 实现支"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"撑。（同"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"上）\n- **sim"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"d 与"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" simd/archsimd"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"**：新增实验性的"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"可"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"移植、"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"与"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"向量"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"宽度无关的 SI"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"MD 包；"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"sim"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"d/archsimd 继"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"续推"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"进，新"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"增 arm64 "}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"Neon 与"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" WebAssembly "}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"128 "}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"位 SIMD 支"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"持，并修"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"订"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"了 amd64 API"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"。（["}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"发"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"布说明](https://go."}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"dev/doc/go1"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":".27)）\n- **cr"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"ypto/mldsa**"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"：新增后量"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"子 ML-DSA"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" 签名包"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"。（[da"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"ily.dev "}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"摘要](https://daily"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":".dev/posts/n"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"mfkkkeoa"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":")，第三方，"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"我未能在官方页面"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"的搜索片"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"段中核"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"实"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"）\n- **goroutine"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" 泄漏分"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"析（"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"le"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"ak profile）**：据"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"第"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"三方报"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"道已"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"正式可"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"用。（同"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"上，第"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"三方）\n\n**工具链"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"**\n- **go fix**"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"：新增 at"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"omictypes、embedl"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"it、slicesbackward"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"、"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"unsafefuncs "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"四个现代化检"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"查器；fmtappend"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"f 检"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"查器被移除，"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"waitgroup 检"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"查器更名为 wait"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"groupgo。（["}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"官方博客](https://go"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":".dev/blog/go"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"1.27)、[发布"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"说明](https://go.d"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"ev/doc/go1."}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"27)）\n- **go do"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"c**：支"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"持 `"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"package@version` 形"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"式的查询，并可用"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" `-ex` 列"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"出可"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"运行示例。（[官"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"方博客](https://go."}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"dev/blog/go1"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":".27)，"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"[VictoriaMet"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"rics]("}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"https://victoriametrics"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":".com/blog/go-"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"1-27/)）\n-"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" **go mod tidy**"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"：对"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"声"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"明 "}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"Go 1.27 及"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"以上的模块，会把"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"分"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"散的 require 块合并"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"为直"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"接依"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"赖和"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"间"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"接依赖两块"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"。（[官方博客]("}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"https://go.dev/bl"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"og/go1.27)）"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"\n- **go test**：默"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"认运行 st"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"dversion vet 检查"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"，可"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"发"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"现使"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"用了"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"超出"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" go "}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"指令版本的标准库"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" API。（[第"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"三方文"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"章](https://www.bb"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"arroso.page/blog"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"/go/1-27-release"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"/)）"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"\n\n**运行时与性能"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"**\n- **小对象内"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"存分配优"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"化**：针"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"对小于"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" 80 字节的对象"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"做"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"了"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"尺寸特化，"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"分"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"配成本最"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"多降低约"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" 30%，对"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"分"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"配密"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"集型程序整"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"体提升约 1%。"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"（[官方博客](https"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"://go.dev/blog"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"/go1.27)）"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"\n\n**移"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"除与不兼容变"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"化**\n- go"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" 命令不再支持 "}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"Bazaar（"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"bzr）版本控制"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"系统。"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"（[发"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"布说明](https://go."}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"dev/doc/go1"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":".27)）\n- asyn"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"ctimerchan 等"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" GODEBUG "}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"设置被"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"永久移除。（[发"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"布说明](https://go."} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"dev/doc/go1"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":".27)）\n- mac"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"OS 13 Vent"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"ura 成为最低要求"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"版"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"本。（[第"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"三方文"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"章](https://www.bb"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"arroso.page/blog"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"/go/1-27-release"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"/)）\n\n**补"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"充说明**\n- 以"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"上来"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"自官方发布说明和"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"博客的内"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"容可"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"以直接以"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" "}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"go.dev 为准。"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"标注“"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"第三方”的条"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"目我"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"没有在官方页面的"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"搜索结"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"果中"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"逐条"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"核对"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"，建议以"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"官方发"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"布说明为准。\n-"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" 最新补"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"丁版本："}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"据第三方整"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"理，截"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"至 2026 "}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"年 11 月 10 "}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"日的"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":" "}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"1.27.4 是"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"最新的点"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"版"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"本，其中"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"包"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"含安"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"全修"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"复。（"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"[lev"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"elupgo](https://lev"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"elupgo.dev/"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"blog/whats-new-"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"in-go-1-27)"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"）"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"我的"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"搜索未"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"能直"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"接确认官"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"方发布页，"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"如"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"需最"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"新版本信"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"息，"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"可查"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"看 go.dev "}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"的版"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":4,"delta":{"type":"text_delta","text":"本发布页面。"}    }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":4              }
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"container":null},"usage":{"input_tokens":13925,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":2532,"output_tokens_details":{"thinking_tokens":774},"server_tool_use":{"web_search_requests":1,"web_fetch_requests":0}} }
+
+event: message_stop
+data: {"type":"message_stop"            }
+

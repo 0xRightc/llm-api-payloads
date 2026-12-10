@@ -1,0 +1,71 @@
+{
+    "id": "v1_ChdXNE8xYXVfakJaVHQycm9QZ3BUbi1RaxIXVzRPMWF1X2pCWlR0MnJvUGdwVG4tUWs",
+    "status": "completed",
+    "usage": {
+        "total_tokens": 323,
+        "total_input_tokens": 319,
+        "input_tokens_by_modality": [
+            {
+                "modality": "text",
+                "tokens": 319
+            }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 4,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "raw_prompt_token": 378,
+        "model_invocation_token_counts": [
+            {
+                "prompt_tokens_details": [
+                    {
+                        "modality": "text",
+                        "tokens": 378
+                    }
+                ],
+                "candidates_tokens_details": [
+                    {
+                        "modality": "text",
+                        "tokens": 8
+                    }
+                ]
+            }
+        ],
+        "non_grounding_model_invocation_token_counts": [
+            {
+                "prompt_tokens_details": [
+                    {
+                        "modality": "text",
+                        "tokens": 378
+                    }
+                ],
+                "candidates_tokens_details": [
+                    {
+                        "modality": "text",
+                        "tokens": 8
+                    }
+                ]
+            }
+        ]
+    },
+    "created": "2026-09-24T20:08:59Z",
+    "updated": "2026-09-24T20:08:59Z",
+    "service_tier": "standard",
+    "steps": [
+        {
+            "signature": "El4KXAFpFH0T5DdkGlFSOe+LI+TSQyn0SC3+du3g+dJLNiyxN4k7Agy43F6aClQR6W/WUEcostTQgpvKT/6dlAWIJmBRTONLU7meFhcU6zgKiGkXcQ4nuROj4SpITTmm",
+            "type": "thought"
+        },
+        {
+            "content": [
+                {
+                    "text": "你是 rightc。",
+                    "type": "text"
+                }
+            ],
+            "type": "model_output"
+        }
+    ],
+    "object": "interaction",
+    "model": "gemini-3.5-flash-lite"
+}

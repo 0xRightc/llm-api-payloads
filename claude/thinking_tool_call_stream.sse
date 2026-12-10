@@ -1,0 +1,117 @@
+event: message_start
+data: {"type":"message_start","message":{"model":"claude-sonnet-5-5","id":"msg_011CfgiNhwzCtKRSnXEWV9DM","type":"message","role":"assistant","content":[],"container":null,"stop_reason":null,"stop_sequence":null,"stop_details":null,"usage":{"input_tokens":896,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":8,"service_tier":"standard","inference_geo":"global"},"diagnostics":null}   }
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}
+
+event: ping
+data: {"type": "ping"}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":""}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"CAQS5AYKEAgSGAI4AUIIdGhpbmtpbmcSDGk9V7rifBSwMGncVBoMLZMObiUJZeinyk0MIjBUfK1iI3j8mrrG8Kl5bo0X21e8TQhU9EDR9FqCdS2Y1um0lclmMYXvOsORpyCh4ysqgQZRBUoouSer2fg90ZA3t6tR2wNofpwq0a0C786mSuS3bHz5Z/7p8oHcCxtW9kBTXPM7ANNBpidFmJTAOCNGHTjdwFCDFlXn9kfD7B4HMQ1B0nyVRVw7H7Jc92WFuRI7qiklHnMud2r1iDSPKq3K/pjt9R/VzNy32VwxBgMs7UkQ/Lb/XAcF06ID5hzXrYvTl1l8wSFct8QEOj6IqVPtbvqC5Aq2TVXniu3jVqVNWsF0EN2a2Osp7yktgGhvU1AeeAWPOhmCpq0xEL8+iz+HN4a2K1ygx1Kgfy8loeKG2pFSgga89im9Sf8rCvCgwFlTyETAIFZ24naohidX28T0ltSNzFOka6RxvtlmFBuah35Qtu0SjQyYmif39bN8nPmdXSKHwnIqm3ZzZMtMqdA7vxhfnxSYEtkBu2Jv8ZTU7fwqpGSLfFZsGaU8J+/yZ1+F6DwmfdPFYF3ONwAlmgr5mObFVjDx5iLB+0oHtTjcfofeTbq09R9eGFMIpezepLoD7BbT0NEmPGUOUEAgCQVRUATp9gqj1iJFYOX9ppQ/vtLd5/cvpBV6gCCfrvDfAT66SSDzff14vTN6DxcrKU/UTobEd/k/81p+o2vYj/vrwbSmyYkacl/kxJplrhgtoSUK4e9XiWOu4EH1Rv6R56vwZ34qcAwkRnqPjeMyk6JN/iB9CuzNxkFc9Zi5QWB04hlorgVWHPPmspr5eUW+7MvV1ZAqSdCGQD8ffsSlCGtp8O5zZ7c19T6yDbSTAosNFLf88KS3LhZZSZHcji8czSyICImiybfMIiQFslCCoaYMIUt7+qFyTp5TyxNY01I2OBkK3VsKjaaUMh+ppjFyA65U3JS+9/Y3cbxKPhLs4QiOlAsgNFD8uWaqhBksaYm3ts1nPPWmUFO3nMp3H2Fj16vykJqNrPAwzmD6nLpQTh070AtzEMftPOMCykP8gKkwwq1qnKRQKDhNJt9EQsAC2eOj3jct6XwE7Xuh/drFNX6FE9Pd/ExLUPsWrlPs9331iyXxQHdCGAE="}    }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0       }
+
+event: content_block_start
+data: {"type":"content_block_start","index":1,"content_block":{"type":"text","text":""}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"我"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"会"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"按天分"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"别查询过去 7 "}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"个完整自"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"然日（9"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" "}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"月 13 日到"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 9 月 19 日"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"），"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"7"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 次"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"查"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"询同"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"时发出。"}             }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":1       }
+
+event: content_block_start
+data: {"type":"content_block_start","index":2,"content_block":{"type":"tool_use","id":"toolu_01QtU4c3Hz55fhFL9gqwb9aP","name":"get_tokens","input":{},"caller":{"type":"direct"}}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":""}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":"{\"start"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":"_time\":"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":" \"2026-"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":"09-13 0"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":"0:00:00"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":"\""}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":", \"end_"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":"time\": "}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":"\"2026-0"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":"9-13 23"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":":59:59\"}"}  }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":2 }
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"container":null},"usage":{"input_tokens":896,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":255,"output_tokens_details":{"thinking_tokens":113}}       }
+
+event: message_stop
+data: {"type":"message_stop"            }
+

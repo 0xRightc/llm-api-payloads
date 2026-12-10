@@ -1,0 +1,2 @@
+event: error
+data: {"error":{"message":"Deadline expired before operation could complete.","code":"gateway_timeout"},"event_type":"error"}

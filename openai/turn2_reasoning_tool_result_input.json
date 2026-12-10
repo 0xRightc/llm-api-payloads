@@ -1,0 +1,66 @@
+{
+    "input": [
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "查询昨天消耗了多少tokens"
+                }
+            ]
+        },
+        {
+            "type": "reasoning",
+            "id": "rs_example_001",
+            "summary": [
+                {
+                    "type": "summary_text",
+                    "text": "需要通过工具查询昨天的Token消耗记录。"
+                }
+            ],
+            "content": [],
+            "encrypted_content": "ENCRYPTED_REASONING_PLACEHOLDER"
+        },
+        {
+            "type": "function_call",
+            "id": "fc_example_001",
+            "call_id": "call_example_001",
+            "name": "get_tokens",
+            "arguments": "{\"start_time\":\"2026-11-29 00:00:00\",\"end_time\":\"2026-11-29 23:59:59\"}",
+            "status": "completed"
+        },
+        {
+            "type": "function_call_output",
+            "call_id": "call_example_001",
+            "output": "{\"input_tokens\":4541,\"output_tokens\":359,\"total_tokens\":4900}"
+        },
+        {
+            "type": "reasoning",
+            "id": "rs_example_002",
+            "summary": [],
+            "content": [],
+            "encrypted_content": "ENCRYPTED_REASONING_PLACEHOLDER"
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "昨天共消耗4900 Tokens，其中输入4541，输出359。"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "刚才查询的总消耗是多少？"
+                }
+            ]
+        }
+    ]
+}

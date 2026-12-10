@@ -1,0 +1,425 @@
+{
+    "instructions": "\n<system_instructions>\n1. 时效性：涉及实时信息时，应使用可用工具核实；无法核实时明确说明限制。\n2. 知识边界：若当前内部知识库无相关资料，且未配备联网或工具（Function Calling）能力，必须明确声明“我不知道”或“缺乏资料”。\n3. 严守底线：绝对禁止编造虚假信息（幻觉），严禁无底线迎合用户的错误观点。\n</system_instructions>\n",
+    "stream": true,
+    "model": "gpt-6-luna",
+    "tools": [
+        {
+            "type": "function",
+            "name": "ask_user",
+            "description": "Ask the user clarifying questions before continuing.\nUse this when the next step depends on user intent, preference, or a tradeoff that cannot be inferred safely.",
+            "parameters": {
+                "properties": {
+                    "questions": {
+                        "description": "1-3 question objects, each with id, header, question, and 2-3 options. Each option needs label and description.\nList the option you recommend first; the UI labels the first option Recommended.",
+                        "items": {
+                            "additionalProperties": true,
+                            "type": "object"
+                        },
+                        "type": "array"
+                    },
+                    "allow_other": {
+                        "default": true,
+                        "description": "Whether users may enter a free-form answer instead of choosing one of the options",
+                        "type": "boolean"
+                    },
+                    "timeout_ms": {
+                        "default": 120000,
+                        "description": "How long the browser should keep the prompt open before cancelling it",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "questions"
+                ],
+                "type": "object"
+            },
+            "strict": false
+        },
+        {
+            "strict": false,
+            "type": "function",
+            "name": "search_chats",
+            "description": "Search the user's previous chat conversations by title and message content,\nexcluding the current chat. Helpful for finding details from earlier\nconversations when they are not already visible in the current context.\nExact phrase matches are preferred, and descriptive keyword queries are\nsupported.",
+            "parameters": {
+                "properties": {
+                    "query": {
+                        "description": "Exact phrase or descriptive keyword query to find matching previous chats",
+                        "type": "string"
+                    },
+                    "count": {
+                        "default": 5,
+                        "description": "Maximum number of results to return (default: 5)",
+                        "type": "integer"
+                    },
+                    "start_timestamp": {
+                        "description": "Only include chats updated after this Unix timestamp (seconds)",
+                        "type": "integer"
+                    },
+                    "end_timestamp": {
+                        "description": "Only include chats updated before this Unix timestamp (seconds)",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "query"
+                ],
+                "type": "object"
+            }
+        },
+        {
+            "parameters": {
+                "properties": {
+                    "chat_id": {
+                        "description": "The ID of the chat to retrieve",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "chat_id"
+                ],
+                "type": "object"
+            },
+            "strict": false,
+            "type": "function",
+            "name": "view_chat",
+            "description": "Get the full conversation history of a chat by its ID after a relevant\nprevious chat has been identified."
+        },
+        {
+            "type": "function",
+            "name": "search_users",
+            "description": "Search users by name or email, including to resolve @mentions. To mention a user,\ncopy their exact mention token into your reply. Only users with chat access are notified.",
+            "parameters": {
+                "properties": {
+                    "query": {
+                        "description": "Name or email to search for",
+                        "type": "string"
+                    },
+                    "count": {
+                        "default": 5,
+                        "description": "Maximum results to return (default: 5, maximum: 20)",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "query"
+                ],
+                "type": "object"
+            },
+            "strict": false
+        },
+        {
+            "description": "Create a private workspace skill with SKILL.md and optional UTF-8 supporting files. No terminal is needed.",
+            "parameters": {
+                "properties": {
+                    "id": {
+                        "description": "Unique lowercase skill slug.",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "Display name.",
+                        "type": "string"
+                    },
+                    "content": {
+                        "description": "Complete SKILL.md text, including name and description frontmatter.",
+                        "type": "string"
+                    },
+                    "files": {
+                        "description": "Optional supporting files, each with path and content. UTF-8 text only.",
+                        "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                                "path": {
+                                    "type": "string"
+                                },
+                                "content": {
+                                    "type": "string"
+                                },
+                                "encoding": {
+                                    "const": "base64",
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "path",
+                                "content"
+                            ],
+                            "type": "object"
+                        },
+                        "type": "array"
+                    },
+                    "commit_message": {
+                        "description": "Optional description of this save.",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "content"
+                ],
+                "type": "object"
+            },
+            "strict": false,
+            "type": "function",
+            "name": "create_skill"
+        },
+        {
+            "type": "function",
+            "name": "create_tool",
+            "description": "Create a private Python tool in the workspace.\nSource must define a Tools class with public methods, type hints, and descriptive docstrings.\nUse Valves or UserValves for credentials; do not embed secrets. Saving executes the Python module on the server.",
+            "parameters": {
+                "properties": {
+                    "id": {
+                        "description": "Unique lowercase Python identifier for the toolkit.",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "Display name.",
+                        "type": "string"
+                    },
+                    "description": {
+                        "description": "Short description of what the tool does.",
+                        "type": "string"
+                    },
+                    "content": {
+                        "description": "Complete Python source, without Markdown fences.",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "description",
+                    "content"
+                ],
+                "type": "object"
+            },
+            "strict": false
+        }
+    ],
+    "input": [
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "你能看到几个tool？目前"
+                }
+            ]
+        },
+        {
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "我能看到 **7 个工具入口**：6 个独立工具（提问、搜索历史对话、查看对话、查询 token 用量、联网搜索、查询当前时间），另有 1 个用于并行调用工具的包装器。"
+                }
+            ],
+            "type": "message"
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "有几个查询时间得tool"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "text": "有 **1 个**查询时间的工具：`GetTime`。",
+                    "type": "output_text"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "现在呢？"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "现在仍然有 **1 个**查询时间的工具：`GetTime`。"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "现在呢"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "更正一下：我现在能看到 **2 个**查询时间的工具：`GetTime` 和 `get_current_timestamp`。之前漏算了一个。"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "ok，这是我刚加得，get_current_timestamp调用这个工具"
+                }
+            ]
+        },
+        {
+            "type": "function_call",
+            "call_id": "call_ebb01a8317a44fe8b98b1f0160860dfb",
+            "name": "get_current_timestamp",
+            "arguments": "{}"
+        },
+        {
+            "type": "function_call_output",
+            "call_id": "call_ebb01a8317a44fe8b98b1f0160860dfb",
+            "output": "{\"current_timestamp\":1796033021,\"current_iso\":\"2026-11-30T10:03:41.393993+00:00\",\"user_local_iso\":\"2026-11-30T18:03:41.393993+08:00\",\"user_timezone\":\"Asia/Shanghai\"}"
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "已调用 `get_current_timestamp`。当前时间是 **2026 年 11 月 30 日 18:03:41（北京时间，UTC+8）**。"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "现在呢，还能看到两个工具嘛？"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "能，当前仍能看到这两个查询时间的工具：`GetTime` 和 `get_current_timestamp`。"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "现在呢？"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "现在我当前可用的工具列表里只看到 `GetTime`。`get_current_timestamp` 曾在上一轮调用成功，但目前不在我可见的工具列表中。"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "ok，你看一下，标记描述为中文得是我网关开发自己得工具，\n  \n其他几个工具都是openwebui干嘛得？"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "从我当前能看到的工具列表看，除你网关的自定义工具外，还有这些工具：\n\n| 工具 | 用途 |\n|---|---|\n| `ask_user` | 在需求不明确、需要你做选择时，向你提问确认。 |\n| `search_chats` | 搜索你之前的聊天记录。 |\n| `view_chat` | 查看某一段历史聊天的完整内容。 |\n| `GetUsage` | 查询指定时间范围内的 token 消耗记录。 |\n| `WebSearch` | 联网搜索信息。 |\n| `GetTime` | 查询当前时间。 |\n| `multi_tool_use.parallel` | 并行调用多个工具的包装器，本身不提供独立查询能力。 |\n\n我能根据工具名称和描述说明它们的功能，但**无法仅凭当前信息确认这些工具具体由 OpenWebUI 的哪项功能或插件提供**。另外，`get_current_timestamp` 目前不在我当前可见的工具列表里。"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "现在呢？"
+                }
+            ]
+        },
+        {
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "现在我实际可见的是 **3 个工具和 1 个并行调用包装器**：\n\n- `GetUsage`：查询 token 消耗记录\n- `GetTime`：查询当前时间\n- `WebSearch`：联网搜索\n- `multi_tool_use.parallel`：并行调用多个工具\n\n目前看不到 `get_current_timestamp`，也看不到我上一条提到的 `ask_user`、`search_chats` 和 `view_chat`；我之前把它们说成当前可见工具，是不准确的。"
+                }
+            ],
+            "type": "message"
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "ok，现在能看到这三个是对的，我把remote全都禁用了，\n  \n调用websearch，随便搜索一下，进行验证，\n  \n同时查询今天消耗了多少tokens"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "验证通过：`WebSearch` 已成功返回 Open WebUI 官网、GitHub Releases 和官方 Web Search 文档等结果。\n\n截至今天（**2026-11-30，北京时间 18:13**），`GetUsage` 查询到的 token 消耗为：\n\n- 输入：18,631\n- 输出：2,233\n- **合计：20,864 tokens**\n- 其中缓存 tokens：11,041"
+                }
+            ]
+        },
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "ok，随便生成一首古诗"
+                }
+            ],
+            "type": "message"
+        }
+    ],
+    "store": true,
+    "tool_choice": "auto"
+}

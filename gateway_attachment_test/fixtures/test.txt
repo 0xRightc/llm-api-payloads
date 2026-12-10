@@ -1,0 +1,13 @@
+GATEWAY ATTACHMENT TEST
+
+FILE_TEST_ID = 9527
+PROJECT = AI-Gateway
+PROVIDER = Gemini
+SECRET_VALUE = 8848
+MAGIC_NUMBER = 114514
+
+Table:
+name | score | provider
+Rightc | 95 | Gemini
+Alice | 88 | OpenAI
+Bob | 76 | Claude

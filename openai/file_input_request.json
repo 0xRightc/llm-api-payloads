@@ -1,0 +1,36 @@
+{
+    "input": [
+        {
+            "type": "message",
+            "role": "user",
+            "content": "Provide a concise, 5-word-or-less title for the conversation, using title case conventions. Only return the title itself.\n\nConversation:\nUser: 尝试读取一下这份文档\nAI: "
+        }
+    ],
+    "model": "gpt-6-luna",
+    "user": "6b0e925b1004486712ed5c1b",
+    "stream": false,
+    "text": {}
+}
+{
+    "model": "gpt-6-luna",
+    "user": "6b0e925b1004486712ed5c1b",
+    "stream": true,
+    "text": {},
+    "input": [
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "尝试读取一下这份文档"
+                },
+                {
+                    "type": "input_file",
+                    "filename": "test.pdf",
+                    "file_data": "data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoXChhbm9ueW1vdXNcKSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MDkyMzA2MDMzOCswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MDkyMzA2MDMzOCswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoXChhbm9ueW1vdXNcKSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNjQ2Cj4+CnN0cmVhbQpHYXQ9ZzswL0hjJkJFXSwnYDcqOlZBcFA8JjBDNj8vVHA6MGxQN21fM2BLZy84J24kZEZtZSIuJCE+Ik5TXldORVpocllZcktDQHJDZyhNJChGZC1qX3RRZSxBPXQiRlxdJGoxK2pibCEiMEBjaiFnZltZUGMoSTMnIjFCbTpCUlc5Tyo0S2k7Q19zTWIjWElkTlI3QU1NK2djUTA0P2hzTXJaSmgjQ11PZ01ydXE9JElIbjFuST4qdWtWRzI6Yks3XlRYZ1NuT0dCMChGaWljJV1hcz5mcDJZVCdVTFI2c1ZSLVMuV2tNWlVCISlHOm1CQmJjZ2wrJjBuSVJRMXNfLHFBZyYnc1Jea1RxWnQzcEFpQCNVMlQwUCZ1dGtIODJSRCwlX1VMVUhtL29yVFJUUS4mRkg9ImoqdDJrVyVlW1Q3bDgjY2ImTSpcSiQvJ2FFcGNoRnEnPHNxJmUpME49L2BsMmJwakoiSCl0X1NUTWAyMGhYUkcmV1VVRi8xJ1FASyZyW1ZIKz9UJjxQMFNpPDlII1VLTT9wcyJhTDAxQi5bSkdjVSNkMD43Ji5zbTEtSF5EOyZfcWQodTo6Rmc5JU08LEFibGsqcyxkQVdlLE85Jk9BbmRIXXUsPUVIPzdSNCNSc1tILGYkW1cnR0YsKEk6MG9cP1pPLkZoLm4scmFSKG8+PDJMMFVnRE9VJCIuaWAwRUlyQmJdVE1yK0ZdaT5nQ0crSTohMkVZZ0pYP0xPMWtPJ1lOaDErdU9GLUxHZDpMYmNYPFYvKDBNWWFcUiYyZi5mPlFAWklPIkZQK1FHIWltLllXWWRMIilPQzdqNldPSEY1J1VpWSUsTSQvWiFrKn4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAzMjEgMDAwMDAgbiAKMDAwMDAwMDUyNCAwMDAwMCBuIAowMDAwMDAwNTkyIDAwMDAwIG4gCjAwMDAwMDA4NzIgMDAwMDAgbiAKMDAwMDAwMDkzMSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzxmZjZmNTk3NDllYmQwNWZkY2IwNDVhZTNlNDYwYTI2OD48ZmY2ZjU5NzQ5ZWJkMDVmZGNiMDQ1YWUzZTQ2MGEyNjg+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjE2NjcKJSVFT0YK"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+event: interaction.created
+data: {"interaction":{"id":"v1_ChdaTUcyYXNUek9Oenkycm9QcklMdDhRVRIXWk1HMmFzVHpPTnp5MnJvUHJJTHQ4UVU","status":"in_progress","object":"interaction","model":"gemini-3.5-flash-lite"},"event_type":"interaction.created"}
+
+event: interaction.status_update
+data: {"interaction_id":"v1_ChdaTUcyYXNUek9Oenkycm9QcklMdDhRVRIXWk1HMmFzVHpPTnp5MnJvUHJJTHQ4UVU","status":"in_progress","event_type":"interaction.status_update"}
+
+event: step.start
+data: {"index":0,"step":{"type":"thought"},"event_type":"step.start"}
+
+event: step.delta
+data: {"index":0,"delta":{"signature":"EmAKXgFpFH0TxHlWdDFwvhw1kP8OE+06kqjiV9bPPvYvJI4jBJOIr7YUSIIgk+VgLdrbzz0Yt5LpF9CspyRzvI5LvFs0s44RVYrW/lu0sj6k9Fv2/jP9oAYRFOB+cTz1GJs=","type":"thought_signature"},"event_type":"step.delta"}
+
+event: step.stop
+data: {"index":0,"event_type":"step.stop"}
+
+event: step.start
+data: {"index":1,"step":{"id":"call_67213","type":"function_call","name":"get_tokens","arguments":{}},"event_type":"step.start"}
+
+event: step.delta
+data: {"index":1,"delta":{"arguments":"{\"start_time\":\"2026-09-24 00:00:00\",\"end_time\":\"2026-09-25 00:00:00\"}","type":"arguments_delta"},"event_type":"step.delta"}
+
+event: step.stop
+data: {"index":1,"event_type":"step.stop"}
+
+event: interaction.completed
+data: {"interaction":{"id":"v1_ChdaTUcyYXNUek9Oenkycm9QcklMdDhRVRIXWk1HMmFzVHpPTnp5MnJvUHJJTHQ4UVU","status":"requires_action","usage":{"total_tokens":547,"total_input_tokens":485,"input_tokens_by_modality":[{"modality":"text","tokens":485}],"total_cached_tokens":0,"total_output_tokens":62,"total_tool_use_tokens":0,"total_thought_tokens":0,"raw_prompt_token":548,"model_invocation_token_counts":[{"prompt_tokens_details":[{"modality":"text","tokens":548}],"candidates_tokens_details":[{"modality":"text","tokens":68}]}],"non_grounding_model_invocation_token_counts":[{"prompt_tokens_details":[{"modality":"text","tokens":548}],"candidates_tokens_details":[{"modality":"text","tokens":68}]}]},"created":"2026-09-25T18:45:57Z","updated":"2026-09-25T18:45:57Z","service_tier":"standard","object":"interaction","model":"gemini-3.5-flash-lite"},"event_type":"interaction.completed"}
+
+event: done
+data: [DONE]
+

@@ -1,0 +1,92 @@
+{
+    "id": "resp_0ad36c30c236fe56006a82b3026404819b8aaff110d67e82c5",
+    "object": "response",
+    "created_at": 1786950402,
+    "status": "completed",
+    "background": false,
+    "billing": {
+        "payer": "openai"
+    },
+    "completed_at": 1786950403,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "max_tool_calls": null,
+    "model": "gpt-4o-mini-2024-07-18",
+    "moderation": null,
+    "output": [
+        {
+            "id": "msg_0ad36c30c236fe56006a82b302b798819b806040a51b25559b",
+            "type": "message",
+            "status": "completed",
+            "content": [
+                {
+                    "type": "output_text",
+                    "annotations": [],
+                    "logprobs": [],
+                    "text": "\u8fd9\u91cc\u4e3a\u4f60\u8f93\u51fa\u4e00\u9996\u674e\u767d\u7684\u53e4\u8bd7\u300a\u6708\u4e0b\u72ec\u914c\u300b\uff1a\n\n\u82b1\u95f4\u4e00\u58f6\u9152\uff0c  \n\u72ec\u914c\u65e0\u76f8\u4eb2\u3002  \n\u4e3e\u676f\u9080\u660e\u6708\uff0c  \n\u5bf9\u5f71\u6210\u4e09\u4eba\u3002  \n\u6708\u662f\u6545\u4e61\u660e\uff0c  \n\u9152\u662f\u5bb6\u4e61\u9189\u3002  \n\u4e3e\u676f\u5171\u996e\u7b11\uff0c  \n\u77e5\u97f3\u4f55\u5904\u5bfb\uff1f  \n\n\u5982\u679c\u9700\u8981\u66f4\u591a\u8bd7\u4f5c\u6216\u5176\u4ed6\u5e2e\u52a9\uff0c\u8bf7\u968f\u65f6\u544a\u8bc9\u6211\uff01"
+                }
+            ],
+            "role": "assistant"
+        }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "in_memory",
+    "reasoning": {
+        "context": null,
+        "effort": null,
+        "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "store": true,
+    "temperature": 1.0,
+    "text": {
+        "format": {
+            "type": "text"
+        },
+        "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+        "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+            },
+            "total_tokens": 0
+        },
+        "web_search": {
+            "num_requests": 0
+        }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+        "input_tokens": 538,
+        "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+        },
+        "output_tokens": 92,
+        "output_tokens_details": {
+            "reasoning_tokens": 0
+        },
+        "total_tokens": 630
+    },
+    "user": null,
+    "metadata": {}
+}

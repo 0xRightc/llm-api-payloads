@@ -1,0 +1,13 @@
+{
+  "host": "127.0.0.1:3030",
+  "content-type": "application/json",
+  "x-openwebui-user-name": "example_user",
+  "x-openwebui-user-id": "00000000-0000-00",
+  "x-openwebui-user-email": "",
+  "x-openwebui-user-role": "admin",
+  "x-openwebui-chat-id": "00000000-0000-0000-",
+  "accept": "*/*",
+  "accept-encoding": "gzip, deflate, br",
+  "user-agent": "Python/3.11 aiohttp/3.13.5",
+  "content-length": "23020"
+}

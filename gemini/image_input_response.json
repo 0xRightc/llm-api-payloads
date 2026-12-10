@@ -1,0 +1,83 @@
+{
+    "id": "v1_Chc5enUxYW9tQ052bUQxZThQc3BtLXdRTRIXOXp1MWFvbUNOdm1EMWU4UHNwbS13UU0",
+    "status": "completed",
+    "usage": {
+        "total_tokens": 1216,
+        "total_input_tokens": 1170,
+        "input_tokens_by_modality": [
+            {
+                "modality": "text",
+                "tokens": 105
+            },
+            {
+                "modality": "image",
+                "tokens": 1065
+            }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 46,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "raw_prompt_token": 1203,
+        "model_invocation_token_counts": [
+            {
+                "prompt_tokens_details": [
+                    {
+                        "modality": "text",
+                        "tokens": 138
+                    },
+                    {
+                        "modality": "image",
+                        "tokens": 1065
+                    }
+                ],
+                "candidates_tokens_details": [
+                    {
+                        "modality": "text",
+                        "tokens": 50
+                    }
+                ]
+            }
+        ],
+        "non_grounding_model_invocation_token_counts": [
+            {
+                "prompt_tokens_details": [
+                    {
+                        "modality": "text",
+                        "tokens": 138
+                    },
+                    {
+                        "modality": "image",
+                        "tokens": 1065
+                    }
+                ],
+                "candidates_tokens_details": [
+                    {
+                        "modality": "text",
+                        "tokens": 50
+                    }
+                ]
+            }
+        ]
+    },
+    "created": "2026-09-24T15:04:23Z",
+    "updated": "2026-09-24T15:04:23Z",
+    "service_tier": "standard",
+    "steps": [
+        {
+            "signature": "El4KXAFpFH0TWcmDCH1+dEy/6xhQwIyOQxVD9J1kOwlzUHW15Ad7okLboA7PeAI5cAOAp5iTvtTCDi+Li3ezHSM0pMlsF952wV7yi7//dCPO/E+OSrY/OlHlhyjhscrD",
+            "type": "thought"
+        },
+        {
+            "content": [
+                {
+                    "text": "这段英文的中文翻译如下：\n\n返回请求的输入 token 数量。\n\n返回一个对象，其中 `object` 设置为 `response.input_tokens`，并包含一个 `input_tokens` 计数。",
+                    "type": "text"
+                }
+            ],
+            "type": "model_output"
+        }
+    ],
+    "object": "interaction",
+    "model": "gemini-3.5-flash-lite"
+}

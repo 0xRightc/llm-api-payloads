@@ -1,0 +1,72 @@
+{
+    "id": "v1_ChdMZ0stYXZUOUtwM3kycm9QaTRENTJBSRIXTGdLLWF2VDlLcDN5MnJvUGk0RDUyQUk",
+    "status": "requires_action",
+    "usage": {
+        "total_tokens": 885,
+        "total_input_tokens": 823,
+        "input_tokens_by_modality": [
+            {
+                "modality": "text",
+                "tokens": 823
+            }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 62,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "raw_prompt_token": 874,
+        "model_invocation_token_counts": [
+            {
+                "prompt_tokens_details": [
+                    {
+                        "modality": "text",
+                        "tokens": 874
+                    }
+                ],
+                "candidates_tokens_details": [
+                    {
+                        "modality": "text",
+                        "tokens": 68
+                    }
+                ]
+            }
+        ],
+        "non_grounding_model_invocation_token_counts": [
+            {
+                "prompt_tokens_details": [
+                    {
+                        "modality": "text",
+                        "tokens": 874
+                    }
+                ],
+                "candidates_tokens_details": [
+                    {
+                        "modality": "text",
+                        "tokens": 68
+                    }
+                ]
+            }
+        ]
+    },
+    "created": "2026-10-01T06:48:15Z",
+    "updated": "2026-10-01T06:48:15Z",
+    "service_tier": "standard",
+    "steps": [
+        {
+            "signature": "EmAKXgFpFH0Tiw0wVnuftP+9tka88BMXNSquLgdw6MEnbcHEZwAAgc64E0et8NCVS11uSazIg4ne2BGNdLOB0H3od+sK2CHD9o6nABfx34R/qtLmv5hzLD+2YYuoUGhDXUQ=",
+            "type": "thought"
+        },
+        {
+            "id": "call_264427",
+            "signature": "EmAKXgFpFH0Tiw0wVnuftP+9tka88BMXNSquLgdw6MEnbcHEZwAAgc64E0et8NCVS11uSazIg4ne2BGNdLOB0H3od+sK2CHD9o6nABfx34R/qtLmv5hzLD+2YYuoUGhDXUQ=",
+            "type": "function_call",
+            "name": "get_tokens",
+            "arguments": {
+                "start_time": "2026-09-25 00:00:00",
+                "end_time": "2026-09-25 23:59:59"
+            }
+        }
+    ],
+    "object": "interaction",
+    "model": "gemini-3.5-flash-lite"
+}

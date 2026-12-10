@@ -1,0 +1,467 @@
+{
+    "instructions": "\n<system_instructions>\n1. 时效性：涉及实时信息时，应使用可用工具核实；无法核实时明确说明限制。\n2. 知识边界：若当前内部知识库无相关资料，且未配备联网或工具（Function Calling）能力，必须明确声明“我不知道”或“缺乏资料”。\n3. 严守底线：绝对禁止编造虚假信息（幻觉），严禁无底线迎合用户的错误观点。\n</system_instructions>\n",
+    "stream": true,
+    "model": "gpt-6-luna",
+    "tools": [
+        {
+            "type": "function",
+            "name": "ask_user",
+            "description": "Ask the user clarifying questions before continuing.\nUse this when the next step depends on user intent, preference, or a tradeoff that cannot be inferred safely.",
+            "parameters": {
+                "properties": {
+                    "questions": {
+                        "description": "1-3 question objects, each with id, header, question, and 2-3 options. Each option needs label and description.\nList the option you recommend first; the UI labels the first option Recommended.",
+                        "items": {
+                            "additionalProperties": true,
+                            "type": "object"
+                        },
+                        "type": "array"
+                    },
+                    "allow_other": {
+                        "default": true,
+                        "description": "Whether users may enter a free-form answer instead of choosing one of the options",
+                        "type": "boolean"
+                    },
+                    "timeout_ms": {
+                        "default": 120000,
+                        "description": "How long the browser should keep the prompt open before cancelling it",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "questions"
+                ],
+                "type": "object"
+            },
+            "strict": false
+        },
+        {
+            "type": "function",
+            "name": "list_chat_files",
+            "description": "List files attached to the current chat.",
+            "parameters": {
+                "properties": {},
+                "type": "object"
+            },
+            "strict": false
+        },
+        {
+            "strict": false,
+            "type": "function",
+            "name": "query_chat_files",
+            "description": "Search files attached to the current chat using semantic/vector search.\nPass file_id from the attached_files block to search one file, or omit it to search all attached chat files.",
+            "parameters": {
+                "properties": {
+                    "query": {
+                        "description": "The search query to find semantically relevant content",
+                        "type": "string"
+                    },
+                    "file_id": {
+                        "description": "Optional attached file ID to search within a single file",
+                        "type": "string"
+                    },
+                    "count": {
+                        "description": "Maximum number of results to return, capped by the server RAG top k",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "query"
+                ],
+                "type": "object"
+            }
+        },
+        {
+            "type": "function",
+            "name": "grep_chat_files",
+            "description": "Search exact text across files attached to the current chat.\nPass file_id from the attached_files block to search one file.\nAuto-detected regex uses RE2 syntax; no lookarounds/backreferences, and shorthand classes are ASCII-only.",
+            "parameters": {
+                "properties": {
+                    "pattern": {
+                        "description": "The text pattern to search for",
+                        "type": "string"
+                    },
+                    "file_id": {
+                        "description": "Optional attached file ID to search within a single file",
+                        "type": "string"
+                    },
+                    "case_insensitive": {
+                        "default": false,
+                        "description": "If true, ignore case when matching",
+                        "type": "boolean"
+                    },
+                    "count_only": {
+                        "default": false,
+                        "description": "If true, return only match counts per file",
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "pattern"
+                ],
+                "type": "object"
+            },
+            "strict": false
+        },
+        {
+            "name": "view_file",
+            "description": "Get the content of a file by its ID. Supports pagination for large files.",
+            "parameters": {
+                "properties": {
+                    "file_id": {
+                        "description": "The ID of the file to retrieve",
+                        "type": "string"
+                    },
+                    "offset": {
+                        "default": 0,
+                        "description": "Character offset to start reading from (default: 0)",
+                        "type": "integer"
+                    },
+                    "max_chars": {
+                        "default": 10000,
+                        "description": "Maximum characters to return (a server-side hard cap applies)",
+                        "type": "integer"
+                    },
+                    "line_numbers": {
+                        "default": false,
+                        "description": "If true, prefix each line with its 1-indexed line number",
+                        "type": "boolean"
+                    },
+                    "start_line": {
+                        "description": "Optional 1-indexed start line (overrides offset/max_chars when set)",
+                        "type": "integer"
+                    },
+                    "end_line": {
+                        "description": "Optional 1-indexed end line (inclusive; reads from line 1 if no start line is given)",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "file_id"
+                ],
+                "type": "object"
+            },
+            "strict": false,
+            "type": "function"
+        },
+        {
+            "description": "Show a terminal, chat, or knowledge base file to the user.\nAfter display_file succeeds, do not display the same file again or emit Markdown for it.",
+            "parameters": {
+                "properties": {
+                    "path": {
+                        "description": "Terminal file path, or file_id or /api/v1/files/<file_id>/content for a chat or knowledge base file",
+                        "type": "string"
+                    },
+                    "page": {
+                        "description": "For PDF, DOCX, and PPTX files, open the preview at this 1-based page or slide number",
+                        "type": "integer"
+                    },
+                    "inline": {
+                        "default": false,
+                        "description": "Show terminal files inline instead of opening the file viewer; uploaded files always display inline",
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "path"
+                ],
+                "type": "object"
+            },
+            "strict": false,
+            "type": "function",
+            "name": "display_file"
+        },
+        {
+            "type": "function",
+            "name": "search_chats",
+            "description": "Search the user's previous chat conversations by title and message content,\nexcluding the current chat. Helpful for finding details from earlier\nconversations when they are not already visible in the current context.\nExact phrase matches are preferred, and descriptive keyword queries are\nsupported.",
+            "parameters": {
+                "properties": {
+                    "query": {
+                        "description": "Exact phrase or descriptive keyword query to find matching previous chats",
+                        "type": "string"
+                    },
+                    "count": {
+                        "default": 5,
+                        "description": "Maximum number of results to return (default: 5)",
+                        "type": "integer"
+                    },
+                    "start_timestamp": {
+                        "description": "Only include chats updated after this Unix timestamp (seconds)",
+                        "type": "integer"
+                    },
+                    "end_timestamp": {
+                        "description": "Only include chats updated before this Unix timestamp (seconds)",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "query"
+                ],
+                "type": "object"
+            },
+            "strict": false
+        },
+        {
+            "type": "function",
+            "name": "view_chat",
+            "description": "Get the full conversation history of a chat by its ID after a relevant\nprevious chat has been identified.",
+            "parameters": {
+                "properties": {
+                    "chat_id": {
+                        "description": "The ID of the chat to retrieve",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "chat_id"
+                ],
+                "type": "object"
+            },
+            "strict": false
+        },
+        {
+            "type": "function",
+            "name": "search_users",
+            "description": "Search users by name or email, including to resolve @mentions. To mention a user,\ncopy their exact mention token into your reply. Only users with chat access are notified.",
+            "parameters": {
+                "properties": {
+                    "query": {
+                        "description": "Name or email to search for",
+                        "type": "string"
+                    },
+                    "count": {
+                        "default": 5,
+                        "description": "Maximum results to return (default: 5, maximum: 20)",
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "query"
+                ],
+                "type": "object"
+            },
+            "strict": false
+        },
+        {
+            "parameters": {
+                "properties": {
+                    "id": {
+                        "description": "Unique lowercase skill slug.",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "Display name.",
+                        "type": "string"
+                    },
+                    "content": {
+                        "description": "Complete SKILL.md text, including name and description frontmatter.",
+                        "type": "string"
+                    },
+                    "files": {
+                        "description": "Optional supporting files, each with path and content. UTF-8 text only.",
+                        "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                                "path": {
+                                    "type": "string"
+                                },
+                                "content": {
+                                    "type": "string"
+                                },
+                                "encoding": {
+                                    "const": "base64",
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "path",
+                                "content"
+                            ],
+                            "type": "object"
+                        },
+                        "type": "array"
+                    },
+                    "commit_message": {
+                        "description": "Optional description of this save.",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "content"
+                ],
+                "type": "object"
+            },
+            "strict": false,
+            "type": "function",
+            "name": "create_skill",
+            "description": "Create a private workspace skill with SKILL.md and optional UTF-8 supporting files. No terminal is needed."
+        },
+        {
+            "description": "Create a private Python tool in the workspace.\nSource must define a Tools class with public methods, type hints, and descriptive docstrings.\nUse Valves or UserValves for credentials; do not embed secrets. Saving executes the Python module on the server.",
+            "parameters": {
+                "properties": {
+                    "id": {
+                        "description": "Unique lowercase Python identifier for the toolkit.",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "Display name.",
+                        "type": "string"
+                    },
+                    "description": {
+                        "description": "Short description of what the tool does.",
+                        "type": "string"
+                    },
+                    "content": {
+                        "description": "Complete Python source, without Markdown fences.",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "description",
+                    "content"
+                ],
+                "type": "object"
+            },
+            "strict": false,
+            "type": "function",
+            "name": "create_tool"
+        }
+    ],
+    "input": [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "<attached_files>\n<file type=\"file\" id=\"f699323f-f63e-4119-9bec-ff2e3aa8f404\" url=\"f699323f-f63e-4119-9bec-ff2e3aa8f404\" content_type=\"application/pdf\" name=\"test.pdf\"/>\n</attached_files>\n\n测试，识别该pdf"
+                }
+            ],
+            "type": "message"
+        },
+        {
+            "summary": [],
+            "content": [],
+            "encrypted_content": "gAAAAABrDvyafblE7mnwycEESfviaJ-UXi3YM0PxPuYvgErEGA7oz6IW_PbqsGCJYyN2eh_RjwVaywPHRsGazro7Hcl7LjroKwqq7KYu1mjZ1gCfB-eQQDBzSZc8pBNj-_roSx4qdJLQ44CRkas5zwjQkpKSx1FQPCtuuD6ba0G4ni3R2HUbLR9i-cXNi_d7mdbF2iK5OGlfFsvAsw0MQKCvE3w-8Iin_SFQ2-9zPr3yn8RKpmT2bsDERSZ0w4EduTiZud1XQNVeibGNqp5IqkhySfydYOmv05n4cd8stWlwvVkuUnO-x21lQqG0fR1q37xKgo1xKpUjIa2f8sN_EFBBH2HD9FVh43fFlgg2T5iwB7q1X6D6r0_4ZPkt-8AkTMbumL5-FAY2vcdj4eBInxm875NffwJ5lGCym5HnXLSrNWWwZWTvQTqMV9i5UvcTV8W1SOTHWWyDA_j7rX0aFSWgwaG-ouGj2DIlJs1RscojjW3fv5k2FUjCR45Kap8ANb6Ha7ex65OwmwB70y9jbiyfqJaCCjFhoODIPZnIqL3e8Pf5VFxmJEBBanIV-DRt0MwqJ_3rQT6qKUcQlkfdgDGDaHq7HJutooig7MaRXD3FTZdwdiQ3y6fjKt5rj9Mhg4Q8dIxOZY7s3uA3LeUf8ejJnsXIvi9P2Yfk2D49220mpymgsD5oq_fX4j5is6cljGFe-YjawHhsXAw4N4zCtWQjgAOSXIcmSe05YUp9XzLZZVPVUtl5FJYpQg2G-6cAM5J3cXxefTwtVHv8BiiX1npeBDrMTfWo2TVzHKhh3TpZfIeKP_rk5TUcUUUQXB-dPHg3Fn3_J6i7otdy8WX6ARlH7cU6W6RUzTNJujmOkhqn1Qk_kgVVRL5AoeyhamxV17j63pkRO3KQFlmBZhPFGuUlyzuN4R7rhRozDK0Dfki2TvzHNJRmQi8iEZDmNZYDL--OX59Fnkd1ozOZAypRP4s5B1Q1KC_Jh01isXSbBKc1TPYe67J9Fc_aqvE5peBZJfKRBPDMZjs_RljG_XHxpNM6U-96Jiq1qXLRQ0PciSNr1YMPA19McumBCg_e5djB19HgYtik5KjUIh0kZZnuUv7sOYBRnXXwvgJMpHwlnGkctX6dkEouvMFcZYOy_zYpjWLeKON8aAB0KU0uaQDtRQCDlmPrpsi2iyzEX_gYprDQjXZ5ag45QdqsgyZUFBMq2Y9QVNXTY09iDLReRY9O0pibbVMPFviJ_wQgEjHmnYoBHlEOphCrxLV-ilcZ0Z6-QKCHRbY-k9_tWpfpHIEEiX-BPBprZ_WyNc10-Rc0MBWdD3Y5rJSwGmC9-Eoal7p75Cv1BRo6WhCcjVuCHkDTvngbRy9C_WSR_hvHfGRKkiA57X_gna36YTt5FkKziI_rRDV-yGhBDzQmbfexdb2kw0jOMyieUcrxziCbe5s_dKDw3R_Ze-JVrmts_T5QBm5tkhd0Ugs-Z4mdWvcjV01CWn-RXgyCJ13-bmNisPu2wowE9k2crFgk9InWTkY5lWp-RqO7FA35m0stdXZnNv9q7RYj6zzJKbIYsgcMupb1G6gUGnhZWp7NMtzhAZ_p0OWKV86lg00YL1BP5U8zwyNME5d8Fx5LuKBUGFY5cxzEK3JnTvbqU31M9Of5IUB-dAWoUYjwcuvkZaIXxnl7oCWWtH8lQdTQzEZmsTNjcPYIc_xCGK1VNpGesCqp4gKiXLNo-V8TG53CcsIlFQNS6wets2GM7-925-7dWaBfz4hlIco4sqj6XDKIylE5ISXBTp6CaY4yfYFpxH1Ag6qBxpJ28gJ77Qo75CkAxMPh7KKjoR7PA0cpIEOqKbge_jEXfQmk6BXvepyk59g4dEDMZeWA1aOauNtSbM2JHd0l1RE1h8-chsaHcswK2VAgc2m-jaV34QPbsYMAIVKoYc4OUj4Nr8I9AbW79xfglbdwOKum26bguA0SSRkw5mPvPx8x_3vmSxfjTfOnr57NGFdpig7DfG05XjBTYwMMcl8JLfy0E9eIUDoT9eKfP772k1y-93aFRywu1oKoVV5gipmmqZ1YwGhRIlzIgBrHfCj8A-dmzFPt8G1fkPiIF_am_hKOGWLRSfB2Jc3oJ4MFEqMtkVbK62MHs1e_PaeySMEeqpCYsMe9LDmF4PVUSjAxa9ikuthv9Hb1QF7HYFfZYH7DJGIGt5xO8pnVFGguqXY2ytd-2G840bRhtxwnU3OhBw3BAwt_1mJxop4qzryf-L7i8tNCd5NfsFn4_Y-991I9HyVGydP0NzP7UZdEPZhxDIHUl1tQyqBsoEvlAZ7ZcFQF0MXeerkGJCp2-G0tVO4oADlEVPWC9rgdODD1VXDmwCjj9--Mprv1257M_ldf4hVM4qhfRFXji9A201dQGiEw58DCX3nuppOCz8ztRxrmiMDJZaTo1FDL3II4HM2ZzWrxbS5M0VrNxL5MpLNQrNkMv7EaTCS_thwjNdH-xO49pioda_2LNlaXEKnad4P9v6GWW6OH7FsyqULrxfJMHkmRu6A_-E4mYOaA7vCzXyMH3AMSHJgxlpp6QbBnoh9jYggTzTaUlXUZZoeMchD2Cpd7I_8EGFfmssE5kJpaVojHSlf6UxkXT_Di0RPJbbLTpFPYjDVGJiSPQ42efe6Ll_W2XYwXmEZrrraGwqlqJWwkqniKlsTL_xMXq7zZKmhQ",
+            "type": "reasoning",
+            "id": "rs_0c38d4aaa4820508006b0efc9aa08887d0b8637a0f5c179193"
+        },
+        {
+            "type": "function_call",
+            "call_id": "call_18522ac0b71f4fc293850110a3b7fc5a",
+            "name": "list_chat_files",
+            "arguments": "{}"
+        },
+        {
+            "type": "function_call_output",
+            "call_id": "call_18522ac0b71f4fc293850110a3b7fc5a",
+            "output": "[{\"id\":\"f699323f-f63e-4119-9bec-ff2e3aa8f404\",\"filename\":\"test.pdf\",\"name\":\"test.pdf\",\"type\":\"file\",\"updated_at\":1796144265,\"content_type\":\"application/pdf\",\"size\":2058}]"
+        },
+        {
+            "type": "reasoning",
+            "id": "rs_0c38d4aaa4820508006b0efc9be01c87d082e7d4fb5d70f7aa",
+            "summary": [],
+            "content": [],
+            "encrypted_content": "gAAAAABrDvybo3YtM9_EP3CgntRDY65mI6wXTteo0YM23MLbRQf9u57WqynwBOArMIpl_-xPyV2-pGmyefXk2_Rwu8iNDfAEHS_gGYybhhTUdl-AbmyWkAcaN7aMqel7K-bE096XmBwc2W2EYzsdA_c1A7a7TEZUe7wcsSfDV8BP9CY36XbQl5GDqo3mVix0fF3cHh7AOd0f83mVCC2H8_GCNHNyP6nnnWy-t35NwjzCtSjD8wc79aJLO0PR64hrcCOC8_6pxx4hbxEuJnwZ2GroTzzhvr3Gt1Tbsy7FDDYQPLZlsqaM7t8aJT-ORbovA517p0rpnxUvbju2XDCe40jaSyGmxh8r1EHKpVPPCd2Rf-4dRQ056FvJLO-i7xii14DhSntMSNMDwl6HUgSogF-2FARjb-W7cGPqT6mcoRwPKI9rhs4kKmxkNcZsSkWSZQUB00mVJZtTR1jEsXLJ-x74f6VGkxu6RjMV6JKD0AG5TA65Ei7c7NF_07cauD2fq7R-RM4g8zhtUGtIizIL264UITRHBxf1YXsww_jfvOZk3NtqzF8vmFxo-u2bJ9pEQGmGyE3LMYIjylLv4maxKZcxcwpERBH3v4mPzZBhtn6ouIH7R_3QyY3YOiL1LBjGLef22_1nrgMZdQuJvhbW5SNGZAHpGUyJvnGar2wty9ErjggGpLRCxcUYgEtjxoIbmQbwghQ-FkDrsCPpdFMVpd2-fqJiJsuTb-jlm89IxfrsfXdGdfKweWOHInIyWYL9bmEXv6wnv7bVlEYjltrP63AOpPzwhs1HquGyQewkpj8rEc6p2pfwypTNq9uvIBogt0GJeJEVuEiEmFJUjoOGmleXWUdF2dUhfcBlkonfCbp5w8LsFj-Cqj2A3U7wS5oaoE_x8e9A4D9wcfemEWjAaJ75J0Ia7ERLMd--Q_-1UjmDj4b8Lftmmy2ouUzuo-Lu19ZBjRu9M1_iXOaM7g5B_EV2deDSc-xl72SpWMhVQ1XgkiDjMMFy7k59_ROtTVKbHT6eWusglkV3osnTrU8pNft_WlkYvoHN_ILO4F3i5ST_TyUy_Bz0__vOadE_e36BdRm0ko4qzy72Xf51J6DTm9cSOqYoj2nr5XZtghbHKb1_4Mr91b-BSc77L34hZ-SUpQE886mLimsIVYbnoLsNzLgFNmCQ7kozaN2q2fp-FhziDjZcvZW7mW9AIrMLGcnOJ4jp1fJ66UYXn4ybu9HfWvfSzFEBFZM9968Sg_AqVtNjLMyTjV0m2LBq4ZcVsAJrWrcXZZToClyRInXUIWDg1qvvZ_dZbJfnbtbA9lS9yNgOxgBXrofwkHwBxwlTQjbWd2fqppXSe0CpqXQnXjRn-C9pwdsXg6d_NuarwYJaJmWUlA1YZgJBCAnuK8QZXvoojPqjr0cSqJkFSyhSDiUWRsAeC8GC1kINYtUB2gAaQVUt_E7O8ts6Jr8V0yl_hbedNpwOmTD1sHmRo5Sa5G_GUgo325NXtSd6dGKwQ78Fbh2VLYwOSEziAfClmr5wiumNOz5vN_5IqkQ8H0yIoChSZdLE6DWvYWCtpgWPCIUAkLdYo-wLGh61Ir2_rpZrjecB8irUEP53kTK3xPkGAtAbAbDgzLCJGYiTV7azP2a0XF2vGova2rLEyqqWpUWOzFJpiA0NPM3vRScCqWkaVGqRGH7BffxGsmnToTBjMSlWakF3Ggrx6yr4tkSmkCOkzbcNhr_CgBh6VJkK8-3iWMBG7tGzJjWVdUrWS1TcGALT7l_qr4TUR_D4SrNSGIp4j7maymvLZzflM0zSeYaVm3LEYvE31042uodART5sMqbVLGqYPlEKgk6e4Zlsh29Vo-X0x3-A29QkasVyXb_gfNXb1GWF_oHTRvRuC93e0-7AL-jK0dyHPzd_VLBrwHVijlFZUKVKDldjq97eCfesoFYFDuwqBgWzNtZtc6rycMRsqs8RdFL4HeLKbsZ6tFOWECwqToVWKXiwFb3qWyGr1duVdYIYVSy4JYgwgxVyGlfqNJHULgmR0iej47K6fmH41HkObANpTwshITbEK0w2ytMKPpNmoOxh7mTxMfBXLAfN9MxPWKeJVO1zPDT29V6tlosj2lUUIJsaEsn_qMGzMo1Lx_6PwWCF1BgtchsHdxqUDarqYBsraSMkskFGvMAYtPdD07rMWz1jbYGvsb_NIbxWdRM6LJAUva79aR5hZhFv6kC4Pk9xoHQTIy6Ivs_Rv87qkQnPxvuVMbDTVkEj-4U_l0SvvfDbVh23TfpA4u8XeAxFoiFJeEwYKD_3noM5OkUGqyLCI0Ondy6PVG-pocTAkg64e5EMEU7Rn8WjxTho_aUvi8TBOs9AT5jXsPxhy6crGjaaR8VbJQMfat6uHIW1wcIXHaQ-fYYySEhk6DziI6sJ97o-5-4ux-Dq2jZDQ8Xx88TEp5CP6_-gtom4QJK-wjXFC0GXQPoGB3BCkNNkRtZEOQOXcJfZvEAMI6Z4cxZpx7r9M_DFgQ0KWQOgauKp4rouLjOmnhjM-9XXGusbQU1D46YRQNwnC0CBTPUSI3621uSF0UTHadzzGb4p7S4GZLJwCs1THMSEVq4SUz7d1hBZUXEJhSuIO35BpDwQxfCpetMYKQJVLOtwTC-MxNRCb5w99RZbbSeiI9GYSbYBgU_-T8ZwIOrfmkSGra432_IfYWZRB74B4TpvQ5WTKe1OHNLuYwnfuFp4b_zKskBLh8rHi5DY-i9YIoi6cd4gpLkJXbw79322j763nfsMoRcCKTiWJpni-vD0m71mlX3b69r4Tc8GvcLTeOjRiYHxl_Z_32Qr2KaddTRk99_OomVoOaooiFpTDHzI5XxXhZRkoYpQy7cuwH5FVxqMMaD5gCUI-ZdIP_vKM_n6BXP8EgSgTQiwYa9mhsZzF6TmB-ddbop9hFCVTyrnZPwVcNafxthiqLIjkwXLAA5L"
+        },
+        {
+            "type": "function_call",
+            "call_id": "call_a08c573cbcbc41a18d7e3a3f8479c8c6",
+            "name": "query_chat_files",
+            "arguments": "{\"file_id\":\"f699323f-f63e-4119-9bec-ff2e3aa8f404\",\"query\":\"请识别并提取这个PDF的内容，概述文档标题、文本、表格或图像信息。\",\"count\":5}"
+        },
+        {
+            "type": "function_call_output",
+            "call_id": "call_a08c573cbcbc41a18d7e3a3f8479c8c6",
+            "output": "[{\"content\":\"Gateway Attachment Test\\nFILE_TEST_ID = 9527\\nPROJECT = AI-Gateway\\nPROVIDER = Gemini\\nSECRET_VALUE = 8848\\nMAGIC_NUMBER = 114514\\nSample table\\n name\\nscore\\nprovider\\nRightc\\n95\\nGemini\\nAlice\\n88\\nOpenAI\\nBob\\n76\\nClaude\",\"source\":\"test.pdf\",\"file_id\":\"f699323f-f63e-4119-9bec-ff2e3aa8f404\"}]\n\n### Task:\nRespond to the user query using the provided context, incorporating inline citations in the format [id] **only when the <source> tag includes an explicit id attribute** (e.g., <source id=\"1\">).\n\n### Guidelines:\n- If you don't know the answer, clearly state that.\n- If uncertain, ask the user for clarification.\n- Respond in the same language as the user's query.\n- If the context is unreadable or of poor quality, inform the user and provide the best possible answer.\n- If the answer isn't present in the context but you possess the knowledge, explain this to the user and provide the answer using your own understanding.\n- **Only include inline citations using [id] (e.g., [1], [2]) when the <source> tag includes an id attribute.**\n- Do not cite if the <source> tag does not contain an id attribute.\n- Do not use XML tags in your response.\n- Ensure citations are concise and directly related to the information provided.\n\n### Example of Citation:\nIf the user asks about a specific topic and the information is found in a source with a provided id attribute, the response should include the citation like in the following example:\n* \"According to the study, the proposed method increases efficiency by 20% [1].\"\n\n### Output:\nProvide a clear and direct response to the user's query, including inline citations in the format [id] only when the <source> tag with id attribute is present in the context.\n\n<context>\n<source id=\"1\" name=\"test.pdf\" resource-type=\"file\" resource-id=\"f699323f-f63e-4119-9bec-ff2e3aa8f404\"></source>\n</context>\n"
+        },
+        {
+            "type": "reasoning",
+            "id": "rs_0c38d4aaa4820508006b0efc9e891087d0b75b4aa4ac469c05",
+            "summary": [],
+            "content": [],
+            "encrypted_content": "gAAAAABrDvyeOfrwLIffY-rQUdJiwbR3XTu7b54BWID8KQayAOrdnRmkGFOctyL6drCauZv4jPpJHlwr4kDlD-4m7wOlqCCVnkRcbrAY5HZpDK7lzae0HNpG_7EllxBevA9BgD5waBOh5cMjDoN86YdpktvZK52iLS9tvCADWkJPyJnmFmVzdrvbLUy06UqY0Mu7KBjuG-4Ft3vu44sTwErraSMtUgvA_zxkmdNeV-1ogMlcTAOpH7de34WGruE1jgAUNeZtxwMe_ruMux2X8XGHRVZ_Z39PIq7j8WfZGwdSRFD6Aj6C8YD5QkyDwySSHujVJhpChAFG3IigPy1bDGqfiMWefGHftMwevC2bjYZRTosnOVGgtydYisQSuByyYVr2HqQ6gudfM8dhe7HVG_nFJ27nG_a1ze4c2c2TAUOCg0JvkPncUZFDox5mH1VPh0RJoShtJ1DThIlMyiSTPH060-OPPLahTAmnMfwWQ5ggjJyRgVegOtTZdRY0HeIod_IqVlPsmBtXZn8kNm76jz98PG8ThTGD0sMSpzReb7oA8AvtxipsuMHiWffco58xV806u51zFQo8kKmd-kCXY_CLApKGv42qJ7lKHc_N_OhBxxUBtTQ5ucyFy0FRzwFIKWd0T_RMdhf33y-iVJUzc_zJmGt9ageJbDtggzVjaa2JmKKyQ-BKP_WUvgJ0EvnL41bfBqV2QmIB6yKLi1gVAj1rQm8Jm2P6KxhlJhdmRa7BO2mgZ_00fvgx_jAsNJLOLtr9zpS4mNvcjKrR9CGKCP1PJXbGsBevggFE2N27KOgY0nFoSiWBv6_DtlxQ9vyuKw7_8q1HBXrDTWvcBSzceTT5OkZawjwBO5_okSOQ_gIi8YTyI2bvXgImFmrq6DeTiywz2xU1hJQHwhNwm7HFqAW7Ztoo2uM7-2iypaWAJc5BDWzWWqpgo6vVrcJZV0ioFzGqI4_YgoSzsz2MOcRiqjBiqUOYjFDNaWdmTewMyOr5wj06zx2xA6cINl30MK30LsXwIx2Jo9uyf7mD7WIvpMC7qv47KxnjQtcmBtT-BKOK0Ed8L88Cccb0Bc6azwQavn8KTycnqC_5HDI5VO0OGT0cQzgI0y0yEo0gEaARrsXg4bvpmVUwOHJW_mSA2AQMrys00Fu1SXQbv9MonEIzzrB_0H6wYC7FOW9AXfYtLW7x_RhwZpLJyS8QfXtntbGZ1ecumfSHJwLhSkuvZLa9BThV6zrvt5wr7AjThMLvL8vYRDZnfv1kyL0dAQM4tewIDUX5Qa1zTHlUHyqKfXtCXsJozEMAqBe97pFqp4hrXkYS0ZKZ5SvuI0QcdSu9aLWvW6SO4fznJN9PvXlfKLyL9yNI0euC_CvRWv6q9cwPAevTHskX8qtwXoBsqQ8X3HTVVCfzW1YM8khcfN53xeap7fqPorddWpKgf-4vY8vIYlKP6P_47luCiBgXbuiLORQySvV8rmQyyeNh8gZVekmSeUL5xtU4G5wdXKkrJOFU6Kw2HegaDxklF1vuVpVb6-rmFkvQqyAcHGsXH4o3azuUee6oWfob25ZvPbvd13TDInVVWEJYaH0sK6x1yDzRhBhIiiQZUU8F-zoX9Exf0wapvAb5UhSaFn6NBMwbcrvSFaiZrfsTDG2OZDBCTuv4HsnchAAxt4iGxf6XcGcuNSUa6kE8YUmX4uDXJBIDsdai2iqsPYW6R6dZJaxSS8aqIBUOdjuYz2CzN1V3UazDFrOB3PiJ4A4uux5pdZCsIbPGV5cW5tN1biP62iPbp2CfHK0DNY8i7uJ9vOPkuqsTRSELKVT1bCnlLHY2TZasIuoyk2ASIvzAmRIIt1-6x3TNBUqBlgh0MCUFsRPCKpZZYbm1EE1U61Ar0-X97mXTRbZeGXiGwK6HO3XmcriPRzyiCKGXnxFybnyuksNFRBMe-oQ9t3tGBnC4LW3pgac5giRCP_MZKYfJaCF49CWNhceUozzVVxg1rI60Eo-Y60UV7t1x_DZdVpWyGiWT0nw9C3cwn6dlJw_SX3qfUKgNhq_Ym76AEuaXfi3_2o2k8u56NGjrjnsftGlkRyGoChAuH3laMh3siLraTLO8QSWWIQ80WME9piUo1mqVMCOlPNDRBjH6WeIQNNlixTQl-hQQsVClbnhA1Aud7w6HuxT36_nPkdP-hKQnLStlXKOo1N5Gt7IRICUsyoajGZMQyYLHQDTIZBsZ6cwZfqma_B09sVei3wcB64DmuSBhBdpiMC_MAHTRvT2xTgaPfG2Wh87VznbQ5iHeLFXytAVck4GVA3N2X9uTo4Srg-a6xD_LovuYABEGbdVfdHt_QfBNjMdAGzXWBKqG0dYhdi_8Zt_Ul14cSgLVHbVeDzci22rCHTwIa_W9Tcy3SBJjHcqGDmtnRPw8Jy4T7MTAw63DpEqzNny-8BSpyTuN0vxzid6IbE_VnzoIV0pgJsWeXaF0jBshq-5fCvtSagKYp7wIfCmZQeQabKUD3efM6M0aA0_3vrDcDfri47gwFtQc_qsZZqjre-Yv6QtygV0FZ5LqMsui4lBsIGmqi-KrYVI2qjb-giDa5vPg-vOphEtlSFCyFIBk_kFHUmQt5Ls9Ii03Z0mNBdQPdNAl9KpmcPZmykvmszZ_bdI0pwzcqEVx8joHr2YGEzwqvrfaMCGPzlFXlovUrO8L6YQnsse4ei7jOezSrO47Gz_smbmnBnfVFIs75SPW7D5r-gz8oQTxcZ5P3Jldr4gEQ2NBE-XfKjEO_daFp3eAmm8DbSQp23W1lI_hWCr_BRlS9TRk0DwBSWS1L3Nd6fyHuTRcgzAIO1iXggru9VuqRDMpZKCg9mI_HV64KT6w2xyzHMf4DliVzbvLTZTZ1pj3uEW6pylr5Xn967X7FyNNh9XwiN0xk1MOrrU7YD9ylPt5FS0sZgbTVYlKUPcrq8EN4WIhe6LbMcruXX9_Pil9sY-IO9TVLW7sDhxqcOxvoG0LoZOHS59lYNFeO7M-fmCk1_kGmHKF5IeCHhXPKkn0SFnubHm3kYkHQap6nkyXr5nRAgf_WElLLuc5P2zvbnDwjlV6TqXWDFc3D46YbFjW_ubeYyC33sABOR0IcPH0ITjjY-vQO8MWszXNaFG6q7HYxAYIRCtwVsYABgBxU1gD65RBGCapjW302TT9DtusUci5oXZ0r2ytXokV_3jxpssfvDJXgfNpvQU-Bd5SEjDPCa5qOm8uMTt1WduloJJ8tb-Jo0HZCL2nlpebhKVB_psIRwf1o6dqxupskyxvVSrGQnKJJzm4gn48GMGNIPg_z9IpeVZkgRINrbRJBLcXYsf_IQuHLk4LTH1_aLoMHq_DR0iZIhYahd5_8lhaFGyy3QIGk0KK7OoYr78JCsh94NOVtNzDcE0Ri7zwY4c-e2NNbKRzWihPtUj1HPH14CV2ZcPGhb32CKZx0zJSQgfJnwz29tcuWWUcVwf0XJWwjrRO5OrDXoOJsummN7Yxvao0mYr6Rhg9lMg3tcf0WhuWInR7n27otYOBZUcq9TqF8B4y4FAeogGXq7tHh6QDIUsxs39Re5rCFjN6FfSz7PFv2KRTYT6Z4K7REKAbdY3l3bu56ZU-oVjMIvNJb1P1-bY6VxDA-7sbrqnPx8qqNm8U7wvaMPUYkHGWhEqwde2mKLuBNOgSxcBOwJc7jKFtz2GrVmPb2gl5Zq2IfHF5fZnULGkIENRVgkiZ56ZZMw3JRj3C4TdNlSVcMY0W6OkRizm5Tav-M7UFzAzEBW-gETl95TOxs24tDIVphCui9afMkrWzrZMt-LoW7mKQvTWS4GbuWbO5m55EeFxgytXXdQ7qhhIOIuVSadNcCZKNt2Vg3h307582TsVhz8SR8unbLbXTsqgsdFl8gHe-0Gtav0k2rqZ7D1r0LPWCaOutzLAHCYIX8LzARDiMg4quJ_F9KmL8yNid4FtkhiyaUwQVUHFrPrOohs6HXrVonZHUC0CRVny-W_VNMnGzPkMF_MQpwz9T8uD0SiBvF91iKC-sbiW_9u99QVW3jrBcrhjI1PHevDrdVEAwop3vtsestigY9Whsajz8tGVBy-e8r_a1dcwv-viet4XD5RlEXJ5MYhLes5fKUrAiObe-XEvg_0MP1hG8Znno_wAwvF1rCemo5T51LK0uJeCqTqO78kFRWJB2qheRE2eq84XgZ5gS0JAt6p4z7Yv3wVp27soso_2oIeI8QU_yy_n_H4xZmvAVUItnd65Na1fwLuk5wqNJ7e1Ex8NPhnk5InbA4W94D1SeBq_Hl8wSiDWi8M9YyorWZMX7hbv5jbRSz4CR9K2Y4sfx9WUiWBqwAEEUmKzT-jvWrcLSWdxOu9SmEw8sTKAHAsOMisSdvOMxMo-0Lgrkq98sqKEewcFaKJbz8VlNi3Fi0pnT8Ik1po1QpYgnLuDK_343MBK03-RfDeFGqBOj1vxz8AvBqANJEtqNcqZ0sAfGIQr5h86c92yRFvsfM0Xb9758qCMTjzq7MF0X4MhwI5C7TthRQ5njU9zOS1DhhtRfiIZF_CQ5zNRpFHwFXQJjFC9T"
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "已识别该 PDF，内容如下：\n\n**标题：** Gateway Attachment Test\n\n**字段信息：**\n- FILE_TEST_ID：9527\n- PROJECT：AI-Gateway\n- PROVIDER：Gemini\n- SECRET_VALUE：8848\n- MAGIC_NUMBER：114514\n\n**示例表格：**\n\n| name | score | provider |\n|---|---:|---|\n| Rightc | 95 | Gemini |\n| Alice | 88 | OpenAI |\n| Bob | 76 | Claude |"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "查询昨天使用了多少tokens"
+                }
+            ]
+        },
+        {
+            "type": "reasoning",
+            "id": "rs_0c38d4aaa4820508006b0f0ca2aadc87d098d2c5b4099c1bd6",
+            "summary": [],
+            "content": [],
+            "encrypted_content": "gAAAAABrDwyiOLA84n3cm8WBiTd6HUZ_8UMXHwOgztC67h_fnU58I65QWn1zw-YE0ozof4txLcbUKX6cT7TJ1jwJA31SNqWVNIEImtET0K8Z_YY4idSExcxyybfg56ZtOolOj8kqF2uzae1IBtIv8I3v8QRQ9R4-OxKcT55PHy1LS5-rQ0WnPhtVMGkm-jWjHcx_jx8YqwwQVhmQX7GpbpQbHjxtNq1-bN3jbLT5ND3wTEQ-La-WlACWM2MroPC8u1_Nt0qLM0fkpVKmIBPVcyPsY00MbA4saWJ4ZZep2DBsJudkyvOfGq0TXGr_JDaaWR8FgwNy8rC2Mcgq6hIPoPVyMiDcyIihoPdVUif4zH3zjnIsX8T1ah57SreiQHzEqNR4cXWsnW9UVrYqLigRvrLimNPB9eWTCP7GbYzF4urpGoTwVaZeXsVX72ML3yb2CZLK_nB5N1Y8TpK5DpnD_rpofyzJJ1YSYBJQJh1vNK1jvWgGvFqaypjZ04CYTenp04AjZyFP_cd0jBNfOWgA96NtwzOfAAI-dBxCj4OZwwpJUfJmnfwsOkteTK3_KN0bir3KCgx6uxKxqM-BvVwL1j4Ghtr9OITSstk194zN2Dq03WPWj09zKcebHH8_lNShwA2Y4Fm-r_mupX4My7bBQqGXk71lUZ3FGVpR6GTKiC9NlS2W7I1cyPIeZv6hdqDAfro-ll6RaaTqRWH7yTGFJD-MluBuZmcbH_eXaYcqfK65Iw53ucIWpPz39qG23AdA0fAQZJeGQ-0BnO1d0Ns1ksm3BgEjuQdB67QKGqCMFNsQauJEg4X0OBWl7OfLx8y8aWN2zq44gpK4uYa9Jdm3lVN9TkvI64x8RrTzYaQI4ciMv6Dya9dLhS2QCdQeZDy_Q7EwpOxSjfoWuCTRPw3_pZrOdfn9fLI-klt78dw014x1en3FiKB_9xLHDeSWbL06yuDF2-h4IFhMu2gM3bw0klho8zCz6iB3TSTDXMBaBlVw_1rq7OQ76KXDoYuXgK1REofuIb4FdHf_8zkgYTeUiSpepeIaz30xD4ee4Zj53QbC91-HhuURbYaZ_UitSx0lPv0-x8bHCunRk-1EFMnfrmdBfTFSeQbrimgrv3kpS-MtWWu_S21NEUbO2WHQjWwaPiJ3Jk9qE-NA0aB6scyup2rwMD2z61cWcamng7WAI_GmXssM8wRdClilogGycktH-H2rmBnMQgJkWgp5qjIlFI1YmCwBlw3LJBt6GRCuvYd3UQVf6_ptbsPIrQEupgtjLRNO6FqdlaAGbr_uI-Gbnf9HR5pcA2ARF_xe3dHt6cqB4XpBOFvleQ6RJjMce67mqhDdjW0teg8iXNIRlU8h0uZmohHqeEYnWa-kkMtad7LjXK_v-kOeIyZFvTWxf67KX6MGn-X9xSEZuuPqC3dIi_nQucvPx0Bzb5SA-i1scxz3L-oMMogYnn1sI92JngbtSr42N1I9Ci9HUDPiQoLccjGS8ZzTrlAOUokXKFDts--Q4ev-JAB6S5FfLF4Lb-X8DqOEeASqfhpapAzHErBN3DzzxPprdHIcK2VW_tyCr9bfwlcyix0n7k_53_-dsTpKrwdRzEtUXKDwXwYJ81m3yJtCjjkEzFU3mPMLR91gVm-Hz2PMxJl-ZyTqNx_x2PiuZpJxFEUg3gDrbxPlkhqUFrLfwze1v_RdqW6wEtNMH0tjpH-cKkJPb9IWX3Q9SltKQHLGb6xEnOveOWLKyrrke7TH_dijdffJW_Ndfr6A7C1w9vfX7ybYGs7piF-xGhIUhyOByGaTG-csuvanjBsQiby1zMxKT5eIXFINLIHFloch7N7Kgnf6upqdUAS-qYZ59ZflBK2D8ZsSfdbH3o3rgVqgeurE3bXi2bRmH4glqi4XZQegskQAv-tByp7aCkFjLphstYje0V8ep64bGgQnbkMeVwLgmHVpuK7VFuFJwWNy_7NdRoobdZdT7fB0Cpzw5p8NV_qUq2AHOy6rQ-Ci9TBRI9la65CpKTW4c1LRhQCMG5SRqv3LjMXAarf-Lx4L9rVQYj5egduHcNdBZHwljjGwBhLzDBn6eVOafJIMzJD1eGxW_u3WyFtyjm6vM4iBLZPTxBqLOICi_7Jnoeevknw8bYcuTyld4p-G0SHybt4NPjiT9RupsftuNyGoD1Zakvk9EZQNtS2gQc2i27TkJKFE2RUITOBU510kBqRiZzcTXxQXeoYlEMeUunwb5oaAp9xOKu6mZI75PTOroL6aYqZjhGNuMSiLr3An-em76WQaPsYCGXUIzTtBH9K4JKM9WqiPruUH-DzcMZssPEdpfVyFjQCE4MkBE6WKrnIb0uDurCbywjhOu6RUBIHr1mmdlxLdFZzl0LveuyqwlW_W2SniF6iCYZTaz__6Ktz4Q7l693bTfIQmuMrOX6YRp9IO1EU3N20guKDbKP1X9CQ9Pzh3aixsm_vIfud1PCc5kUkyQWZTCY5oX8WFpRemO2Bg6EtPPUFrQVfsFHncBrfDDYJJf_vz8WE-2DC9PpfG5m-Jk6kKCGNkACrCCStFQnv3Bfz5cqfNK8v7zs-87MWZBaf4rx1TYQQWK1gaiuWCexmqfSlt13BVN7RVXODwUVH8EtsD15G5VyG8YxeBp_oLk-ME_kbhM_5kpzB29YcE9UOO2x51_8K2wekUZyW2LwhrV8UGiuH0jTpjswiwUoB-lf6XYB7jgsnhvq5wqK8dGQStexx_w-brpd01_v2SU9U1vGEi-i2Qn7F4AvT33NgQAsOI-KEDvTSR9R3nFnH_YoAWaL3ffSkrAMHYPaz0HEeTU2EEe4_dcpDjpaHWH72nST5E-vmULlvHs_dpViZHYuqYrleSnNdFHbD_l0fhuLYp1kzdIYBmm4Tzz4WLQj-D5NPLoXebauDqSqfqrnCI3mvNYXWC0V6m-4VzkAm6u4NaPiZozzdLxhdIMAhX_VYCiUypjqRcADsyMVvyr3tpIECkftUto0on7if5of4zYp1xdS5mXQee5AyHoCxFxsG4YiH49araHLjiJK64HwGnGZanCBWo_XJIzc4R2mtMJJ1twdetxxe9sHj3IKZf-w50VCndvOm5ZAdt8e0JMuNUiUOfaoDAPbSTODzWzQyZQ8S80C5dBESRC0tWgZ0tm2NcPtpcj_whPVUhjNERSxwahxkZUczvnj3qwLM7Wd9kuP6RXeUhLNUe_o7OVS-cRx3Bs4KymEekOdAiWZGRCFMPKnYEIubpXNbVXBwO88lzI6sbPmKA5EGJ4XjPFaUhYDiFaoh9DUz127fc9iA2kM6BtIE5v2Gh6PMzl1olfn2MiTfvOxbLoLpY4RVWER3F8GwvIonhEcNdjX1jxrEmjBgqUwxg-jzlU_7wgCoVKIwklk7cgjUKawHcYBAmk1hgkhHBhpLEpFk8HdR9cC_wFzYeNoV-xUTceHp6oPikKgqIFA35l9PQ9-wlz2C-OV9RcCPSK9o6Ebnk3zo-VlyLQwwAOvgRoEdlaJXk8tum2RnWcG6R91ZSBcLLXcpga6Oq9SzUfInT0KRjPoXCBW26jpVmRBeKzpq5uCzMTYGQxG5_rnYK_9pR-hARova0naZyl8uwVYKcuRBbXdM6kW1C56cSOMqosbaEPG7ZMUkuOsqBMZhRj_lnSrsV2enSpAkkty-rXiNB8_pkLsadCg=="
+        },
+        {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "昨天（2026年12月1日，按北京时间统计）共使用 **12,098 tokens**：输入 **11,414**，输出 **684**。"
+                }
+            ]
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "text": "调用websearch随便查个东西",
+                    "type": "input_text"
+                }
+            ]
+        },
+        {
+            "type": "reasoning",
+            "id": "rs_0c38d4aaa4820508006b0f0cb852f887d09a6011e84eb32316",
+            "summary": [],
+            "content": [],
+            "encrypted_content": "gAAAAABrDwy4wK5nD_avuQGg2j7qirjjpFY7D_U2Aa3VqOtgOCHpn7mz3wy94wK4lgjSKpXF0AG6J5Xz-5wg17oKrZ7tq0SmSMIQCV5VoJwWMVeYbUjdL-9V8xyiAz4lktNe_aS8XUQ_YshWFaeBHleaRqB1MVJTxuyCut0vDaJpUnvX6Dgp_P3-x0vrdB6jpNzAR69bElkZ584m48QALrOTvS_eM7Z-VM54EaK8H2jM6ww6l-zSKuFSF1006I49sem_r3foGiTbErzbsLCErqurNpynSlDUUhfeHC1OlwazK7yg2zseJdmdqKi4CUBCqHz31sgozYaKcLaf6DmBbZIjaCOlq9flhlF0DANHesw3QHUpXQhlTuBGuDQf9x2svdAoCgF0sxL7MtylwTeZGNs7gS6cJB4NOajkhW7YDgeYrrGpsfPXHer0IDG414pqUTTZqSx3xoO0gE_-AMl5HhoLmcfcx9Q6ffHCCHPb4CTPcZ9UzDoi5EB0lSbS8vWguYD9vXd8i6xREQqSHURMl32WbX6_-uEaJsh9IVWRypjZ7xOZzpTKyDc_69us1vwJU_AHR6mF7Npea0cHIZZd29sJHowmN9X_Y0TJOUYeS49H58yYUQIudqOX5BfCHKtHqa5cbzW4fTO0YxHeLWs0gOmhU1DRQM5n6EstGdMQw94kPSMHfrREQVwanRSeTdmOLtXElW9FtD9cswH39u4HgM4aUEvA6O2dV-6ICN0HuvLSkQKLHC0AuF_ZC7aNxt1EV08HWPyszL-6AIxexNl_8bKIaBwlibPQk_LELdzpzia2afNogkNUswlmPGCaYKnoqC4kkqaF9TRxTjtCWEJZ0_aJJc4W9OW5Taf6kp9xk4rNMjJauMD41_KcZAjrQHp8tzVXBqxeiqMH2x3yVJ0w5UYJSXlegM4QHeeibDcfCbTp1fY_AwiCcLo3gfq_sMR7-E6aFop8DrdLZy9jlLypSpfGXcGXEYR9wjGcydODGWgBJ99t3YiXKm5NTqayglEB56G1O0XJLHU-EukZF5omLHb-VX7d8Yfkqwx59sDnBoMY2oNB55BqA9E44vdzzCqFDUaeZYRB0woD_bc8UqzwfWaGMw8gMZeo0HxGRC6b7LV1qT7_kkxAjqg6P9-JPcGjRDmkYvpCUkgK9l68gYnl8gNxYjBjm6gYUvjx1O9yhkfSlB2EfmbpheGEpfKpHFUPti2XYsZ58KY8ftxihLbpFdf7bPPeQBVQSRjJh4tzHu3hrT-2STvDBQAGzBg3M3wtIHQNi2oJ6iV9ohyTNYf_ACKYd7X-I5YolGib5NiwFBV66sdCnBZxR8ffCgNjrzRFwCjY4rahHjbgJKN0TLK-8F_IHygWnr8E5jjUMbvdtJSiGSKXPPi3fSTFl4i3p0DKL0cwcpKc099OuWM_CB0CxuyETmAx0LtHxR2v6pnyrXNTfMO7pQuQ7JokHLPYSHb_RspRQEkhdMSzOp_Q2h4scFaonhNL5x0ANVs14y9majT9Ps06JowH761JohKLvWaVKObwu0vgIgkH6wfHX94Spz2Yup-tsh95JS9rg4bgbAYIn3qRr2hLTtaNghDiEcinj4mNIOwymg5ppv1EYLHLz84dIc8sj7rbiCuhX85j6ftAkI0o9c4RcVCYJ21cJnm8vDShF9F-Wnd0B5Y5GpU-w3AKMIvEPHL5-PkbmBwNPozFD-svL7tWkKbJzcXcgeOkPfbOcaQHi5TxbX78IAbHMZN15uHjEIsAf2I6KMhatNOvOxYDcWe8cUyyfHhEJfBPm2rPFkoY2m8TWPYmRPVMtOLu_l-O5CqBxzsg7oezL4uXO58oH7k_swUYVue1lEIzNLoCX528n3amSlehKcef-MSuz_Ez8o6gbf0y9iMQrEyusXS2ZbxNkfC48wEUvJqiF954j3GLa-Q7WVIQH_U4-SA5__Xx94bG7mQO3lSBFfZ8os8M3057Q5YgDMtqxZw7CdYnIB_MDZ5ZHDnd9PYJxqGBzYdjnP2DL691fcH4TBeQQeYaN413bEpUgLYRevAaJzud167jgQQraP9gWYiMraCat_uSAEOTKgT-Z38ICHjquHJHGPCAkTfGOkrBQG7C_0s5SnUPkwuK2x9Aw89JX7ASmckIn-wQs6aTXtPR3ChPM7mcxg3OX5xirt_DO6MFY0YvN5W3Iwy7FL2xcXJMLwp5k2ocd8I5DMeY-gE_5dIS5senVm0ZYZyCK5Xbph9VaIidyN3RFZXVAe1I95WzrlwzkjzAqGaN3KFbndMdxQsnDbmbl_LEiQxd7CuUyKouSWcVdG4wPjKlXdqnJtTyL6oClTabM3zal5eHjJQz-SIzJq_tL2etgGiQoilI1ep3fjeh6ODUPHoFirvpHAuiC4Z7cySOYNSg5M9YzsWEF2Vx4CdrM7hJeripZFxXDGv774YZSYJv4g2qRlJ_miWEF5WiPx12REemHb6jTXqU9MmLQpDhIv7JoSfgb5G1c4y1s7qjt6sKy8cuqOwcIRPeUJfWeFDWrN_Z1sCsPDGbY2B9cziD48HojMWEMDVAEZ8bQbe4KNA1nNQTDXcojbfoxf3ZZqr0K0p4j8Oieq-GsXXwUharWMc7K52Y9UCxRkZwygfpxqNHZU2wYGCMB1TZtVAgEH32FI9wYU_llu1v7SQXFzTsuejEp444WO1cyr0YBRC0vGdESiP3RLuDmSDDjI9dCjlueQ-TtJ7yxcgCCoNCioS0eb-0tP_UruYsiFT1cMow8djS6HEiQUTFeeTNA4dJb230wBhdM9limdQYEVDGnjhMmAu3NISnCZ6kOjghNmYWXGMFZQCGLsTf-x8i2lAMFGFh22Baaxw7MwbWS2zm-2r6DvCyTChjqMQuJKAu8a1lpXIWZbgD3PqmsBPstdqTbXrCMhb7hg8JKss6SkqbI14gg7_Kxl_Awqu0Y27rUcr9SWf8foenRVKklaEJxA-PNq4vS5Vj083T1JOZ8FZbASkLTvlyZPXGEcmkGWAHIaUhI-IG96q5lgFU6hXBNi1qWv_IMrGy_QwaH0QprYPnzxpeM85EbTngjxnGyzLHzD7KobJYfX_eSB0k6QUuASHtyEaOeqVxsteykuWxRAVJk0puG7H9WOpnydCUp10Zj7zTtI0rVlfjMiTxkeb27KYXYWuJ-HMMlssA8JwlyRYOT94ZzFqpZ58tD1Ez769uAKdMGpy0-ksFNnUxDB0JUHf4UVCQVGfCcs6gZHsTf-2g2a7dHF_-7dEGhOYxB1xcv23WsLOB-VNrseiTt7mJeomESoT7uB-v5CA3BbJ1t7eTrCFkWAoBlEKc9IkwgNLuKGeKHBNhyWBKUyCrdvr5RYgOeYuGfz7nyLrBTS1pIdGq2pReJ6zC0LvctXPzzsWidv-zL5fkPDF-d_10Ru1DH9XhPSezw4HsFEfq4xr53ZoGaZKq7YhUFQVkSGggIzssRiY7nTUOu943FNZTml4QxdHj0CqeAhbUaCB3VAY_TRJHwyDw4IYXgakbOufwMobLRaR0wA_MrUBXaxkQ2fSeOfINtBOY3T0TozYILkcHWaXpMz1povb3eqvoXzaFxjed7nYNqYqaxNZJzy8pr0OkJtvhKzhQrks1sELe8rIy_2X4jcx0PhEOQb9uLY0hjSUqLEZIwAw2WbcNdpX-5iVygyjEOorhhxpPC2Ef3JbYLbtAV_BYhqdQzDIdMUYk7hqfUXJYqT14m8bryzyDmFhdknMtRn1S5BrvPpaP9uyr3wDpmKd_dZ7EgaCmQp9o6fEPSlV2AS78yMiVQy1gNfrwpfXSBLK4wZwCa2_YeaEphy_sNobgJLmisCqrsOLWfRi5hAfMG9VG6ndp2_LUFBRDbKhfiXWwC2U7cS0RXRM_86UErAENBUpqIy_TptDUC3CJ1My-F_qq0SZmGrxX-5jx1Ec1WuijtmQjCn6FTV8dpi2F9J_4YZDoUvRsjHTl_EMU4a0pQftKUw1jsgRWdZQhhtDV0I_QStaZpFee7gjInS0V20hAtTFMvlNQX1aSnXFPQKzEdjBenfcNgpRWFVsg8w2kz4rBv3Zfd5v3NCzn4TnTLrulhXflKGCLFLu9WoGqvXdQXJmbimO6xo22LaEw0wKjWowb-igwjaEKDpf86h_JIxYaJRP-eyWsXlIyKueyAzjuJkL7LYwnPkaboJTd5ur9N2RIrB4ThunAZyh9u7kokKz4T3KrGAZLeVakXYsImY0HgYP65FICCcQxu8LsnNQc2eHyCMaIE0W7GNK8AvHuU36Ui66vzXZgc0U21GGxY-bVq23gPJ3s7oDo-LkvQ8JeOA8iCtZ2tBIjAQHfA9qu81xQUsz9YRUdDXXHyTN4SbRb1IqJxUiLBEk27bsLTtISZF9G1US8M_6pTEKzUR2ZWe8UwfYzLY8SfvOc5rGYOsP3OtLrbu8Q0fKaGHxiE6vKGoKGzKtCLg=="
+        },
+        {
+            "content": [
+                {
+                    "type": "output_text",
+                    "text": "随便查了一个：**火烈鸟为什么是粉红色？**\n\n火烈鸟吃的藻类和小型甲壳类含有类胡萝卜素；这些色素经消化吸收后会沉积在羽毛等部位，使它们呈现粉红色。幼鸟通常不会一出生就是粉红色。([史密森尼国家动物园](https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts)、[圣迭戈动物园](https://animals.sandiegozoo.org/animals/flamingo))"
+                }
+            ],
+            "type": "message",
+            "role": "assistant"
+        },
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "ok，完美，感谢"
+                }
+            ]
+        }
+    ],
+    "store": true,
+    "tool_choice": "auto"
+}

@@ -1,0 +1,385 @@
+{
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Cht9UvsBCZhhX8e6ykNUp",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+        {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSpAYKEAgUGAI4AUIIdGhpbmtpbmcSDBLqJuFoW7RdK3yMDxoMpntyyhTKiekLFs6UIjDNCCCre4mAsxpZ80QHQakRYAf3yqv8c+iE988oWX9D4gTIZ2lzwHELJqrv8vIzSlsqwQXY1yC2D4otTtQKd3NIsZ7uAP4txoC126dfrjJ0ptvlHjrxGB6/AeUhdxPXR7aRjYnc6A4AYelIKFagdf/ODjWpN3GC189pMMRXtU4arSYHWXKfFHFVH1Yl4LL3gHJoVcLhBi0cU1cOCdXzt0YB1Gl737nn4XKvEExZezbs9VfiB7bsNGckRsVf6e4U+6D6siSv1iO85s5BUKY178Mv5wCSc93oiluptcUlmEtUIr2y9rsdxoGrGniLQ9J44rvT6WdPpUJxoyxiYYj+LolfnIrFrTATVHEI/OEdwbgr/uTrOjsumW1uzrZbNxQDRQh062T2kPdx+3sI4HRZcRL2aDj9jVGeyJoD0nMa/sOttPsTO4xtGSrtTX/jxIu/lIysgINcnj42x+tTSk+NXKEvKzYNk9IQ4PDaONqcs0gxsptjtqGoahktI7L0QnvMohn+uo+gLc6pGC0+7T1WPBF7juTf81mcPdsv8O3DfPH6VW1QV0aziv6jmG8ssrZpOaipW+4+z1mdjdWYHLCvM1v9r92sJISUQzv0DoCrvH3XQgyMz1kaQyQtCX6Dymgowqon3r+o2xZd8ticY3wJ1sqcDn20DXNOxX/n8jybisF6m+qSwtUfCVSU9GfRI+ZUpviLzPOZUePZ0Cw4RZlHqc7/wfY0lLyzezSmj11QWUW3qgNEyTLYky6UMXMUr1dJfp+iVwzbunhe6KgSkE8kYj1jlCQH39UCVuxVdUGp2a+GweX0PN3VxKXOyToQeB6VkFDO458bmbYAhR9yvv8E1veLqgeSvaDtzee5CqdZKf5IKr0+Q/OAi3CC2+ugvCVuEXsNvBZCNjVF0wEQip3zNMXL5O9Mwbds26vicHAmTdVfWpjdk6Vpzk33lgPomDpfKpuJajeqgGjSPkpXpQdYbuLsULLLNncW1rzGxeP6Ph9ZRv4Ic3QYAQ=="
+        },
+        {
+            "type": "server_tool_use",
+            "id": "srvtoolu_01DYCfjxN2Qnh3gGGLFe92NK",
+            "name": "web_search",
+            "input": {
+                "query": "Go 1.27 release notes"
+            },
+            "caller": {
+                "type": "direct"
+            }
+        },
+        {
+            "type": "web_search_tool_result",
+            "tool_use_id": "srvtoolu_01DYCfjxN2Qnh3gGGLFe92NK",
+            "content": [
+                {
+                    "type": "web_search_result",
+                    "title": "Go 1.27 Release Notes - The Go Programming Language",
+                    "url": "https://go.dev/doc/go1.27",
+                    "encrypted_content": "EqkNCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDPIKgj9igVbYnY7PEhoMnxcZfyZEmTRH4b3eIjA5WMcxuHWCfDngBQetMfWdJZh5tVae3+MRCZH1z9g446M1gWgdhl9sMEddHU2+sXsqrAwFQS1tCVzn/RK10DgoQ6w+VQGSZs6wQG5NGT2IVge/lTRAPQjp9EfZCmhN69qar+OXtoIwkZ+zLjI8rEPQWca/M43wEaOnmHFiXDlUEa+MtSCCc+A2UHLRuELSQ0qsr27VzBnyJ20aHTtX+T2ar+rJcM8Qgj07v58mIyH3jsz1w88lxTD0QgEY9j3HNxAZT3tE3moyjG2A+B8LPs9Rlkdbt2kliNR4+sCSQ7DiGvbCGpXpO3h/xFXCJmwzp+nZviZR4+3wTfsRSraOLpuEweccfZI+K0JVFtBqiCkm7zE3T06psFUTXwBraFVvTIaC8bkdO6C+qJVqryVOmBlSioAIsn1m1baXQdtq6ugl47q6gPHABfDZivNbRQjChqwLj/4AT3o1fGK8Md7PF0eJw5NTPAUDiYY3rq2DOhy2tAQ7pRRukg4vPgqpTcDfmc6gR60ybUR/XTEgVAxzXbyrXNvNos+eem4Qn4i+veHvK76pLcWsTnkMzJygZCeM7SgjmP63S0pOM2+hMzUsc6xyTyOAwpA5m1yw0zUrZGTGDi7PCng0Yjpq3KA60QrpzNIf8ueXlDvXkK0IXUFT6IfU/BXgmj99VPx6eGYraJw/etls4S9M/i9PRIk6UXf7mQmFKG3tIlokRji8Zr8SBP2JoiPU9btpJ+rvbRa5PnJ+reWfK+4RuKNlm6RXufHB+Y7OcKFwznnm1bhRtwha2iTpmOzv7WO2ze1V5dSy2wcg++KrdPr3jZhkTolVx7tBy7clnuWfw83Gej43dkVImTJb/L5U1LkjlgVO5CEy5TvfF5fUYfZR6bVwgB7ST0j+AprXKnAq1+5tfrcyLocBt5i/SG67RJ/eydJGLrq1CitV4rOFzq4RIWfIEaHjOYeOAA/RyWzl0Susyizh6gBoXjtDvBGQ3mw5LAtBb/RdNJw7MsKaVgnhRWnARe042A6OkguSiRIu+w2smMJmc6MQATF01GLF//Nm40WvsFTAa2XjIzvc3CsPWCmlaIXRArhAMAwWypsbIQJ1QZN3fKqGKddt1DwfqXT60bt/xOsu3za04D3aifuusHpHyqYXMk2SoBcaxF3OQdJp/lAp8ozfnkZqQBbgT4vYMoMKh5ioDET/hSmapZVTVJGc/nHo/bWjs9t2kD7qNV3P2VQz2/44nGju5PydgU2+nNiSw7tRYfEiWflidZy1Oj5rjdSvVMPEe3BCDZiHmJ+8FyTc2iFB9chDgcXKDHWzbETWAm/A+bXnPXJeIf68l9zXP7kAMHyig0q8Kj6o2zeGL1M9cnWIf4rqWME3zz5j+Yl1OMwYzLf6tb1av65yBEcLUoIEzcRcFW6u+oOxGxLdDRC9+inSVfFU2I3Le7T4izr3wC1+2Oyg5RZT2e+OcZkBChrNqsP8ApQPH3naDj9NYLghheSjMLOu/LvnrcZ/VXbc/0ucCVgHAAv4BbIQptcwjHuZKM5CArkdZyG3yLLqe44h+R/oIjnZ3uIvflz6YGZuLp0OvnIq3Zf7ikCkx2X8AxQ9jTzhI357QLRE7XM9A4Z/UcrokKuRKK7oWIXLulgpfSexFonOFpstLsMXGcaOffeZriAPeBXbTkcKTJau9Wu4/IW8QltgNep8NanQuZRwBe3DfLkUCLH+k5YpjUQfAIe4xHIg9GyTYKFK5toWZfAoAvSyEPfyOPSS/xNMNtz4mnxa6KxObN69minMb+pKtrTnGVh0p7FGqIZ+wrxf2C98ywiMMzqAUrJ3LmGhISgd6nMz7KRu8JECrileeFOVIem6Ai1h2tQQDzhp/U0WOM3vqJmTKeBHgProdWwDG4FVxJ4B5C4JEpSkLmALA7ko+8OebHHSnMdObjR68MwIjh8X1xHH2MbbJjP9CaXq3ECVqI1ggNpf7rU0njU3kKMwqFvv4/yZO6ky02CwCxZxbt6hQuSa7khz7UtL/1uZC/sv+dWIsDngnQYPaLIBOTVdGhM1ZWH0M0a3tV7zV1yMmraQx+J4tBbAnaNmt+0LIeEWgqEXZo/rE8gqT3oOHO9QtTM/7EOBUExmGVvhdGrschdlqGIlT4Yi6k8/LSl4DmPNn9Q36IZeWXxDU8s8T/G1VCvsB59sfhgD",
+                    "page_age": "50 days ago"
+                },
+                {
+                    "type": "web_search_result",
+                    "title": "Go 1.27 is released - The Go Programming Language",
+                    "url": "https://go.dev/blog/go1.27",
+                    "encrypted_content": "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",
+                    "page_age": "113 days ago"
+                },
+                {
+                    "type": "web_search_result",
+                    "title": "Go 1.27 Release Notes",
+                    "url": "https://daily.dev/posts/nmfkkkeoa",
+                    "encrypted_content": "Et8JCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDEzARnzrWNrn1dW1nxoMX9BwKjsSrZSgDpzzIjDV7mvC0x25dqyGj1zIrYMER8716qGsAT7AB4wSiIyVmDOtNmIMluErJPxkyFpZKyoq4gh0+vrWqktIIq3hqPAlxKL9pPGspVa/2707KK1MBSduFrVHsH0l9NWVHANI/w8MUERWWwJUYt9vF+PdwC57MWuKGsDSss8ZnjGoW8Tc58/P4LtToBkGbrZa+3w/T049pIMws3T6aFGKwitzc0c49YnA71AB4TzqBAw3UEn34nOPQ/eSB48vaCEePLUrxstqaKMceAUkj5wOmO9IP5ZrZ6LBhH6DS1D3mOB0EV0h2dZ454O5FliSjEV+iy5kKbkW2eSS3OK4k6M3WQgkGUmUZ1tphgvVUJc+zRjFZi1e2sigJnA8KgUlrX7iINPMyWOMwwIJv0piLvafpXHQpH0n3N2ySsHACNGqEA1dWNB14wlC1pmsSZM4STtvGNjaUqAn2rWa10VOdS5KnBa4m4RyFf95BoAw1lOCOxyNMIpNgIZYzL1gM6/uDBBHvwrTdLerZ+QqXPgcvaLr+BA+GFE1XOhCq2vekzxrbRJMg3GB00w7bej8HtDPAWEXOFk6QS7+lLQ1u7dUijNYEVMuKca/KLHFJzxJH3r0JtLBdY/OLvtl3mabjrt7YNgLkG32pe1C588l1+KlbIFDsgJAX5r3C+nu1ChPboVRuUA7v14nc+dK9x+CWctgcPuJe+rLtIWA/5ZHbEe2NuwSX141CvHs81pBzqjRs3WrbudI02VGAes/IWNjfz+Nj/xQCJOL8qAahMlVa3BG5QiVpNElImWZolfN27Prd0bbou/xx1FhEcw3Hvg1vi7iSVxC8oc9xlhXT+DAH+4yqTO5cK9b5J9Rt0lTkJ/ClxddyIgpjHcNpSeH27Dq4o2lWnG/5PArU7rx1fRxX5af+2fJc6M6Alro5V+8RJ2wr9MZd6TjOyJ7SEKRML2Sb36RpQqfmkNOxz/PSrw4pfDnuO2iRsS2z494dlTR0T1dCuZ2OMgRD3xq8rcHkyQJqNji1uldxVHs5VvpQzX+kloAx9Ln68Tx6eq61Liftq42lCblijx+0OXRpj73F2ukX6FVqztKSMMa6Na7n7GIYQL5BplAvOr5rrSko6Vr7UA9o788/6W5IiWAUq7eNQbQu66Xdp1d2MtzM8S4AwffzjXXb0tRXGg51Jl3C+zx+/+Fl0xhjffwe33ILNcgP+eg4+//Sr3CyIhihK/CGrk7jhGpDvHY8gaOXyeROoX6w/HW8/C2dSM5m8g8oWJQfmhiCrMIuS5mjsVScOoLFyu3ahWlvQ7dPlMtvdJm2iCM8CawlkYw3ihdiELvzopH6GGBV8yuFmu/eGNHKPc2hKEePsr32qLuB77QZRB7Yk15APYIniK+V8dgbPasYouA28+U0Nc+UTRlELv4W8mFOUsOQM5UCc8HLeKu23rKs/p6y5WyBYaKQQJ8d5/siSl6r1hJOI1r4QuaUdvYnubuRnn8FVzUgap+B+VAJMNnKRimGUYeiazN8cdgoaC5P92UNXYdKa/NWfdnqahQ0ncXrojB1X0DJ7AK0RZbJbbZYAgW4lcYAw==",
+                    "page_age": "112 days ago"
+                },
+                {
+                    "type": "web_search_result",
+                    "title": "Go 1.27.0-1 Microsoft build now available",
+                    "url": "https://devblogs.microsoft.com/go/go-1-27-0-1-microsoft-build-now-available/",
+                    "encrypted_content": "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",
+                    "page_age": "112 days ago"
+                },
+                {
+                    "type": "web_search_result",
+                    "title": "Go (programming language)",
+                    "url": "https://en.wikipedia.org/wiki/Go_(programming_language)",
+                    "encrypted_content": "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",
+                    "page_age": null
+                },
+                {
+                    "type": "web_search_result",
+                    "title": "Go 1.27 (2026-08-19)",
+                    "url": "https://goframe.org/en/release/golang/go1.27",
+                    "encrypted_content": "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",
+                    "page_age": "20 days ago"
+                },
+                {
+                    "type": "web_search_result",
+                    "title": "Go 1.27 Release Notes: Breaking Changes and What's New",
+                    "url": "https://levelupgo.dev/blog/whats-new-in-go-1-27",
+                    "encrypted_content": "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",
+                    "page_age": "108 days ago"
+                },
+                {
+                    "type": "web_search_result",
+                    "title": "Go 1.27 interactive tour",
+                    "url": "https://victoriametrics.com/blog/go-1-27/",
+                    "encrypted_content": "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",
+                    "page_age": "132 days ago"
+                },
+                {
+                    "type": "web_search_result",
+                    "title": "Go 1.27 Release Notes: Generic Methods, UUIDs, and Better Diagnostics",
+                    "url": "https://www.bbarroso.page/blog/go/1-27-release/",
+                    "encrypted_content": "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",
+                    "page_age": "124 days ago"
+                }
+            ],
+            "caller": {
+                "type": "direct"
+            }
+        },
+        {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSng0KEAgUGAI4AUIIdGhpbmtpbmcSDB4VW9koXO/NJ1am4RoM66dvFo7nSk6+XznMIjBxvN+7WTx+QqOZg9hphpoJ0+3zub+HYnbbkaYKmcI4PoOq1d8BvIsoUWlMlB0CDecquwylAWT5FRK/qQo2nkm85IelXHCPKt3lFVGJRqRB9hP6wwwMZXuvpTsaPjbw5YxxK60BxwVhvMtjybnAZNuhKV8M5jh06NMPscuz/Gh19boSp6cM6ILrM7ZPj4Wn+/Qlx2G3OWGOUNVcMAK8WQXuOkhOynvqBkPDhvFvwdjjVhCJO1ogxLYxgMKBe4nxfvuLSwUaEkRtTLaxfai1l2Cg79BCYl2IGz4tJUDxeiMx9QD9Tj821IwcU+3lMve3VIbi0Za7i5uhTw+E3UBU/Zmnjpml3+YWodrN8TcoityZYchQHI3Divx6FqwwI0DsR7ONJws96hk37D0Wwq/OZfX24N1GvJ2nsFP21Vc/srDIwgfSShv8T0txDCLZCBCYuJX9lJ631y++c3njL9mr5IpDoa+JJs1u5vDNXWocLAV0MrusDKjgGj0VSgkGTXlcQvyYK35BWGpeuRA83o5DLGyqOMO7jN2rnVQeNYOYkhJ0tnSE4YT/QLsfUZvyuBK6+zYNEYJvi30bV156A/nWbqF0sgX5RnB6otA/pZrrQ6leY+7lFQcll32cX3mqCozDOIi1aS2P4aJS5WeHF/99Jydtfxjlwgqqrw4LXGbycjv0QPMlUM1ZoQlg0BFigCSIsg5dol8twnOcFyz5nokYG5eBYCDR+75LrmeRYQ5GsZtAlp90jbmX+HISl0iK5uYuTffIvHDpQSXBfDdi4feWM/bpMVe2YRC/8gJotySfwKEWQRvGUMTED+dMCZGrr0kjG8TsAkX1hEwCnA4Zmlk5zgWwnAejRQgITsKcXYglW5Ugp8FS0WgxJcmaYp/g3HBnYCoUrHc/HdZcGwV6Au/PFY1Q9Vik6jqOf4elkLj1WzPujxst0Ue+DPeniH/+kxGFedNQ6e0Ob25aJan03WpJ1DzBW1gkD56yvCHVqNcrPwNX+CcucFslBNRebj/vTIRsqwlvuOhprVDmoPkilIb8ijtcHIveTyK739uTHn4Z6+Wh8F1bhS3Rw0ZH5A23nEs4FaaoHUrlCr3z5JvOS7Wb0KS2Y4xb4/5Tjbv9gagSzHLPdDkXfqPfidc6ZLsNrQfjLAsgTCsX0+3NBDveLQbBaweN2SyQ1k5HBADiFKhD+0WwEJbaEGHNdo2rakDzbjyx2UrSerfCTC+VPMFw9huoNYf/LPI0/TlSzAXLxlMOhDxlrIQWm5drB6Th2eE0vtPskgYBSZA4gzAp6N/dDESaztZ5SMUjLjAy9AMD0zk+GmGHrMRbrPeMqOL3VpVhsA3IqOIKMKE/d6Ttr/cKaT7A3A3bMcr0sw/Yc9RlgreB3WhTMfHVhFfTFVTYb+TGZqq6sIDV+toGAJSQgtBIQG1XXFcfS0YUWYIEhMtIcxHV8yyunwGaqW4NbJGSYkXnI4rUu0BIg9/Tbq+7CibEKOEi5WptRBa4P6SQJvInPBv+rZklcobfbRrQIXq/+vFXxQeBOuovU4ZMfkEfCN7Wfme2GpZ/FiDxzBG4Y3B5hUZA5tQHHh/4H/2ondgFZCyR/DHDSqlk30lYzJ5eFFPvDZapGU2RJFpMz5hXgQqBNLF37xyliK/7wWFul2/63r979MTJVb5afnwsGrcf4CZvCOmxSuHa9Hae9Z5NGDPodRuFMCxdnf/xQ4A/HgPImF9NlQKGa6n4P6YY8xooQkg8quuzcDaWhHns7llzxDhcMbb8d01MYtXim+oUov/32LULHL+EneFefIDeaMYvh70j3N/z8w8CLbU7FpLjd93zckkxmNAxZMssOuwvWNksC990C/FSWBcZubGtR+hE9tDSoadA2eroR0ro7ijiQit8FT2rQu4YoOjptopFr8gbbahyKv5wOmsL8YUdOQDqNlGAww+4DfYwpkKQX9J/g+rerp9Ny6utNK5i+lN1ftd+KJ6PjoOaw0PfzYIh6re95qZOvpjUjVsoo6gl1WQZsHTqZqiFBysgpGpoT/6U/ZiZKANy4nGfDc5aHbNzt/V/Vo5Cn4E0t6pdX0EBsAs/Cr6lJB4Lu8UgT6lPXmxXG1tFh9V8Im9Zl8abBcEC1mOgqV5nsTe1wQvtDpeW71frO+QGhVisngy3GwwdSnnNNfNSf3tCFfd/iIJYQipDMWavC0owZ7xHsRgB"
+        },
+        {
+            "type": "text",
+            "text": "Go 1.27 于 2026 年 8 月发布。以下是主要新特性，依据官方发布说明和官方博客整理。\n\n**语言变化**\n- **泛型方法**：方法声明现在可以带自己的类型参数，使泛型函数可以归属于某个具体类型，而不必放在包级作用域。"
+        },
+        {
+            "citations": [
+                {
+                    "type": "web_search_result_location",
+                    "cited_text": "**Go 1.27 now supports generic methods**: a method declaration may declare its own type parameters. ",
+                    "url": "https://go.dev/doc/go1.27",
+                    "title": "Go 1.27 Release Notes - The Go Programming Language",
+                    "encrypted_index": "Eo8BCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDO7jknggMHJ19jBYDxoMCjVIiqF37r9JtZosIjDJsSOPNKnQr0IA/zRShziBOTTF4ldKtz823aENEowdoeMdxLfQxC44yO+lLpElbjwqE5EI3X5O6FZ1s+g7lQoAs9UfsGAYBA=="
+                }
+            ],
+            "type": "text",
+            "text": "Go 1.27 now supports generic methods: a method declaration may declare its own type parameters."
+        },
+        {
+            "type": "text",
+            "text": " 官方博客用 `math/rand/v2` 的例子说明：以前每种整数类型都要单独写一个方法，现在可以用一个泛型方法 `(*Rand) N[Int intType]` 覆盖所有整数类型。"
+        },
+        {
+            "citations": [
+                {
+                    "type": "web_search_result_location",
+                    "cited_text": "```go\n// Prior to Go 1.27, a separate method on Rand had to be added for each type\n// (unsigned integer methods omitted for brevity).\nfunc (r *Rand) I...",
+                    "url": "https://go.dev/blog/go1.27",
+                    "title": "Go 1.27 is released - The Go Programming Language",
+                    "encrypted_index": "EpEBCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDMwfaOIQhi9cGmB97xoMPvHVExnTduDKfeWUIjCZisEMALb6Wbx01IGHgZEbh4sqeTnuWwYyW1ikiGJtjPTn3RD72bzXAjNpYGdEoMoqFVSsQekauz+6W3VvwMurAtt2sNFDmhgE"
+                }
+            ],
+            "type": "text",
+            "text": "Prior to Go 1.27, a separate method on Rand had to be added for each type"
+        },
+        {
+            "type": "text",
+            "text": "\n- **限制**：接口方法不能声明类型参数，泛型方法也不能用来实现接口方法。"
+        },
+        {
+            "citations": [
+                {
+                    "type": "web_search_result_location",
+                    "cited_text": "Restrictions:\n\n- Interface methods may not declare type parameters.\n- Interface methods may not be implemented by generic methods.\n\n",
+                    "url": "https://goframe.org/en/release/golang/go1.27",
+                    "title": "Go 1.27 (2026-08-19)",
+                    "encrypted_index": "EpEBCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDD8ZeJvsGa3sunBJUBoMq/R7Zsg7tuKClXysIjAPrHuSZvcqibt7i/1KPWxkR+nKyYm4riBPGI7cG+yxGK2ILhOXJMkBU+xxAbLYz88qFaFuokVdYb9vzUsJKV0cFt74j3kG8xgE"
+                }
+            ],
+            "type": "text",
+            "text": "Interface methods may not declare type parameters. Interface methods may not be implemented by generic methods."
+        },
+        {
+            "type": "text",
+            "text": "\n- **类型推断扩展**：函数类型推断适用于所有赋值场景，泛型函数在复合字面量、类型转换和 channel 发送中可以不写显式类型实参。\n- **结构体字面量键**：键可以是结构体类型的任意合法字段选择器，不再局限于顶层字段名。"
+        },
+        {
+            "citations": [
+                {
+                    "type": "web_search_result_location",
+                    "cited_text": "A key in a struct literal may now be any valid field selector for the struct type, not just a (top-level) field name of the struct.\n\n",
+                    "url": "https://go.dev/doc/go1.27",
+                    "title": "Go 1.27 Release Notes - The Go Programming Language",
+                    "encrypted_index": "Eo8BCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDIPCQtAwxGjbnOkevRoMm29TPYso8SPd0IbPIjASDumeWAfo7H/H3zJaCK7/tdFJkGuMBVPz3WoUHsabwQU3FvvyfsMgmk64RKbSdlsqE8at1hCGzUP1ddXuiBvtC68fWK0YBA=="
+                }
+            ],
+            "type": "text",
+            "text": "A key in a struct literal may now be any valid field selector for the struct type, not just a (top-level) field name of the struct."
+        },
+        {
+            "type": "text",
+            "text": "\n\n**标准库**\n- **encoding/json/v2 转正**：该实验在 Go 1.25 起就存在，现在 "
+        },
+        {
+            "citations": [
+                {
+                    "type": "web_search_result_location",
+                    "cited_text": "In Go 1.27 the experiment graduates: encoding/json/v2 and its low-level companion encoding/json/jsontext are now available **without** the GOEXPERIMEN...",
+                    "url": "https://victoriametrics.com/blog/go-1-27/",
+                    "title": "Go 1.27 interactive tour",
+                    "encrypted_index": "Eo8BCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDHQlfFolrd2Mv63JMhoMIk0xkdvuv/njaHiyIjCPxFGFY3dc4D28zZ4Ji4VGmbVuwiYKATze6Hf/SwZl7y5BHK8dTtqlqu8sToA+MjsqE8lV6Jzsybcwps2vpoaQhAl1trAYBA=="
+                }
+            ],
+            "type": "text",
+            "text": "encoding/json/v2 and its low-level companion encoding/json/jsontext are now available without the GOEXPERIMENT=jsonv2 build flag."
+        },
+        {
+            "type": "text",
+            "text": "\n- **uuid 包**：新增原生的 UUID 生成与解析支持。"
+        },
+        {
+            "citations": [
+                {
+                    "type": "web_search_result_location",
+                    "cited_text": "## Performance and runtime\n\n## Standard library additions\n\n- uuid provides native support for generating and parsing UUIDs.",
+                    "url": "https://go.dev/blog/go1.27",
+                    "title": "Go 1.27 is released - The Go Programming Language",
+                    "encrypted_index": "EpABCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDIwKJhbaiKZbH0l20RoMRvYyZWRWTQJCaA9/IjBXMYMxCPKyzgnQJ/7B/BOZPXU21WSSoZpidkbMfZ1PncNLCEgAuWObhCWwy2O59oEqFBQHyNxMEQbjBn7UznIiDXo5bmXeGAQ="
+                }
+            ],
+            "type": "text",
+            "text": "uuid provides native support for generating and parsing UUIDs."
+        },
+        {
+            "type": "text",
+            "text": "\n- **simd 实验包**：提供可移植、与向量宽度无关的 SIMD 支持，"
+        },
+        {
+            "citations": [
+                {
+                    "type": "web_search_result_location",
+                    "cited_text": "This release revises the amd64 API and adds support for arm64 “Neon” 128-bit SIMD and WebAssembly 128-bit SIMD.",
+                    "url": "https://go.dev/doc/go1.27",
+                    "title": "Go 1.27 Release Notes - The Go Programming Language",
+                    "encrypted_index": "EpABCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDGEyeSS0NC7UqIqqhhoMjVjiv6dClPGRAeE0IjDKmoryCNbcmX2UWH6A91BVAwP8TCEv0AQxPJ6ueQsN2WRu/6uZnI+YOQSASXXnQtUqFEW8fKVZ5DFBKTrSo0LzmyuC/OApGAQ="
+                }
+            ],
+            "type": "text",
+            "text": "This release revises the amd64 API and adds support for arm64 “Neon” 128-bit SIMD and WebAssembly 128-bit SIMD."
+        },
+        {
+            "type": "text",
+            "text": "\n- **后量子签名**：第三方报道提到新增 crypto/mldsa 包用于 ML-DSA 签名，但我在官方发布说明的摘录中没有找到对应条目，请以官方说明为准。\n\n**工具链**\n- **go fix 新增 modernizer**：包括 atomictypes、embedlit、slicesbackward、unsafefuncs 四个。"
+        },
+        {
+            "citations": [
+                {
+                    "type": "web_search_result_location",
+                    "cited_text": "### go fix\n- New modernizers: atomictypes, embedlit, slicesbackward, and unsafefuncs.\n",
+                    "url": "https://goframe.org/en/release/golang/go1.27",
+                    "title": "Go 1.27 (2026-08-19)",
+                    "encrypted_index": "EpABCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDDvd+K3RA6ci44xVzRoMK2hzClr9nAAPVm2PIjB64CcVguMcF4waDR8xU5cimEzZS/BWCYyXq7gxzGnPibwiqZwqKgE+cebH/yhVVbsqFMoqnUAJp4xx6BG3qb5g5S8Kx8zfGAQ="
+                }
+            ],
+            "type": "text",
+            "text": "New modernizers: atomictypes, embedlit, slicesbackward, and unsafefuncs."
+        },
+        {
+            "type": "text",
+            "text": "\n- **go doc**："
+        },
+        {
+            "citations": [
+                {
+                    "type": "web_search_result_location",
+                    "cited_text": "- go doc now supports package@version queries such as go doc example.com/pkg@v1.2.3.\n",
+                    "url": "https://go.dev/blog/go1.27",
+                    "title": "Go 1.27 is released - The Go Programming Language",
+                    "encrypted_index": "EpABCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDIQpcujcc5nZKd19QxoMsIkZxJURQRlsJTHoIjASKvsbBcwVBt7lW55CJda3g9zeTyjl8itxfzdk6yZEjjnuMIjaXHt5YYZ/jxEasM0qFOFp8It9UihzJAteR1YStAxkFPhaGAQ="
+                }
+            ],
+            "type": "text",
+            "text": "go doc now supports package@version queries such as go doc example.com/pkg@v1.2.3."
+        },
+        {
+            "type": "text",
+            "text": "\n- **go mod tidy**："
+        },
+        {
+            "citations": [
+                {
+                    "type": "web_search_result_location",
+                    "cited_text": "- go mod tidy now automatically consolidates multiple require blocks in go.mod into a standard direct and indirect two-block structure.\n\n",
+                    "url": "https://go.dev/blog/go1.27",
+                    "title": "Go 1.27 is released - The Go Programming Language",
+                    "encrypted_index": "EpABCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDLZRFiwmQA4jWHJH9RoMSMnezIfz5WrzGpnPIjDSdX/bQgX8jvrbA+sqaOZ3pDn29mOZ0DRKyh99VM/JETlouPKGOrx5NijSykE36JkqFF4OttMuBsHoDgVcrymddA/w03l3GAQ="
+                }
+            ],
+            "type": "text",
+            "text": "go mod tidy now automatically consolidates multiple require blocks in go.mod into a standard direct and indirect two-block structure."
+        },
+        {
+            "type": "text",
+            "text": "\n- **go test 默认运行 stdversion 检查**："
+        },
+        {
+            "citations": [
+                {
+                    "type": "web_search_result_location",
+                    "cited_text": "- go test runs the stdversion vet check by default, catching standard-library APIs newer than the applicable go directive.\n",
+                    "url": "https://www.bbarroso.page/blog/go/1-27-release/",
+                    "title": "Go 1.27 Release Notes: Generic Methods, UUIDs, and Better Diagnostics",
+                    "encrypted_index": "Eo8BCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDClekuSB3iEoV4KXeBoM4MlogXqqek38+NCJIjA+cR4NLdTS9leUFoZsfJiVOC5112g8r0JQSLhfsfaUSa+pMx0N3P1TBvsHxSmpweQqE2vGA0CBVPBwpGyYnBVi/CM5FHUYBA=="
+                }
+            ],
+            "type": "text",
+            "text": "go test runs the stdversion vet check by default, catching standard-library APIs newer than the applicable go directive."
+        },
+        {
+            "type": "text",
+            "text": "（来自第三方文章，需对照官方说明核实）\n- **移除 bzr 支持**："
+        },
+        {
+            "citations": [
+                {
+                    "type": "web_search_result_location",
+                    "cited_text": "- **The go command dropped support for the Bazaar (bzr) version control system** (proposal 78090).\n\n",
+                    "url": "https://victoriametrics.com/blog/go-1-27/",
+                    "title": "Go 1.27 interactive tour",
+                    "encrypted_index": "EpABCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDPxelOX7OU7jmW/fyhoMMWSHHlYnKC0MvnpAIjBlZBBlJ243dM0h2sEUUc+/FSzj15E4/f6aBvPG6lJWNd9vogl62j3/cnwrw/jAwXMqFG6zC1uw3K+q8OlwFMCTYMRlR9PVGAQ="
+                }
+            ],
+            "type": "text",
+            "text": "The go command dropped support for the Bazaar (bzr) version control system (proposal 78090)."
+        },
+        {
+            "type": "text",
+            "text": "\n\n**运行时与性能**\n- **小对象分配加速**："
+        },
+        {
+            "citations": [
+                {
+                    "type": "web_search_result_location",
+                    "cited_text": "Performance and runtime: **Size-specialized memory allocation reduces small object (<80B) allocation costs by up to 30%, improving overall performance...",
+                    "url": "https://go.dev/blog/go1.27",
+                    "title": "Go 1.27 is released - The Go Programming Language",
+                    "encrypted_index": "Eo8BCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDOO4JGO35aAq0e0khhoMaJl9YWbzYaG5mP07IjAzRD9K9L3Vivt+li3pXWdWFJ6OEiKeB7MpCnyuqpX8kqrP0WCxShBYNbmrQ/DfekIqE9LmOR5cakkyXjhOeo5K9E4PKfAYBA=="
+                }
+            ],
+            "type": "text",
+            "text": "Size-specialized memory allocation reduces small object (<80B) allocation costs by up to 30%, improving overall performance by ~1% for allocation-heavy programs"
+        },
+        {
+            "type": "text",
+            "text": "。\n- **goroutine 泄漏分析**：第三方文章称其已正式可用（GA），但官方摘录中未包含此细节，建议查阅官方说明。\n\n**兼容性注意事项**\n- "
+        },
+        {
+            "citations": [
+                {
+                    "type": "web_search_result_location",
+                    "cited_text": "## Runtime\nThe asynctimerchan GODEBUG setting (added in Go 1.23) has been removed permanently.\n\n",
+                    "url": "https://go.dev/doc/go1.27",
+                    "title": "Go 1.27 Release Notes - The Go Programming Language",
+                    "encrypted_index": "Eo8BCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDNbXMPo4RKoPZXMryBoMd7E+MzQedfwWLw74IjCbjVq2Oe1FX64BbTysPhWS+ll8BUb3VPF7RKl7du/urQ9DWeVWnyh2/GvObHI/0V8qE9D99CyewQ4K93UrrJUIUuwcmYAYBA=="
+                }
+            ],
+            "type": "text",
+            "text": "The asynctimerchan GODEBUG setting (added in Go 1.23) has been removed permanently."
+        },
+        {
+            "type": "text",
+            "text": "\n- 官方说明中的 reflect.typelinks 变更也需要留意："
+        },
+        {
+            "citations": [
+                {
+                    "type": "web_search_result_location",
+                    "cited_text": "One consequence to watch for: reflect.typelinks now returns types rather than offsets, and that’s a symbol some libraries reach through //go:linkname.",
+                    "url": "https://victoriametrics.com/blog/go-1-27/",
+                    "title": "Go 1.27 interactive tour",
+                    "encrypted_index": "EpABCioIFhgCIiQ5NmMwMDk1NS0xYTA3LTRkYTktOTA3Zi0xNGVmMjdmMWRkMDISDN+JstMupp6IyedCARoMDPAY4xUd+GkKK48QIjAia5OcljlYl/iKBDYy8M0SSCW7GwXFp3P8Po9bwMO2Y7bz8Kd3BprzJIkkUsI8l0cqFB2yoUkKuqI4xJPbxyLq+/MgrtgdGAQ="
+                }
+            ],
+            "type": "text",
+            "text": "reflect.typelinks now returns types rather than offsets, and that's a symbol some libraries reach through //go:linkname."
+        },
+        {
+            "type": "text",
+            "text": "\n\n**官方来源**\n- 发布说明：https://go.dev/doc/go1.27\n- 官方博客：https://go.dev/blog/go1.27\n\n需要说明的是，我在搜索中找到的第三方资料（如 goframe、levelupgo、bbarroso 等）与官方说明基本一致，但细节未必完整，升级前建议以官方发布说明为准。"
+        }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+        "input_tokens": 13850,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 2225,
+        "output_tokens_details": {
+            "thinking_tokens": 440
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "server_tool_use": {
+            "web_search_requests": 1,
+            "web_fetch_requests": 0
+        }
+    },
+    "diagnostics": null
+}

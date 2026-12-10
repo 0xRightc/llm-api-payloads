@@ -1,0 +1,70 @@
+{
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chksynczjvk1sTzuAE4Jj",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+        {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSpAcKEAgUGAI4AUIIdGhpbmtpbmcSDN/JvTAwGsHlL7K7HRoM0/S7k89CBxOGWQaSIjD8pqHGDZhrBvKZMTcL8E7jqdt7bJeQ9+4eCT90uznJ4FeZovqPeaUkRLcGazyxxvIqwQakDf4Zp9rZYT8ztGlCoAhynLZ9aJt5Pvt1cmWUSFYD0Z/QQE7LFXv9VO9SsGnYltyil+Q6AklqO1MKaASJrPPl21TX3qpfpPlbVuk73/E6bLccCss32SoMS/Vu/8qF4yW9w3RJNOm6lJO+ybVq8cnwdcmHwvVlErBa5kzGj2djXFAazK5BXvGQ627XybgjEkCTKCym9emiqKVvyhIb+n8pgDHErhCsy0AVd5VlmVA6LosXWfeRyGa99KvyXgcj6ioSYtuocsqJaaTxIlDLR81jiGWzjTwscXCMcV7MPa3McmH1yCBZnepGdRh6XrhZn8NlzZIj3zy/U2G9FYMbY/UTuYRFTJHhLUNOx9X0xUCLXQEIEWBlGNDGXskzZCK1/VOYpRkFRZbcWmJl2P6y/37DPB1o+ZAvo1sKlwPtxdheShQE7+Voy7HBygfTkNQnC6FgdxhmWWhPs8hUFIjlQunhKdmQb01AFQzq8p5aZRnvlY+hCdOP7oJk27AhK9L55h74F/rmgs8oca7hLqUaL4uDjqls4PBnYAdJfHr3r8LmXrrsjItWkOsYWU8Dpz6fLFcqZN8ai57YIGPIRlWVM+XW+X0x5SmDjWX8OLiGBmshJshJ0E1d/L9xn+I3SIoIJV3Q2QtmXZxVcPbD5BaRLrVrf2F7xb6mfilsVahDVpYaefLHdl91HwSE1URPFaZ44SCFbMPczZdPikrHg49QXQQ15YUcfOymymcG6+9WGNmT4ljEDVThs4ZbAA2sR4j6RXOM+VMm9D7RJnDzIpRmGh83DDHbyZxoMiR//4VU3MXMluMuGvvssYsQkKNYgA3vFn0LuqG3TW8P0OBv2JllkTwirPgDMM1ZmKabKWaW2h9FBJx18Lmpi5dBU8yiLZ8o4tjCyU7/zAtY1Po9AqV31XrNG/no3/CT2JWWO3toVcby8SJVQiK5zBIy0AsSnIdV+NybWcEAgN/7ys9mPFG+Lp7sSpGp8gH+RHj1L0S+EBUemJmWhZ+LaJOzieuY2qSRNemSA9H4mwta1O2qFP+IsHUtYxN83jxHLSvFfdNlYP59H9zy/GGfTf0Vj50mAuaxsPUSQtIV00gcjFuvhZ1gCXWnEhgB"
+        },
+        {
+            "type": "text",
+            "text": "程序员笑话：为什么程序员总分不清万圣节和圣诞节？因为 Oct 31 = Dec 25。\n\n接下来我会并行调用三个工具：查询昨天（2026-09-19）的 tokens 消耗、获取当前系统时间，以及查询杭州的天气。三个查询互不依赖，所以同时发起。"
+        },
+        {
+            "type": "tool_use",
+            "id": "toolu_01N9cj8pGMfCYtzWEupWxFu7",
+            "name": "get_tokens",
+            "input": {
+                "start_time": "2026-09-19 00:00:00",
+                "end_time": "2026-09-19 23:59:59"
+            },
+            "caller": {
+                "type": "direct"
+            }
+        },
+        {
+            "type": "tool_use",
+            "id": "toolu_01NPNqszquvSAw9vJSk7vmXP",
+            "name": "get_time",
+            "input": {},
+            "caller": {
+                "type": "direct"
+            }
+        },
+        {
+            "type": "tool_use",
+            "id": "toolu_01XBsWMp14ohk26DNSA2fpiS",
+            "name": "get_weather",
+            "input": {
+                "city": "杭州"
+            },
+            "caller": {
+                "type": "direct"
+            }
+        }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+        "input_tokens": 1119,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 407,
+        "output_tokens_details": {
+            "thinking_tokens": 121
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+    },
+    "diagnostics": null
+}

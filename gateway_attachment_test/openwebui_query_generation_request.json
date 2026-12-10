@@ -1,0 +1,45 @@
+{
+    "model": "gpt-5.6-luna",
+    "stream": false,
+    "input": [
+        {
+            "type": "message",
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "### Task:\nAnalyze the chat history to determine the necessity of generating search queries, in the given language. By default, **prioritize generating 1-3 broad and relevant search queries** unless it is absolutely certain that no additional information is required. The aim is to retrieve comprehensive, updated, and valuable information even with minimal uncertainty. If no search is unequivocally needed, return an empty list.\n\n### Guidelines:\n- Respond **EXCLUSIVELY** with a JSON object. Any form of extra commentary, explanation, or additional text is strictly prohibited.\n- When generating search queries, respond in the format: { \"queries\": [\"query1\", \"query2\"] }, ensuring each query is distinct, concise, and relevant to the topic.\n- If and only if it is entirely certain that no useful results can be retrieved by a search, return: { \"queries\": [] }.\n- Err on the side of suggesting search queries if there is **any chance** they might provide useful or updated information.\n- Be concise and focused on composing high-quality search queries, avoiding unnecessary elaboration, commentary, or assumptions.\n- Today's date is: 2026-09-23.\n- Always prioritize providing actionable and broad queries that maximize informational coverage.\n\n### Output:\nStrictly return in JSON format: \n{\n  \"queries\": [\"query1\", \"query2\"]\n}\n\n### Chat History:\n<chat_history>\nUSER: <attached_files>\n<file type=\"file\" id=\"8102ce15-bb3c-4414-8234-017279ec31a4\" url=\"8102ce15-bb3c-4414-8234-017279ec31a4\" content_type=\"text/plain\" name=\"README.txt\"/>\n</attached_files>\n\n读取该text文件并输出结果\nASSISTANT: 文件内容如下：\n\n```text\nGateway attachment wire-shape test set\nFiles: test.png, test.pdf, test.txt, test.docx, test.xlsx, test.csv, test.json, test.py\nCommon probe fields:\nFILE_TEST_ID = 9527\nPROJECT = AI-Gateway\nPROVIDER = Gemini\nSECRET_VALUE = 8848\nMAGIC_NUMBER = 114514\n\nTest prompt 1: Read the attachment. What are FILE_TEST_ID and SECRET_VALUE?\nTest prompt 2 (same chat): What is PROVIDER and MAGIC_NUMBER in the previous attachment?\nCapture: (1) raw OpenWebUI -> Gateway input; (2) Gateway -> provider payload; (3) provider response; (4) next-turn raw input.\nAll data is synthetic. Do not use real credentials or sensitive files.\n```\n\n其中：\n\n- `FILE_TEST_ID = 9527`\n- `PROJECT = AI-Gateway`\n- `PROVIDER = Gemini`\n- `SECRET_VALUE = 8848`\n- `MAGIC_NUMBER = 114514` [1]\nUSER: <attached_files>\n<file type=\"file\" id=\"0563668a-6cf0-42ce-8a96-572ef9f04f3e\" url=\"0563668a-6cf0-42ce-8a96-572ef9f04f3e\" content_type=\"text/csv\" name=\"test.csv\"/>\n</attached_files>\n\n读取该csv文件并输出结果\nASSISTANT: CSV 文件内容如下：\n\n```csv\nname,score,provider\nFILE_TEST_ID,9527,None\nMAGIC_NUMBER,114514,None\nSECRET_VALUE,8848,None\n```\n\n数据共 3 条：[2]\nUSER: <attached_files>\n<file type=\"file\" id=\"dd1a7a46-c108-4e66-a315-361c9bfd7d56\" url=\"dd1a7a46-c108-4e66-a315-361c9bfd7d56\" content_type=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document\" name=\"test.docx\"/>\n</attached_files>\n\n读取该docx，并输出结果\n</chat_history>\n"
+                }
+            ]
+        }
+    ],
+    "tools": [
+        {
+            "type": "function",
+            "name": "get_tokens",
+            "description": "用于查询数据库中存储的tokens消耗记录，如有需求可以调用",
+            "parameters": {
+                "additionalProperties": false,
+                "properties": {
+                    "start_time": {
+                        "description": "查询token消耗的 起始时间，请结合问题进行分析, 格式严格限制于：%Y-%m-%d %H:%M:%S",
+                        "title": "Start Time",
+                        "type": "string"
+                    },
+                    "end_time": {
+                        "description": "查询token消耗的 截止时间，请结合问题进行分析, 格式严格限制于：%Y-%m-%d %H:%M:%S",
+                        "title": "End Time",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "start_time",
+                    "end_time"
+                ],
+                "title": "UsageCheck",
+                "type": "object"
+            },
+            "strict": true
+        }
+    ]
+}
