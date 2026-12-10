@@ -1,0 +1,86 @@
+{
+    "model": "claude-haiku-5-5",
+    "max_tokens": 4096,
+    "stream": false,
+    "thinking": {
+        "type": "adaptive",
+        "display": "summarized"
+    },
+    "output_config": {
+        "effort": "high"
+    },
+    "system": "你是一个数据分析助手。在执行任何工具调用之前，必须先仔细分析用户的需求、时间范围、查询参数及后续计算方案，然后再调用工具获取真实数据。",
+    "tools": [
+        {
+            "name": "get_tokens",
+            "description": "查询指定时间范围内的Token消耗量",
+            "input_schema": {
+                "type": "object",
+                "properties": {
+                    "start_time": {
+                        "type": "string"
+                    },
+                    "end_time": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "start_time",
+                    "end_time"
+                ],
+                "additionalProperties": false
+            }
+        }
+    ],
+    "tool_choice": {
+        "type": "auto",
+        "disable_parallel_tool_use": true
+    },
+    "messages": [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "查询2026年12月9日的Token消耗量。如果超过100000，请分析可能的成本优化方案，并给出建议。"
+                }
+            ]
+        },
+        {
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "thinking",
+                    "thinking": "I need to analyze the user's needs, time range, query parameters, and calculation plan before calling any tools, so I'll write a short analysis first. The time window is the full day of December 9, 2026, running from 00:00:00 to 23:59:59, and since I don't know the expected format yet, I'll use ISO-style timestamps.\n\n",
+                    "signature": "CAQSnQcKEAgUGAI4AUIIdGhpbmtpbmcSDLphmTqjukEQXZ1DpBoMjS7ymUvmmBYii9aEIjB3D5SomYUPYAjkQrx8fXHM5L7Le3pbDp/IExArmfgs42xhin+QKkrOS/9fJpZqOGkqugby3CvrkUsE4jUBFCDtCjCBA2Fu+c6AvdMOo3GKzLiWgTmjQpp5Pa36jIAKK6Tni+18IK6+ezlyL7extsK6fE90459sibmEaz3GPwnWHuE4YwN7zUN7pWH0SEnIk1bPfgkV9LIcOLA+deIwzST9EuiHQmwPDGgHbFHkjmnZuDf8E4bITlGCQl4aCY0ritNyhsCO5/061tYNs55mhIeQtyCfcNVqquaX4oh9RGD7Qduwg1MRg0Xz+hMAhxG+Y+Uh9Sl9qzow3bLSLOmOwmU3xxCEVKBajevtNDMn9eh6cjNSzgEx7W/zD9n9+wzrL8bS2r3TAJCEVQpcRpQYSKiIgEKnODiyFhphp4xZbye9KWOxd9NbYoGCns4E9Edw75m6Wulyb+RcwrQolhHSoP/ouU0INwqCx/+0HY0XbabXsvwbxGoiqatNXCI7GTy/CQrkfDE+ViMi4GbworgDyrfasbm1uUSD4lt1brFxtz837GMP7bfEMwSyugwOecVePHRviDROSe8nwfh1eoM8/eBleWbcIkvBvVxo2wzTw3gZfaAfUzSQRqTgneXqaOyvqzO4QeIe0R1UzQ7zlMNgzyOuOpD0ICXZoFwcCuoCpOfs946I0c2E/dBRj0u+VomA2yJOMEH43FjngGJ5nMlxbvN0/1C+Xld/bVe71O+eCqW9w2sixerkVhz/vwmueMNBWaRL20Kl4xEQ01ZBOe0tmxY0fJxOqeLCccb6DkJPRjmzWeeQR2HjOhrDXzH5fsR74kG/zbfkFCivE62cNhJoMQovVTsuq6TQIuYGlFzX0Ewu08rUZfutu5rwSsw/piz04g+IJkWoLIsjIRziwYHTPs1MxhFd2FY4CjimuRDeEHmhqu82Vrie3fbV3W90rbRxdiAh9FWhF/C9CMMm7p+meeDNB5qokJXIihw5aszGHA2cXZg0wuvuBTdKEYKe8C+jsjrfW1hF4oJcc/QHYK9ifNjunia2GnLiT5HMpIKxNt+6EdjGqmRmYor5rma3yCLYGPOZZcxAjPC8VfhslCeduzuYK+GWFzCErNOZofHr+T69RzgwG9TjKaD4epnyaZZxd9m++HOfJ3YOlkOulQVCGAE="
+                },
+                {
+                    "type": "text",
+                    "text": "我先明确查询的参数和计算方式，再调用工具。\n\n- **需求**：查询 2026 年 12 月 9 日的 Token 消耗量。\n- **时间范围**：按自然日计算，从 2026-12-09 00:00:00 到 2026-12-09 23:59:59。\n- **查询参数**：start_time 为 \"2026-12-09 00:00:00\"，end_time 为 \"2026-12-09 23:59:59\"。\n- **后续计算**：将返回的总量与 100000 阈值比较。若超过，则分析成本优化方案；若未超过，则只报告结果。\n\n现在调用工具。"
+                },
+                {
+                    "type": "tool_use",
+                    "id": "toolu_01BtSmXQmhVxhH3NX14Scsax",
+                    "name": "get_tokens",
+                    "input": {
+                        "start_time": "2026-12-09 00:00:00",
+                        "end_time": "2026-12-09 23:59:59"
+                    },
+                    "caller": {
+                        "type": "direct"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "tool_result",
+                    "tool_use_id": "toolu_01BtSmXQmhVxhH3NX14Scsax",
+                    "content": "{\"total_tokens\":123456}"
+                }
+            ]
+        }
+    ]
+}
