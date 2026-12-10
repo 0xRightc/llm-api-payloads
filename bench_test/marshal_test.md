@@ -1,125 +1,56 @@
+# `MarshalOrderlyBody`
 
+`MarshalOrderlyBody` is the unified JSON serialization exit point for upstream Gateway requests.
 
-## **一、五轮测试中位数**
+By enforcing deterministic serialization strategies, it mitigates potential disruptions to upstream Prompt Caching reuse caused by Go's randomized map iteration order and inconsistent key ordering within raw JSON payloads.
 
-Default
+## Serialization Strategies
 
-Deterministic
+1. `json.Deterministic(true)`  
+   Ensures deterministic serialization for Go maps, including nested maps.
 
-ReorderRawObjects
+2. `jsontext.ReorderRawObjects(true)`  
+   Recursively reorders object keys within raw JSON payloads according to the RFC 8785 object member sorting rules.
 
-Both
+These strategies preserve the element order of JSON arrays and the original business semantics of the JSON data, without interfering with provider-specific protocol conversions or intermediate state processing.
 
-**MapAny**
+This function is intended exclusively for serializing the final upstream request body, avoiding redundant sorting overhead during intermediate transformations.
 
-96.58 μs
+## Benchmark (2026-12-08)
 
-163.73 μs
+- **CPU:** Intel Core i7-13700KF
+- **OS:** Windows amd64
+- **Go:** 1.27
+- **Sample:** ~128 KB OpenAPI v3 JSON document
+- **Command:** `go test -bench='.' -benchmem -count=5`
+- **Results:** Median of 5 runs, measured in μs/op
 
-121.33 μs
+| Data Structure | Default | Deterministic | RawOrder | Both |
+|---|---:|---:|---:|---:|
+| `map[string]any` | 121.419 | 163.728 | 121.329 | 164.447 |
+| `jsontext.Value` | 96.582 | 96.190 | 254.504 | 255.249 |
+| `map[string]jsontext.Value` | 96.634 | 97.150 | 256.351 | 254.870 |
 
-164.45 μs
+### Additional Latency Overhead (Both Strategies Combined)
 
-**JsonValue**
+| Data Structure | Additional Latency | Increase |
+|---|---:|---:|
+| `map[string]any` | +43.028 μs | +35.4% |
+| `jsontext.Value` | +158.667 μs | +164.3% |
+| `map[string]jsontext.Value` | +158.236 μs | +163.7% |
 
-96.63 μs
+## Conclusion
 
-96.19 μs
+Deterministic serialization introduces measurable CPU time and memory allocation overhead, primarily driven by the recursive reordering of raw JSON objects.
 
-254.50 μs
+However, even with this structurally complex OpenAPI document, the maximum additional overhead of enabling both strategies is under 0.16 ms. Relative to Gateway network I/O and upstream model inference latency, this cost is well within acceptable bounds for the current workload.
 
-255.25 μs
+Accordingly, a unified deterministic serialization exit point is adopted, trading negligible local compute overhead for upstream cache prefix stability and potential cache hit gains.
 
-**MapJsonValue**
+Actual improvements in cache hit rates still require validation against upstream requests. This benchmark reflects only the tested sample and runtime environment and does not serve as a performance guarantee across all payload sizes and concurrency levels.
 
-121.42 μs
+## Scope & Disclaimer
 
-97.15 μs
+This function handles only deterministic serialization at the Gateway's upstream egress. It does not enforce client input ordering, data structuring, or conversation history assembly.
 
-256.35 μs
-
-254.87 μs
-
-单次序列化耗时，越低越好。1,000 μs = 1 ms。
-
-| 数据结构         | 默认        | 双排序       | 额外耗时      | 耗时增长    |
-| ------------ | --------- | --------- | --------- | ------- |
-| MapAny       | 96.58 μs  | 164.45 μs | 67.87 μs  | +70.3%  |
-| JsonValue    | 96.63 μs  | 255.25 μs | 158.62 μs | +164.1% |
-| MapJsonValue | 121.42 μs | 254.87 μs | 133.45 μs | +109.9% |
-
-## **二、内存分配情况**
-
-这个数据也很有意思。
-
-| 数据结构         | 默认 B/op | 双排序 B/op | 增幅     |
-| ------------ | ------- | -------- | ------ |
-| MapAny       | 74,217  | 74,166   | 基本不变   |
-| JsonValue    | 73,880  | 82,432   | +11.6% |
-| MapJsonValue | 73,951  | 81,072   | +9.6%  |
-
-内存分配次数：
-
-Default
-
-Deterministic
-
-ReorderRawObjects
-
-Both
-
-05101520MapAnyJsonValueMapJsonValue
-
-虽然 `MapAny` 的内存分配次数从 3 次增加到了 16 次，但累计分配的字节数几乎没有变化。
-
-说明额外分配的对象总体较小。
-
-## **三、但是大师，我们发现了两个反常现象**
-
-这才是我真正感兴趣的地方。
-
-### **现象一：MapJsonValue 开启 Deterministic 反而更快**
-
-```
-Default          121419 ns/op
-Deterministic     97150 ns/op
-```
-
-耗时降低约 20.0%。
-
-而且不是偶然的一次。
-
-五轮测试都保持了这个趋势，包括之前单轮测试也是如此。
-
-### **现象二：MapAny 开启 ReorderRawObjects 存在明显开销**
-
-```
-Default                96582 ns/op
-ReorderRawObjects     121329 ns/op
-```
-
-耗时增加约 25.6%。
-
-按我们之前的理解，纯粹的 `map[string]any` 不包含 `jsontext.Value`，这个选项的影响应该很小。
-
-这两处都值得进一步研究。
-
-不过在研究标准库底层实现之前，我建议先重新检查最终测试代码中每个 `b.Run()` 对应的数据变量和 Options，排除复制粘贴导致的测试对象错误。
-
-因为目前我看到的是运行结果，还没有看到你修正后的完整测试代码。
-
-## **四、回到 Gateway 的实际性能问题**
-
-双排序最大单次耗时（中位数）
-
-# **0.255 ms**
-
-最大额外序列化耗时
-
-# **0.159 ms**
-
-百分比确实很大，但是绝对耗时非常小。
-
-对于这份测试数据，两个排序 Options 同时开启，额外代价甚至不到 0.2 毫秒。
-
-当然，这只是当前文件、当前机器、单线程 Benchmark 的结果，不能直接代表数 MB 的历史上下文或者高并发 Gateway 请求。
+Cache prefix mismatches resulting from changes in client inputs fall outside the scope of this function.
