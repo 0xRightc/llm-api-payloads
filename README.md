@@ -67,8 +67,10 @@ All directories and files follow lowercase `snake_case` with a consistent slot s
 
 ---
 
-## Privacy & Data Notice
+## Disclaimer
 
-- All captured payloads have been sanitized: personal emails, local network addresses, and user identifiers are replaced with placeholder values (`user@example.com`, `127.0.0.1:3030`, zeroed UUIDs).
-- No live API keys, bearer tokens, cookies, or credentials are included in this repository.
-- All files under `gateway_attachment_test/fixtures/` are synthetic test data.
+LLM provider APIs, event schemas, and model behaviors evolve rapidly. All payloads and notes in this repository reflect wire formats observed at the time of capture and are provided for reference only—no guarantee is made regarding timeliness or compatibility with the latest upstream specifications. Always refer to each provider's official documentation for authoritative details.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
