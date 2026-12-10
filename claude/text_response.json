@@ -1,0 +1,38 @@
+{
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChtTgcMNdn7XScZMrHc5x",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+        {
+            "type": "thinking",
+            "thinking": "The user just wants a connectivity check, so a classic poem is enough and no tools are needed. I'll pick a short, well-known piece, like Li Bai's 静夜思, and keep the reply simple, perhaps noting that no tool was used.\n\n",
+            "signature": "CAQSuQcKEAgUGAI4AUIIdGhpbmtpbmcSDCAF6+Y5Fq3sF/KghxoMo82Nvu1limgKqIF4IjANHzS5AM8yMUdK/xo41MzlityW2jmzXQ0gnRXhnhqQiU857pm2XBVXhJcIXAwuE9Iq1gYTbnj7i985sIZ/MsyKag+Z3l9rMwKRUpTulUhNzGkocV9OltfuQADq3uYFZEp6YDfx8swFL9qJFJHH3nnEgeaqtMyscIrGsYhfyuVtAPTjmAPhF7FvQkm2S3ueJqcpa55bFXUg7Fy/DuZ/1u4rVespMTAeUL6yDuhrsSnNQd8A6FIx/eznvTg7IHwsZx6iMZ4KlqUcZahuiA8QRQPUHmpRhPVh7iNsCASPa51Uto0lP6Fhm4zz3X3mFv8TDP0hSP6+Ff3weWbUvALAWYjp8FRBbQr+SYxTyfpsHJBu/LIdQ8rmUhHJwZO6unklhsKiZUSH34wGN6EOls+jfeJ4TuOsfN4u/tkiR9HPSovy0AZDNC8OunNoyfDLjvuJnAmRC8j0LhQfF3q9fRovXs42H9QX0ousVpEmwyRACASx1DwDltpxfYGKdwQJUP9dSC5l+PVf4ZMWgJELLc/zGOwxDn47W192LdmXQExu0xl8cq4fejdS0VRXCy5XzsS0V7s2y9q8LCZ9MqOvdwcJ7RNTACIcD0V3CTrgu9tpkW1i2tM2FD3KvPGJDZWHaukZk/E49Chs/Nw9arQ57EMMXqutdWatZYOtQeKiZJb9cnzrW65lhcFcukB4rSB9yXjNV2nT2o+IssGjhLKrjp4uGTIIQtJbRoLIWPN1PdfwP7zAzy3fJb5TRSNfeB6s7V1MEN2SEmoduj+IvTn+87IVNrTELwLuvHMoPJ2pNfwwzZKvwBuw4bvzjHL+jJmsy8ttO+El9/1HHrWxCvhsJplWE8xKEpmC1Qa9x82dwxEZL3MCLOA6L5vBkLnqTl8skzhzWlwNKR5A7u+gsUr0Vano0Y6VbpfM9VTDRwXaxKEzqadtYhendW7G7+J+vwYlj1//52WxvD+aq142Y0UPj77QgrVxGZQ9maAhKfLagDGJxESgOt+asJCXornyDrvkBylCQV2OPdnK2949F4r/lR2fsKG6qMQVRb3BG8VMkUjundny7mTIFLvdbjGobJYBRE/51RBsQcCcwSct3tWFocSmPIMVjFpnb+xw6rcTDRTqY6T0eErBO1FObyxA2Ear7t4cu1cB0pvhJeRcRkE4/NAd6jY69SWV/5KGcmCjdRPqYBf+v/N50K3UXUe9LRgB"
+        },
+        {
+            "type": "text",
+            "text": "床前明月光，\n疑是地上霜。\n举头望明月，\n低头思故乡。\n\n——李白《静夜思》"
+        }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+        "input_tokens": 503,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 156,
+        "output_tokens_details": {
+            "thinking_tokens": 114
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+    },
+    "diagnostics": null
+}
