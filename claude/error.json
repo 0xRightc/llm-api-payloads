@@ -1,0 +1,8 @@
+{
+    "type": "error",
+    "error": {
+        "type": "not_found_error",
+        "message": "model: claude-haiku-5-56"
+    },
+    "request_id": "req_011Chv2hEoTRoLSy9cbF4SWa"
+}
