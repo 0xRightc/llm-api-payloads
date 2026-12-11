@@ -1,0 +1,16 @@
+{
+    "search_queries": [
+        "Go 1.27 language changes",
+        "Go 1.27 promoted field initialization",
+        "Go 1.27 generic methods"
+    ],
+    "objective": "Identify the major language changes introduced in Go 1.27, focusing on generic methods and promoted field initialization in struct literals. Prioritize official Go release notes, language specifications, and authoritative technical documentation.",
+    "max_chars_total": 20000,
+    "mode": "advanced",
+    "advanced_settings": {
+        "max_results": 10,
+        "source_policy": {
+            "after_date": "2026-08-01"
+        }
+    }
+}
