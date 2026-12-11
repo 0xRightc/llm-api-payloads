@@ -1,0 +1,2757 @@
+event: message_start
+data: {"type":"message_start","message":{"model":"claude-haiku-5-5","id":"msg_011ChvHMyQU3yCbvAwNZFFbN","type":"message","role":"assistant","content":[],"container":null,"stop_reason":null,"stop_sequence":null,"stop_details":null,"usage":{"input_tokens":155,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":8,"service_tier":"standard","inference_geo":"global","speed":"standard"},"diagnostics":null} }
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}               }
+
+event: ping
+data: {"type": "ping"}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm we"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ighing how"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" to l"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ay out a"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" design analysis in"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" Chinese for a Go"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" SSE gateway that has"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" to h"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"old 10,000 concur"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"rent connections."} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" The"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" points"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" to"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" cover are goroutines,"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" channels, io.Pip"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"e, backpressure, context"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" cancellation,"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" and how sl"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ow clients aff"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ect upstream connections,"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" along"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" with a comparison of implement"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ation options and archit"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ecture recommendations,"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" without writ"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ing implementation code."}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now working through the sc"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ale requirements:"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 10,000 long-l"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ived SSE connections, each"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" need"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ing a"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" downstream client"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" link"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" and an upstream link"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", with r"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ough memory and"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" file"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-descriptor budgets"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" for both"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" s"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ides."}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now looking at the"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" tr"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ade-offs of"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the go"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"routine-per-connection"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" model, where a pl"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ain copy from"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" upstream to the client g"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ets"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" nat"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ural backpressure from TC"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"P but l"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ets one"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" slow client t"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ie up both"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" its"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" handler and"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the upstream connection,"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" and fan-out mult"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"iplies upstream load per"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" client."}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now comparing the"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" rem"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"aining concurrency models:"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" hub that f"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ans one"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" upstream out to many subsc"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ribers through bounded per-"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"subscriber channels, where"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the slow-cons"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"umer policy (block, dr"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"op, dis"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"connect, or coales"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ce) bec"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"omes the central"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" design cho"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ice;"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a split"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" reader/writer per"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" connection with an explicit b"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ounded bu"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ffer I"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" can measure;"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" and a netpoll-style"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" event loop, which se"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ems unnecessary here since"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" Go's goroutine-"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"per-connection model"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" already"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" handles 10k"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" conn"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ections comfortably."}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now looking at chann"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"el-based design"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"s: bu"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ffered channels add"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" bur"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"st abs"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"orption but multiply memory"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" across"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" "}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"10k subscribers, so"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a by"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"te-b"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ounded ring buffer may"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" f"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"it better than"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a count"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-b"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ounded channel. I"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"'m also no"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ting that sharing one imm"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"utable event p"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ointer across subscribers av"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"oids per"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-client"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" copies, and that"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a single slow channel could st"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"all a"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" hub goroutine that"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" fans out to all"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" of them."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm loo"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"king at how the hub's"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" non"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-blocking select with a"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" default drop or"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" evict branch ke"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"eps the"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" single"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" f"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"an-out goroutine from"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" stalling,"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" and why"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" sharding by topic or h"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ash sp"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"reads that"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" cont"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ention. Next I'm tur"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ning to io.Pipe"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":": its"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" writ"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"es are"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" synchronous and unbu"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ffered, so f"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"an-out through it would block on"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the slowest re"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ader, and cancelling a"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" context does"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" not unblock a pending"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" Write un"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"less I"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" close the writ"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"er with the"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" context"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" error."}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm loo"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"king at io"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":".Pipe's bl"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ocking behavior more closely"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":": a"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" Write won"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"'t return until a re"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ader consumes it"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", so a re"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ader that disappears can leave"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" writer st"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"uck, and cancelling"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the context won"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"'t free"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" it unless the writer is clos"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ed with an"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" error. I'm also no"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ting that using"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" pipe to"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" feed an SSE enco"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"der adds a goroutine"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" hop and s"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ync c"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ost without buffering an"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ything, so it's m"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ain"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ly useful for io.Re"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ader composition rather than f"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"an-out."}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm la"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ying out the backpressure lay"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ers now"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":": the kernel TCP"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" send buffer sits at"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the bottom, where a"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" blocked write par"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ks the go"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"routine on"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the netpoller"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":","}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" and the net"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"/http response bu"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ffer s"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"its above it and only"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" drains when"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" fl"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ushed. The"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" application"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-level bounded queue per"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" subscriber is the third lay"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"er I'd"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" use to make"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" sl"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ow-"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"cons"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"umer behavior explicit"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" and measurable."}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now loo"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"king at the up"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"stream side"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" of"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" back"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"pressure: if the handler"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" stops reading,"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the upstream's send buff"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"er fills and it"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" blocks, but with"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a shared upstream fe"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"eding many clients,"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" one st"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"alled client can't be"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" allowed to stop the"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" read"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", so the gateway has to"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" que"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ue or drop for"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" that client. I also"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" need"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" to rem"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ember that"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" HTTP/2 fl"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ow control ad"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ds a connection-level window,"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" so if one sl"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ow st"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ream is"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"n't dr"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ained, it"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" can st"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"all every"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" other stream mult"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"iplexed on"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" that connection."} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm checking how Go"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"'s HTTP/2 "}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"client handles per-stream fl"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ow control when the application"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" re"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ads slowly, since"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a stalled read st"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ops W"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"INDOW_UPD"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ATE fr"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ames for that stream once"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" its"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" buffer fills, and I"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" need to confirm how large"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" that"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" buffer is."}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now covering S"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"SE backpressure policy"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":": each"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" stream need"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"s a"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" choice between lossless del"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ivery with res"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ume"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":","}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" drop-oldest, co"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"alesce-latest, or"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" evicting a slow consum"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"er."}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" Since SSE supports Last"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-Event-ID, a"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" ring buffer ke"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"yed by event id would"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" make"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" eviction safe, because a"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" reconnecting client can res"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ume from where"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" it left"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" off."}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now loo"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"king at how a half"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-dead S"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"SE connection,"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" where the client's"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" network v"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"anished without"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a FIN, can linger"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" because"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" handler is mostly writing"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" and failures only"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" surface when writes fail."}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" A"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" heartbeat com"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ment every 15–30 se"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"conds, plus a per-"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"write deadline,"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" would make fail"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ures show"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" up. I'm also checking"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" how"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" Go's server"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" detects client disconnect through"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" its"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" background read on"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" G"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ET requests."}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now loo"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"king at how c"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ancellation fl"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ows down the chain: the client"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"'s context dr"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ives the handler, which passes"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" derived context into the upstream"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" request so"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" that"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" cancelling it clos"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"es the upstream connection ("}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"T"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"CP for HTTP/"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"1.1, RST_ST"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"REAM for HTTP"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"/2). The up"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"stream read"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" go"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"routine should then unblock"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" and"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" exit, prov"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ided I also close the response"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" body."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now loo"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"king at"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" Sh"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"utdown beh"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"avior: S"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"SE connections never"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" become idle, so `http."}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Server.Shutdown"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"` would h"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ang until its"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" timeout. The plan is"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" server-wide base context canc"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"elled on shutdown,"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a \"reconnect\" bro"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"adcast with a retry field"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", and"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" j"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ittered drain so clients don"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"'t reconnect all"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" at once. I still"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" need to make"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" sure each per-connection go"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"routine has a clear"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" exit path."}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm working"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" through how slow clients affect"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" upstream connections in"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" Scenario A,"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 1:1 proxy"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" setup where each client gets its"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" own upstream connection. A"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" st"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"alled write"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" on"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the handler stops it"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" from reading upstream, so"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the upstream TCP window"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" fills and"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the producer blocks or h"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"its its own"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" write timeout, while"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the upstream connection,"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" its goroutine, and its"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" buffers stay held"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" open."}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now comparing the"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" three scenarios:"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 1:1 proxy"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" that bl"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ocks on"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a slow client can t"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ie up the"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" upstream produc"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"er and its connection, a"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" shared fan-out that bl"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ocks on its"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" slowest subscriber st"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"alls every"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" client"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", and HTTP/2"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" multiplexing l"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ets one"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" st"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"u"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ck stream h"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"old the"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" whole connection's fl"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ow control. The main"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" point is that the"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" gateway's b"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ounded buffer is"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" what shields upstream from sl"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ow clients."}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now working out"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" rough mem"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ory budget for "}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"10,000 slow clients"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":": at"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a "}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"64K"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"B que"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ue cap that's 640M"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"B worst case, which"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" is too much, so I'd"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" size"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the buffer from the"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" event rate inst"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ead, around 16–"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"256KB. Then I'"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"m mo"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ving on"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" to comp"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"are implementation options, starting"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" with the net/http handler that"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" uses a"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" synchronous io.Cop"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"y."}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now comparing three"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" implementation options. The pl"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ain net"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"/http handler writ"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ing directly per"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" connection is the simplest and"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" g"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ives correct backpressure at"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" low memory, but it has no"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" drop policy and l"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ets a slow client block the up"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"stream read. A per-conn"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ection reader, bounded chann"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"el, and writer gorout"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ine dec"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ouples the two and"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" mak"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"es e"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"viction poss"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ible, though the channel ca"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ps by count rather than byt"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"es."}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" The hub fan-out ke"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"eps upstream connections pro"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"portional to topics rather than"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" clients, at"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the cost of more"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" loc"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"king and sharding complexity"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"."} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now comparing the"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" last"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" two options"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":": an"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" io.Pipe compos"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ition gives built"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-in backpressure and works"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" well"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" with io.Copy and"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" transform"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ations, but it couples upst"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ream reads to client speed and"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" do"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"esn't su"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"it many subscribers. A"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" per"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-topic ring buffer"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" with a c"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ursor per subscriber ke"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"eps memory pro"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"portional to the topic buff"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"er rather than to cl"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ients times"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" buffer size"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", so slow clients just f"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"all behind their"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" cursor."} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now comparing a"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" few more options:"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a ring buffer per top"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ic with a c"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ursor for"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" each subscriber, which ke"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"eps one"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" shared buffer and na"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"turally sup"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ports resume through Last-"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Event-ID, though"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" it need"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"s sequence IDs and"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" is"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" less"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" intuitive to re"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ason about. I"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"'m also we"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ighing an event-loop appro"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ach with netpoll,"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" which would"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" reduce goroutines but"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" loses net/http features and"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" ad"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ds HTTP/2 "}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"complexity, so"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" it"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" isn't needed at this"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" scale. Last"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", a pl"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ain htt"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"putil.ReversePro"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"xy with FlushInter"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"val set to -1 is the"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" simplest for a 1:"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"1 pro"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"xy, but it g"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ives no per-client buffer"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" policy."}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now la"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ying out the rem"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"aining options and"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the ed"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ge t"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ier: a message broker like N"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ATS,"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" Redis Streams, or"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" Kafka as the fan"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-out lay"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"er, with each"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" gateway node subscribing"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", and sticky rout"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ing is"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"n't needed since"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" any node can res"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ume from a"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" shared store. For the edge"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", I'm no"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ting that brow"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"sers c"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ap H"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"TTP/1.1 "}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"at six connections per origin,"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" so HTTP/2 "}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"is needed to"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" ke"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ep SSE stre"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ams from ex"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"hausting that limit."}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now s"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ketching the edge and"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" gateway tiers:"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" each"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" node hosting"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" around"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 5k–10k connections"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" with head"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"room for"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" fail"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"over, and upstream sub"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"scriptions sh"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ared per topic r"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ather than per client. For"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" each subscriber I'm"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" plan"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ning a lag threshold that"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" triggers a disconnect"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" with a retry hint, pl"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"us keep"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-alive comments and"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a per-write deadline."}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now going"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" through the rest of the oper"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ational checklist: res"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ource limits like"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" ulimit, GOM"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"AXPROCS, and"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" GOMEMLIM"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"IT, plus p"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ooling enc"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"oding buffers and enc"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"oding each event once so"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" every"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" subscriber writ"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"es the same bytes. I"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"'m also loo"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"king at batching writ"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"es per flush to c"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ut syscalls, and the"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" met"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"rics to"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" wat"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ch, such"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" as que"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ue depth, eviction re"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"asons, and up"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"stream lag. Test"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ing with"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a slow-client simulation"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" is next."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm going"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" through the remaining chec"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ks for"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the gateway: chaos"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" c"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ases like killing the upstream"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" and"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a network"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" partition with no FIN,"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" plus a"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" thundering-herd recon"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"nect test, then the shut"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"down draining protocol."}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" I"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"'m also cov"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ering auth at"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" connect time, clos"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ing connections on token expiry"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", per"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-tenant conn"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ection caps, and reconn"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ect rate limits, and no"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ting that goroutine"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" count"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" and"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" GC stack"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" scanning are fine at "}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"10k."}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now checking the cap"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"acity math"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":": "}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"10k"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" clients at 100 events/"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"s each means"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" roughly a"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" million writes per second, and at"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 1K"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"B per"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" event that's about 1 G"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"B/s of egress, which"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" is wor"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"th cal"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ling out explicitly."}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" Then I'm la"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ying out the"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" Chinese answer with"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" its"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" sections on"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" cap"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"acity estimation and the core"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" mechanisms."}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now mo"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ving on to how"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" c"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ancellation propagates through the"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" gateway and how slow cl"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ients affect upstream connections"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", then laying out the com"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"parison table"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" and the"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" architecture recommendations for"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" Chinese answer."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now est"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"imating the per"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-connection memory c"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ost:"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" roughly 10–20K"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"B baseline for each"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" client"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", including the server"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" and handler goroutines and"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" their bu"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ffers, so about 100–"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"200MB for 10k cl"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ients before"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the per-subscriber que"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ues. On file"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" descriptors, I need"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" to"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" count both"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the client"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" s"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ockets and the upstream p"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ool, which"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" means"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the limit has"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" to com"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"fortably exceed 10"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"k. Go 1.19"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"+ raises the soft lim"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"it to"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the hard limit at"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" startup, but the hard lim"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"it itself still has"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" to be configured at"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the system"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" level."}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"'m working"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" through the per-subscriber"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" queue budget: a fix"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ed 256KB per"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" client"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" across"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 10k cl"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ients would reach "}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"2.5GB in"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the worst case, so I'"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"d c"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ap it near"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 32–64KB with l"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ag-based eviction, or"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" rely on a shared ring"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" with"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" c"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ursors so per"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-subscriber memory is"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" close to zero. On"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the upstream side, a"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" "}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"1:1 m"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"apping would m"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ean around"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 10k upstream connections"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", which may"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" exceed what"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the upstream service can take"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", and Linux's default"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" ephemeral port"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" range of about 28k le"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"aves lim"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ited headroom per"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" target."}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm checking the brow"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ser conn"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ection limit: HTTP"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"/1.1 caps each"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" origin at about six connections,"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" so many"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" S"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"SE streams would"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" exhaust that"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", and"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" HTTP/2 av"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"oids it. On"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the Go side"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":","}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a server"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-wide WriteTim"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"eout would cut off a"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" long-lived st"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ream, so I'd"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" set a write"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" deadline per event batch with"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" ResponseController instead."}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" For"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" f"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"an-out, a non"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-blocking send to each"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" subscriber channel with e"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"viction when"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" it"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"'s full is the simplest appro"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ach."}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now loo"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"king at the"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" writer side,"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" where"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a select wa"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"its on the event channel, a"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" heartbeat ticker"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", and context"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" cancellation, and then bat"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ches que"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ued events before a"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" single flush. I'm also"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" weighing how e"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"viction interacts with Last"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"-Event-ID:"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" event"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" IDs have"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" to incre"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ase per topic, so"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" a reconnec"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ting client can replay from the "}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ring if its"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" position"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" is still there, and otherw"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ise be"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" told to resync."}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm now loo"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"king at how upstream prot"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ection works in"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the 1:1 case,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" where back"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"pressure re"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"aches the up"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"stream conn"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ection:"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" if a"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" client's write st"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ays"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" blocked past a deadline"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" or its"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" queue exceeds a"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" by"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"te cap, I'd c"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ancel the upstream context so"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the connection closes instead of"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" being held indefinitely."}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" For"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" HTTP/2 up"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"stre"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ams, I'm thinking"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" about reading frames promptly"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" and bu"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ffering per stream, since st"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"alling the body"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" read"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" stops window"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" updates for that stream."}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm chec"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"king how Go's HTT"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"P/2 transport handles"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" fl"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ow control when"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" application re"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ads a response"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" body slowly. The"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" open"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" question"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" is whether connection-level window"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" credit"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" g"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ets returned as"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" body is read"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":", or whether one"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" stalled stream can h"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"old up"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" the whole up"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"stream connection."}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"I'm chec"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"king whether Go's HT"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"TP/2 client"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" retur"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ns connection-level window"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" credit as the application reads the"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" body, which dec"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ides whether one stalled st"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ream can hold up the r"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"est of the upstream connection"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"."}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"\n\n"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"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"}         }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0         }
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"max_tokens","stop_sequence":null,"stop_details":null,"container":null},"usage":{"input_tokens":155,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":8192,"output_tokens_details":{"thinking_tokens":8192}}              }
+
+event: message_stop
+data: {"type":"message_stop" }
+
