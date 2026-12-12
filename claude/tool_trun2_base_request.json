@@ -1,0 +1,402 @@
+{
+    "max_tokens": 8192,
+    "system": "\n<system_instructions>\n1. 时效性：涉及实时信息时，应使用可用工具核实；无法核实时明确说明限制。\n2. 知识边界：若当前内部知识库无相关资料，且未配备联网或工具（Function Calling）能力，必须明确声明“我不知道”或“缺乏资料”。\n3. 严守底线：绝对禁止编造虚假信息（幻觉），严禁无底线迎合用户的错误观点。\n</system_instructions>\n",
+    "model": "claude-haiku-5-5",
+    "stream": true,
+    "tools": [
+        {
+            "type": "function",
+            "name": "GetTime_mcp_gaig-mcp",
+            "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+            },
+            "description": "查询当前时间,若有需求可以调用",
+            "strict": null
+        },
+        {
+            "type": "function",
+            "name": "GetUsage_mcp_gaig-mcp",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "end_time": {
+                        "type": "string",
+                        "description": "查询token消耗的结束时间，请结合问题进行分析，格式严格限制于：RFC3339"
+                    },
+                    "start_time": {
+                        "type": "string",
+                        "description": "查询token消耗的起始时间，请结合问题进行分析，格式严格限制于：RFC3339"
+                    }
+                },
+                "required": [
+                    "start_time",
+                    "end_time"
+                ],
+                "additionalProperties": false
+            },
+            "description": "用于查询数据库中存储的tokens消耗记录，如有需求可以调用",
+            "strict": null
+        },
+        {
+            "name": "WebSearch_mcp_gaig-mcp",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "search_queries": {
+                        "type": "array",
+                        "description": "根据检索目标构造简洁、明确且相互补充的英文关键词查询语句，每条查询建议包含3至6个单词，至少提供1条，推荐提供2至3条，以覆盖不同检索方向，避免重复或仅对同一查询进行措辞变换",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "objective": {
+                        "type": "string",
+                        "description": "使用英文自然语言描述完整的检索目标，明确需要获取的信息、相关背景、关键限定条件及来源或时效要求，确保检索目标具有独立且完整的语义，使搜索服务无需依赖当前对话上下文即可理解检索意图"
+                    },
+                    "after_date": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "限制搜索结果的内容发布时间，仅检索指定日期当天及之后发布的内容，使用 YYYY-MM-DD 格式。对于近期新闻、市场动态、政策变化、软件版本等具有明确时效性要求的查询，应根据当前日期及用户需求合理设置；无需限制发布时间时传入 null"
+                    },
+                    "mode": {
+                        "type": "string",
+                        "description": "检索模式，可选 fast 或 advanced。fast 侧重低延迟检索，兼顾检索速度与结果质量；advanced 侧重更深入的多跳检索、复杂信息关联及相关证据提取，具有更高的检索延迟",
+                        "enum": [
+                            "fast",
+                            "advanced"
+                        ]
+                    }
+                },
+                "required": [
+                    "search_queries",
+                    "objective",
+                    "after_date",
+                    "mode"
+                ],
+                "additionalProperties": false
+            },
+            "description": "根据用户需求及当前任务进行互联网信息检索。若当前模型已提供可用的原生联网搜索工具，应优先使用原生搜索能力；当原生搜索不可用或无法满足当前检索需求时，可调用本工具作为补充。",
+            "strict": null,
+            "type": "function"
+        }
+    ],
+    "messages": [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "查询一下，昨天消耗了多少tokens"
+                }
+            ]
+        }
+    ],
+    "cache_control": {
+        "type": "ephemeral",
+        "ttl": "5m"
+    },
+    "tool_choice": {
+        "type": "auto",
+        "disable_parallel_tool_use": false
+    }
+}
+{
+    "max_tokens": 8192,
+    "system": "\n<system_instructions>\n1. 时效性：涉及实时信息时，应使用可用工具核实；无法核实时明确说明限制。\n2. 知识边界：若当前内部知识库无相关资料，且未配备联网或工具（Function Calling）能力，必须明确声明“我不知道”或“缺乏资料”。\n3. 严守底线：绝对禁止编造虚假信息（幻觉），严禁无底线迎合用户的错误观点。\n</system_instructions>\n",
+    "model": "claude-haiku-5-5",
+    "stream": true,
+    "tools": [
+        {
+            "type": "function",
+            "name": "GetTime_mcp_gaig-mcp",
+            "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+            },
+            "description": "查询当前时间,若有需求可以调用",
+            "strict": null
+        },
+        {
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "end_time": {
+                        "type": "string",
+                        "description": "查询token消耗的结束时间，请结合问题进行分析，格式严格限制于：RFC3339"
+                    },
+                    "start_time": {
+                        "type": "string",
+                        "description": "查询token消耗的起始时间，请结合问题进行分析，格式严格限制于：RFC3339"
+                    }
+                },
+                "required": [
+                    "start_time",
+                    "end_time"
+                ],
+                "additionalProperties": false
+            },
+            "description": "用于查询数据库中存储的tokens消耗记录，如有需求可以调用",
+            "strict": null,
+            "type": "function",
+            "name": "GetUsage_mcp_gaig-mcp"
+        },
+        {
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "search_queries": {
+                        "type": "array",
+                        "description": "根据检索目标构造简洁、明确且相互补充的英文关键词查询语句，每条查询建议包含3至6个单词，至少提供1条，推荐提供2至3条，以覆盖不同检索方向，避免重复或仅对同一查询进行措辞变换",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "objective": {
+                        "type": "string",
+                        "description": "使用英文自然语言描述完整的检索目标，明确需要获取的信息、相关背景、关键限定条件及来源或时效要求，确保检索目标具有独立且完整的语义，使搜索服务无需依赖当前对话上下文即可理解检索意图"
+                    },
+                    "after_date": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "限制搜索结果的内容发布时间，仅检索指定日期当天及之后发布的内容，使用 YYYY-MM-DD 格式。对于近期新闻、市场动态、政策变化、软件版本等具有明确时效性要求的查询，应根据当前日期及用户需求合理设置；无需限制发布时间时传入 null"
+                    },
+                    "mode": {
+                        "type": "string",
+                        "description": "检索模式，可选 fast 或 advanced。fast 侧重低延迟检索，兼顾检索速度与结果质量；advanced 侧重更深入的多跳检索、复杂信息关联及相关证据提取，具有更高的检索延迟",
+                        "enum": [
+                            "fast",
+                            "advanced"
+                        ]
+                    }
+                },
+                "required": [
+                    "search_queries",
+                    "objective",
+                    "after_date",
+                    "mode"
+                ],
+                "additionalProperties": false
+            },
+            "description": "根据用户需求及当前任务进行互联网信息检索。若当前模型已提供可用的原生联网搜索工具，应优先使用原生搜索能力；当原生搜索不可用或无法满足当前检索需求时，可调用本工具作为补充。",
+            "strict": null,
+            "type": "function",
+            "name": "WebSearch_mcp_gaig-mcp"
+        }
+    ],
+    "messages": [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "查询一下，昨天消耗了多少tokens"
+                }
+            ]
+        },
+        {
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQS2QUKEAgUGAI4AUIIdGhpbmtpbmcSDPA9Tx9iJrGy8uUJ5RoM+MSoaHVSxu3StUYDIjAzoe2YdOksD0Ds0g5hSmC/FZ7HraS4r5ABE4PqU4/zVsmKaQBIU5HoZkeIuN4V2dYq9gQQ3XtnxdXsSGcXrnIXYPq7umiECG5jagOK8ttWaYlNnY/Dj47o+r5sG6xHeRQXvqWv7raOQAoKuDrkD0L7/PX8YLvJehhfswe+Z05vq/i4OxA/ei2RLF8Wz4GLZzOQax4RhAly5oa+p0Rnmpz2Pcy6WU7HAG4hCByAbsdxQCa4yc7zKQmtcUT02yuMzj4dS3rzcIr/DXcD/XHjLJcYDPoL8s3YIgz3+MHyksVZoi3rPhdA76NmeNibW14WM61O053avA+ai+MlhbJZpidUw28qnnFNVVB5m3W7vWgisfwFpXdggDmCtvJMdIu3UeeOAv7Bua6vmBIkNJzn1/8bbmW1OwbFFxf1TLq3J8gs0gB4Y1aJta4eqvAiUbxjhpOUjg+NB/prnDn+Q4JaSTXwkcv4tFGzY4iKRYLhY9YweBFrpO0Q0uLsvTUbtosxOMYP4D2JIedhzJNrmaGB2kPmK5Qzk+y56Hw32xvUiBqlCqczST/rx5LpVr2pH1YhzHgkO6PMgfoq7ZPeOIZ/Ti50CIT4mMXr50WraNWgmlrI53EE6XGZBig6q8HSwXZ1b099+vZyHb4HhwBjSJoumBGyFMUGOczYA9Az839Os1gj0kp9AokynWrz478+7lgJ2jbQv0UOT2u160ogtHSY39M/ZHeeifTEVNVTjr9qEwtStaYnivYqgIJgS5CLM7Rcmou1NsPIgbantfaoYcWKY30pdMwEtrC+ybqie/Um4pe5yGNHEtrpwUFQjcbsq5ys1jD/OzsnJdb8B/ayErx/vwk/cEdS8oP/2/WG01/FrMjxAlhrS7TtOprYeTC2grqHCLaxHw/UzYgv9AAYAQ=="
+                },
+                {
+                    "type": "tool_use",
+                    "id": "toolu_016umrcQAuDAaFjip9jBmytP",
+                    "name": "GetTime_mcp_gaig-mcp",
+                    "input": {}
+                }
+            ]
+        },
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "tool_result",
+                    "tool_use_id": "toolu_016umrcQAuDAaFjip9jBmytP",
+                    "content": "2026-12-13T00:05:39+08:00"
+                }
+            ]
+        }
+    ],
+    "cache_control": {
+        "type": "ephemeral",
+        "ttl": "5m"
+    },
+    "tool_choice": {
+        "type": "auto",
+        "disable_parallel_tool_use": false
+    }
+}
+{
+    "max_tokens": 8192,
+    "system": "\n<system_instructions>\n1. 时效性：涉及实时信息时，应使用可用工具核实；无法核实时明确说明限制。\n2. 知识边界：若当前内部知识库无相关资料，且未配备联网或工具（Function Calling）能力，必须明确声明“我不知道”或“缺乏资料”。\n3. 严守底线：绝对禁止编造虚假信息（幻觉），严禁无底线迎合用户的错误观点。\n</system_instructions>\n",
+    "model": "claude-haiku-5-5",
+    "stream": true,
+    "tools": [
+        {
+            "type": "function",
+            "name": "GetTime_mcp_gaig-mcp",
+            "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+            },
+            "description": "查询当前时间,若有需求可以调用",
+            "strict": null
+        },
+        {
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "end_time": {
+                        "type": "string",
+                        "description": "查询token消耗的结束时间，请结合问题进行分析，格式严格限制于：RFC3339"
+                    },
+                    "start_time": {
+                        "type": "string",
+                        "description": "查询token消耗的起始时间，请结合问题进行分析，格式严格限制于：RFC3339"
+                    }
+                },
+                "required": [
+                    "start_time",
+                    "end_time"
+                ],
+                "additionalProperties": false
+            },
+            "description": "用于查询数据库中存储的tokens消耗记录，如有需求可以调用",
+            "strict": null,
+            "type": "function",
+            "name": "GetUsage_mcp_gaig-mcp"
+        },
+        {
+            "type": "function",
+            "name": "WebSearch_mcp_gaig-mcp",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "search_queries": {
+                        "type": "array",
+                        "description": "根据检索目标构造简洁、明确且相互补充的英文关键词查询语句，每条查询建议包含3至6个单词，至少提供1条，推荐提供2至3条，以覆盖不同检索方向，避免重复或仅对同一查询进行措辞变换",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "objective": {
+                        "type": "string",
+                        "description": "使用英文自然语言描述完整的检索目标，明确需要获取的信息、相关背景、关键限定条件及来源或时效要求，确保检索目标具有独立且完整的语义，使搜索服务无需依赖当前对话上下文即可理解检索意图"
+                    },
+                    "after_date": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "限制搜索结果的内容发布时间，仅检索指定日期当天及之后发布的内容，使用 YYYY-MM-DD 格式。对于近期新闻、市场动态、政策变化、软件版本等具有明确时效性要求的查询，应根据当前日期及用户需求合理设置；无需限制发布时间时传入 null"
+                    },
+                    "mode": {
+                        "type": "string",
+                        "description": "检索模式，可选 fast 或 advanced。fast 侧重低延迟检索，兼顾检索速度与结果质量；advanced 侧重更深入的多跳检索、复杂信息关联及相关证据提取，具有更高的检索延迟",
+                        "enum": [
+                            "fast",
+                            "advanced"
+                        ]
+                    }
+                },
+                "required": [
+                    "search_queries",
+                    "objective",
+                    "after_date",
+                    "mode"
+                ],
+                "additionalProperties": false
+            },
+            "description": "根据用户需求及当前任务进行互联网信息检索。若当前模型已提供可用的原生联网搜索工具，应优先使用原生搜索能力；当原生搜索不可用或无法满足当前检索需求时，可调用本工具作为补充。",
+            "strict": null
+        }
+    ],
+    "messages": [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "查询一下，昨天消耗了多少tokens"
+                }
+            ]
+        },
+        {
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQS2QUKEAgUGAI4AUIIdGhpbmtpbmcSDPA9Tx9iJrGy8uUJ5RoM+MSoaHVSxu3StUYDIjAzoe2YdOksD0Ds0g5hSmC/FZ7HraS4r5ABE4PqU4/zVsmKaQBIU5HoZkeIuN4V2dYq9gQQ3XtnxdXsSGcXrnIXYPq7umiECG5jagOK8ttWaYlNnY/Dj47o+r5sG6xHeRQXvqWv7raOQAoKuDrkD0L7/PX8YLvJehhfswe+Z05vq/i4OxA/ei2RLF8Wz4GLZzOQax4RhAly5oa+p0Rnmpz2Pcy6WU7HAG4hCByAbsdxQCa4yc7zKQmtcUT02yuMzj4dS3rzcIr/DXcD/XHjLJcYDPoL8s3YIgz3+MHyksVZoi3rPhdA76NmeNibW14WM61O053avA+ai+MlhbJZpidUw28qnnFNVVB5m3W7vWgisfwFpXdggDmCtvJMdIu3UeeOAv7Bua6vmBIkNJzn1/8bbmW1OwbFFxf1TLq3J8gs0gB4Y1aJta4eqvAiUbxjhpOUjg+NB/prnDn+Q4JaSTXwkcv4tFGzY4iKRYLhY9YweBFrpO0Q0uLsvTUbtosxOMYP4D2JIedhzJNrmaGB2kPmK5Qzk+y56Hw32xvUiBqlCqczST/rx5LpVr2pH1YhzHgkO6PMgfoq7ZPeOIZ/Ti50CIT4mMXr50WraNWgmlrI53EE6XGZBig6q8HSwXZ1b099+vZyHb4HhwBjSJoumBGyFMUGOczYA9Az839Os1gj0kp9AokynWrz478+7lgJ2jbQv0UOT2u160ogtHSY39M/ZHeeifTEVNVTjr9qEwtStaYnivYqgIJgS5CLM7Rcmou1NsPIgbantfaoYcWKY30pdMwEtrC+ybqie/Um4pe5yGNHEtrpwUFQjcbsq5ys1jD/OzsnJdb8B/ayErx/vwk/cEdS8oP/2/WG01/FrMjxAlhrS7TtOprYeTC2grqHCLaxHw/UzYgv9AAYAQ=="
+                },
+                {
+                    "type": "tool_use",
+                    "id": "toolu_016umrcQAuDAaFjip9jBmytP",
+                    "name": "GetTime_mcp_gaig-mcp",
+                    "input": {}
+                }
+            ]
+        },
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "tool_result",
+                    "tool_use_id": "toolu_016umrcQAuDAaFjip9jBmytP",
+                    "content": "2026-12-13T00:05:39+08:00"
+                }
+            ]
+        },
+        {
+            "role": "assistant",
+            "content": [
+                {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQSogYKEAgUGAI4AUIIdGhpbmtpbmcSDHYTzAmIKv0k31M3rBoMC+Dyi+tvV1sl1ge3IjAeDnrRMefamYihYjC/GeVb/8DkvXU7/Sd9ywrHE/cKrzwGCpN5u/SKzoSRg8ZrwGUqvwUxanp9v/d05EGla2NqKwvXltjxN36/sVBEiM3ZD7EgS3Gfdcwpkzp+P77nI7QlCK8XtWoM78cBUShfbfr3xWUyfNpFwqDL6zBCnMr0CJwD0I3gYDLD/0rFBkancPDGmcWd1aS5hH2/joi5GEBA1mVglVeCU+jzZoSwXHK9OlFt4BjMxzXOiCelngcwdlG/wbgfxqKQz1qure15WNpEetJInl8b3Ze509mgnQ75HkoJLhP83NuohrWPb7e4acdlBFMYjhPtVipwbcbvOIGFwDZUAI+SnTTIUg04VkeELVeAJZgwkQ51lmehdzJ6L+1JpfAGWIfZjv2ojou1bILDzrfIjEOnhRNfKqGuuQci0HTBi8+fDr2P8LzSRqRp1+02sr65y8EWKFKCqs+CU7plKoqke2oWeaTjaJYV8VD7FtPayYRhjcKnPJQF5nrRs9cOQuir4bUtwYXH0vGEtGu6ecUmrqihcnoRz/SA/4N/U/s0+3PVCrXfeJBZqFfkURVcFX24ecnyAITPDX1AvCnOKJtr+dJ5Qiq8u7yzJSXFeGNdW5OwgJ3WB8j0AJoJ5LWQz/LVkhsVn/0Y5q7wKjLCg4DTgwhc6XIE/F/97ZoXa3RGUBdFLJcUBzJc5LuPEE7InqXwBSeuWrIcXeETh4zPv6mJ6QQ2tS/yUbBPG4P5n8pCfdEutk8zYVHzojvWyfpgl6nzdisDEdRylmYh0i9g0CzNWdBVnKWm/dRs71UYjLaKkUu4gmRaWY+oLzLkg1ThbXRiaoe4b70UM0M8+kH9eiyH/JDkYq9+DRwqa0AhYeUIxvW9IiEfY6U+m4lJGS68ibAc/0dcWsi8Poc05EyJ5XAzkSpchnRiJrm/vY9uU3qf2TdpiiXxf92HMzMFRgU62ZzzwfBGQDhfyLmVo70AfO90qTuy5LGRel4hurH7o5oRGAE="
+                },
+                {
+                    "type": "tool_use",
+                    "id": "toolu_01XAphUFMUA4seAvguZdi5tr",
+                    "name": "GetUsage_mcp_gaig-mcp",
+                    "input": {
+                        "start_time": "2026-12-12T00:00:00+08:00",
+                        "end_time": "2026-12-12T23:59:59+08:00"
+                    }
+                }
+            ]
+        },
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "tool_result",
+                    "tool_use_id": "toolu_01XAphUFMUA4seAvguZdi5tr",
+                    "content": "[{\"model\":\"claude-haiku-5-5\",\"total_input\":9788,\"total_output\":1501,\"total_tokens\":11289,\"cached_tokens\":7159},{\"model\":\"gemini-4-hydrogen\",\"total_input\":913,\"total_output\":15,\"total_tokens\":968,\"cached_tokens\":0},{\"model\":\"gpt-6-luna\",\"total_input\":611,\"total_output\":12,\"total_tokens\":623,\"cached_tokens\":0}]"
+                }
+            ]
+        }
+    ],
+    "cache_control": {
+        "type": "ephemeral",
+        "ttl": "5m"
+    },
+    "tool_choice": {
+        "type": "auto",
+        "disable_parallel_tool_use": false
+    }
+}
